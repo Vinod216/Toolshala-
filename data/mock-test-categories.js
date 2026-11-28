@@ -51,7 +51,11 @@ window.mockTestData = (() => {
       description: 'DSSSB PRT (Assistant Teacher Primary) mock tests with 200 questions (200 marks) and a 120-minute timer covering Section A (GA, Reasoning, Arithmetic, Hindi, English) and Section B (Teaching Methodology / NCTE Pedagogy).',
       practiceIntro: 'Attempt DSSSB PRT One-Tier CBT mock tests with 200 questions, 200 marks, and a 120-minute timer (-0.25 negative marking).'
     },
-    pti: createExam('pti', 'PTI', 'Teaching Exams', 'Beginner', 45, 40),
+    pti: {
+      ...createExam('pti', 'PTI 3rd Grade', 'Teaching Exams', 'Intermediate', 120, 100),
+      description: 'Rajasthan PTI 3rd Grade (RSMSSB) mock tests covering Paper-I (100 Qs, 200 Marks: Rajasthan, India & World GK, Educational Psychology) and Paper-II (130 Qs, 260 Marks: Physical Education, Anatomy, Kinesiology, Yoga & Sports) with 1/3 negative marking.',
+      practiceIntro: 'Attempt Rajasthan PTI 3rd Grade mock tests aligned with Paper-I (100 Qs, 200 Marks) and Paper-II (130 Qs, 260 Marks) with a 120-minute timer (-1/3rd negative marking).'
+    },
     'assistant-professor': createExam('assistant-professor', 'Assistant Professor', 'Teaching Exams', 'Advanced', 90, 75),
     'ugc-net': {
       ...createExam('ugc-net', 'UGC NET Paper 1', 'Teaching Exams', 'Advanced', 60, 50),
