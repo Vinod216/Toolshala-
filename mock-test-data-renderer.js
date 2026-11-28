@@ -29,7 +29,7 @@
     '2nd-grade': '2nd Grade teacher exam pattern ke saath high-yield revision mock tests.',
     '3rd-grade': '3rd Grade recruitment prep ke liye easy-to-start progressive mocks.',
     '1st-grade': '1st Grade lecturer level depth ke liye advanced mock-test sequence.',
-    pti: 'PTI teaching eligibility prep with sports-education and aptitude oriented MCQs.',
+    pti: 'Rajasthan PTI 3rd Grade (RSMSSB) ke liye Paper-I (GK & Psychology, 200 Marks) aur Paper-II (Physical Education, 260 Marks) par aadharit mock test practice.',
     'assistant-professor': 'Assistant Professor level conceptual + objective exam simulation practice.',
     'ugc-net': 'UGC NET (JRF & Assistant Professor) ke liye Paper-1 Teaching/Research Aptitude aur Paper-2 subject-wise practice sets.'
   };
@@ -308,6 +308,11 @@
                 title: 'UGC NET Paper 1 Mock Tests 1-10 | 50 Questions, 100 Marks | ToolShala',
                 description: 'Practice NTA UGC NET Paper 1 Mock Test 1 to 10 with 50 questions, 60-minute timer, covering all 10 units of Teaching & Research Aptitude on ToolShala.'
               }
+            : teachingExamSlug === 'pti'
+              ? {
+                  title: 'Rajasthan PTI 3rd Grade Mock Tests 1-10 | Paper 1 & Paper 2 | ToolShala',
+                  description: 'Practice Rajasthan PTI 3rd Grade Mock Test 1 to 10 aligned with RSMSSB Paper-I (100 Qs, 200 Marks) and Paper-II Physical Education (130 Qs, 260 Marks) on ToolShala.'
+                }
             : {
           title: `${exam.title} Mock Tests | Teaching Exams | ToolShala`,
           description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
@@ -424,6 +429,26 @@
           ? './dsssb-prt-mock-test-9.html'
           : teachingExamSlug === 'dsssb' && testNumber === 10
           ? './dsssb-prt-mock-test-10.html'
+          : teachingExamSlug === 'pti' && testNumber === 1
+          ? './pti-mock-test-1.html'
+          : teachingExamSlug === 'pti' && testNumber === 2
+          ? './pti-mock-test-2.html'
+          : teachingExamSlug === 'pti' && testNumber === 3
+          ? './pti-mock-test-3.html'
+          : teachingExamSlug === 'pti' && testNumber === 4
+          ? './pti-mock-test-4.html'
+          : teachingExamSlug === 'pti' && testNumber === 5
+          ? './pti-mock-test-5.html'
+          : teachingExamSlug === 'pti' && testNumber === 6
+          ? './pti-mock-test-6.html'
+          : teachingExamSlug === 'pti' && testNumber === 7
+          ? './pti-mock-test-7.html'
+          : teachingExamSlug === 'pti' && testNumber === 8
+          ? './pti-mock-test-8.html'
+          : teachingExamSlug === 'pti' && testNumber === 9
+          ? './pti-mock-test-9.html'
+          : teachingExamSlug === 'pti' && testNumber === 10
+          ? './pti-mock-test-10.html'
           : teachingExamSlug === '2nd-grade' && testNumber === 1
           ? './2nd-grade-mock-test-1.html'
           : teachingExamSlug === '2nd-grade' && testNumber === 2
@@ -570,6 +595,8 @@
                         ? `KVS PRT Tier-1 Mock Test ${testNumber} with 100 questions (300 marks) and a 120-minute timer covering General Reasoning, Numeric Ability, Computer Literacy, GK, English, and Hindi.`
                         : teachingExamSlug === 'ugc-net'
                           ? `UGC NET Paper-1 Mock Test ${testNumber} with 50 questions (100 marks) and a 60-minute timer covering all 10 units of Teaching & Research Aptitude.`
+                          : teachingExamSlug === 'pti'
+                            ? `Rajasthan PTI 3rd Grade Mock Test ${testNumber} covering Paper-I (GK & Educational Psychology) and Paper-II (Physical Education, Anatomy, Kinesiology, Yoga & Sports) with 1/3 negative marking.`
                         : `Mock Test ${testNumber} for ${exam.title} with exam-pattern questions and balanced difficulty coverage.`
         });
       }).join('');
