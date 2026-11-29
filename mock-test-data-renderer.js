@@ -30,7 +30,7 @@
     '3rd-grade': '3rd Grade recruitment prep ke liye easy-to-start progressive mocks.',
     '1st-grade': '1st Grade lecturer level depth ke liye advanced mock-test sequence.',
     pti: 'Rajasthan PTI 3rd Grade (RSMSSB) ke liye Paper-I (GK & Psychology, 200 Marks) aur Paper-II (Physical Education, 260 Marks) par aadharit mock test practice.',
-    'assistant-professor': 'Assistant Professor level conceptual + objective exam simulation practice.',
+    'assistant-professor': 'RPSC Assistant Professor (College Education) Paper-III ke liye Rajasthan History, Culture, Geography, Polity, Economy aur Current Affairs par aadharit 100 Qs (50 Marks) mock practice.',
     'ugc-net': 'UGC NET (JRF & Assistant Professor) ke liye Paper-1 Teaching/Research Aptitude aur Paper-2 subject-wise practice sets.'
   };
   const rajasthanExamHighlights = {
@@ -313,6 +313,11 @@
                   title: 'Rajasthan PTI 3rd Grade Mock Tests 1-10 | Paper 1 & Paper 2 | ToolShala',
                   description: 'Practice Rajasthan PTI 3rd Grade Mock Test 1 to 10 aligned with RSMSSB Paper-I (100 Qs, 200 Marks) and Paper-II Physical Education (130 Qs, 260 Marks) on ToolShala.'
                 }
+              : teachingExamSlug === 'assistant-professor'
+                ? {
+                    title: 'RPSC Assistant Professor Paper-III Mock Tests 1-10 | 100 Questions, 50 Marks | ToolShala',
+                    description: 'Practice RPSC Assistant Professor Paper-III (General Studies of Rajasthan) Mock Test 1 to 10 with 100 questions, 50 marks, and a 120-minute timer on ToolShala.'
+                  }
             : {
           title: `${exam.title} Mock Tests | Teaching Exams | ToolShala`,
           description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
@@ -449,6 +454,26 @@
           ? './pti-mock-test-9.html'
           : teachingExamSlug === 'pti' && testNumber === 10
           ? './pti-mock-test-10.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 1
+          ? './assistant-professor-mock-test-1.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 2
+          ? './assistant-professor-mock-test-2.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 3
+          ? './assistant-professor-mock-test-3.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 4
+          ? './assistant-professor-mock-test-4.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 5
+          ? './assistant-professor-mock-test-5.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 6
+          ? './assistant-professor-mock-test-6.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 7
+          ? './assistant-professor-mock-test-7.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 8
+          ? './assistant-professor-mock-test-8.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 9
+          ? './assistant-professor-mock-test-9.html'
+          : teachingExamSlug === 'assistant-professor' && testNumber === 10
+          ? './assistant-professor-mock-test-10.html'
           : teachingExamSlug === '2nd-grade' && testNumber === 1
           ? './2nd-grade-mock-test-1.html'
           : teachingExamSlug === '2nd-grade' && testNumber === 2
@@ -597,6 +622,8 @@
                           ? `UGC NET Paper-1 Mock Test ${testNumber} with 50 questions (100 marks) and a 60-minute timer covering all 10 units of Teaching & Research Aptitude.`
                           : teachingExamSlug === 'pti'
                             ? `Rajasthan PTI 3rd Grade Mock Test ${testNumber} covering Paper-I (GK & Educational Psychology) and Paper-II (Physical Education, Anatomy, Kinesiology, Yoga & Sports) with 1/3 negative marking.`
+                            : teachingExamSlug === 'assistant-professor'
+                              ? `RPSC Assistant Professor Paper-III Mock Test ${testNumber} with 100 questions (50 marks) and a 120-minute timer covering General Studies of Rajasthan (History, Art & Culture, Geography, Polity, Economy & Current Affairs).`
                         : `Mock Test ${testNumber} for ${exam.title} with exam-pattern questions and balanced difficulty coverage.`
         });
       }).join('');
