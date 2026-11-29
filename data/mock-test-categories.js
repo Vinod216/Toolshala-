@@ -56,7 +56,11 @@ window.mockTestData = (() => {
       description: 'Rajasthan PTI 3rd Grade (RSMSSB) mock tests covering Paper-I (100 Qs, 200 Marks: Rajasthan, India & World GK, Educational Psychology) and Paper-II (130 Qs, 260 Marks: Physical Education, Anatomy, Kinesiology, Yoga & Sports) with 1/3 negative marking.',
       practiceIntro: 'Attempt Rajasthan PTI 3rd Grade mock tests aligned with Paper-I (100 Qs, 200 Marks) and Paper-II (130 Qs, 260 Marks) with a 120-minute timer (-1/3rd negative marking).'
     },
-    'assistant-professor': createExam('assistant-professor', 'Assistant Professor', 'Teaching Exams', 'Advanced', 90, 75),
+    'assistant-professor': {
+      ...createExam('assistant-professor', 'Assistant Professor', 'Teaching Exams', 'Advanced', 120, 100),
+      description: 'RPSC Assistant Professor (College Education) Paper-III mock tests with 100 questions (50 marks) and a 120-minute timer covering History, Art, Culture, Geography, Polity, Economy and Contemporary Events of Rajasthan.',
+      practiceIntro: 'Attempt RPSC Assistant Professor Paper-III (General Studies of Rajasthan) mock tests with 100 questions, 50 marks, and a 120-minute timer (1/3rd negative marking).'
+    },
     'ugc-net': {
       ...createExam('ugc-net', 'UGC NET Paper 1', 'Teaching Exams', 'Advanced', 60, 50),
       description: 'UGC NET Paper 1 (Teaching & Research Aptitude) mock tests with 50 questions (100 marks) and a 60-minute timer covering all 10 official units.',
