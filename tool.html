@@ -17,7 +17,20 @@
       content="Use practical AI and career tools on ToolShala for students, freshers, and creators. Generate useful outputs instantly."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://toolshala.in/tool.html" />
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var allow = location.pathname.endsWith('/guide.html') ? 'slug'
+                  : location.pathname.endsWith('/tool.html') ? 'tool'
+                  : location.pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
+        var val = allow ? p.get(allow) : '';
+        var href = 'https://toolshala.in' + location.pathname + (val ? '?' + allow + '=' + encodeURIComponent(val) : '');
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = href;
+        document.head.appendChild(link);
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ToolShala Working Tool" />
     <meta
