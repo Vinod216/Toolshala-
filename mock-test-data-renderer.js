@@ -239,7 +239,16 @@
         : category.description;
     const categoryOverview = document.getElementById('category-overview');
     if (categoryOverview) {
-      categoryOverview.textContent = `${category.title} includes ${category.exams.length} exam tracks.`;
+      if (category.slug === 'rajasthan-govt-exams') {
+        const overviewSection = categoryOverview.closest('section.section-wrap');
+        if (overviewSection) {
+          overviewSection.remove();
+        } else {
+          categoryOverview.textContent = '';
+        }
+      } else {
+        categoryOverview.textContent = `${category.title} includes ${category.exams.length} exam tracks.`;
+      }
     }
 
     const examSections = document.getElementById('category-exam-sections');
@@ -250,7 +259,9 @@
 
         const examLink = categorySlug === 'teaching-exams'
           ? `./teaching-exams/${exam.slug}.html`
-          : `./exam.html?exam=${exam.slug}`;
+          : categorySlug === 'rajasthan-govt-exams'
+            ? `./rajasthan-govt-exams/${exam.slug}.html`
+            : `./exam.html?exam=${exam.slug}`;
 
         const examDescription = categorySlug === 'teaching-exams'
           ? (teachingExamHighlights[exam.slug] || exam.description)
@@ -318,8 +329,8 @@
                     title: 'RPSC Assistant Professor Paper-III Mock Tests 1-10 | 100 Questions, 50 Marks | ToolShala',
                     description: 'Practice RPSC Assistant Professor Paper-III (General Studies of Rajasthan) Mock Test 1 to 10 with 100 questions, 50 marks, and a 120-minute timer on ToolShala.'
                   }
-            : {
-          title: `${exam.title} Mock Tests | Teaching Exams | ToolShala`,
+                : {
+          title: `${exam.title} Mock Tests | ${exam.category} | ToolShala`,
           description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
         };
 
@@ -625,6 +636,115 @@
                             : teachingExamSlug === 'assistant-professor'
                               ? `RPSC Assistant Professor Paper-III Mock Test ${testNumber} with 100 questions (50 marks) and a 120-minute timer covering General Studies of Rajasthan (History, Art & Culture, Geography, Polity, Economy & Current Affairs).`
                         : `Mock Test ${testNumber} for ${exam.title} with exam-pattern questions and balanced difficulty coverage.`
+        });
+      }).join('');
+    }
+  }
+
+  const rajasthanExamSlug = document.body.getAttribute('data-rajasthan-exam');
+  if (rajasthanExamSlug) {
+    const exam = data.exams[rajasthanExamSlug];
+    if (!exam) return;
+
+    const rajasthanSeo = rajasthanExamSlug === 'ras'
+                  ? {
+                      title: 'RPSC RAS (Prelims) Mock Tests 1-10 | 150 Questions, 200 Marks | ToolShala',
+                      description: 'Practice RPSC RAS (Prelims) Mock Test 1 to 10 with 150 questions (200 Marks) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'sub-inspector'
+                  ? {
+                      title: 'Rajasthan Police Sub Inspector (RPSC SI) Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
+                      description: 'Practice Rajasthan Police Sub Inspector (RPSC SI) Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'constable'
+                  ? {
+                      title: 'Rajasthan Police Constable Mock Tests 1-10 | 150 Questions, 150 Marks | ToolShala',
+                      description: 'Practice Rajasthan Police Constable Mock Test 1 to 10 with 150 questions (150 Marks) and a 120-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'cet-12th'
+                  ? {
+                      title: 'Rajasthan CET (12th / Senior Secondary Level) Mock Tests 1-10 | 120 Questions, 240 Marks | ToolShala',
+                      description: 'Practice Rajasthan CET (12th / Senior Secondary Level) Mock Test 1 to 10 with 120 questions (240 Marks) and a 150-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'cet-graduation'
+                  ? {
+                      title: 'Rajasthan CET (Graduation Level) Mock Tests 1-10 | 150 Questions, 300 Marks | ToolShala',
+                      description: 'Practice Rajasthan CET (Graduation Level) Mock Test 1 to 10 with 150 questions (300 Marks) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'vdo'
+                  ? {
+                      title: 'Rajasthan VDO (Gram Vikas Adhikari) Mock Tests 1-10 | 160 Questions, 200 Marks | ToolShala',
+                      description: 'Practice Rajasthan VDO (Gram Vikas Adhikari) Mock Test 1 to 10 with 160 questions (200 Marks) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'patwar'
+                  ? {
+                      title: 'Rajasthan Patwari (RSSB Patwar) Mock Tests 1-10 | 150 Questions, 300 Marks | ToolShala',
+                      description: 'Practice Rajasthan Patwari (RSSB Patwar) Mock Test 1 to 10 with 150 questions (300 Marks) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'jail-prahari'
+                  ? {
+                      title: 'Rajasthan Jail Prahari (Warden) Mock Tests 1-10 | 100 Questions, 400 Marks | ToolShala',
+                      description: 'Practice Rajasthan Jail Prahari (Warden) Mock Test 1 to 10 with 100 questions (400 Marks) and a 120-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'lab-assistant'
+                  ? {
+                      title: 'Rajasthan Lab Assistant (Science / Geography) Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
+                      description: 'Practice Rajasthan Lab Assistant (Science / Geography) Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'woman-supervisor'
+                  ? {
+                      title: 'Rajasthan Woman Supervisor (Mahila Paryavekshak) Mock Tests 1-10 | 200 Questions, 200 Marks | ToolShala',
+                      description: 'Practice Rajasthan Woman Supervisor (Mahila Paryavekshak) Mock Test 1 to 10 with 200 questions (200 Marks) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'librarian'
+                  ? {
+                      title: 'Rajasthan Librarian Grade-III Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
+                      description: 'Practice Rajasthan Librarian Grade-III Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'stenographer'
+                  ? {
+                      title: 'Rajasthan Stenographer (RSSB) Mock Tests 1-10 | 150 Questions, 100 Marks (Each Paper) | ToolShala',
+                      description: 'Practice Rajasthan Stenographer (RSSB) Mock Test 1 to 10 with 150 questions (100 Marks (Each Paper)) and a 180-minute timer on ToolShala.'
+                    }
+                : rajasthanExamSlug === 'ldc'
+                  ? {
+                      title: 'Rajasthan LDC (Junior Assistant / Clerk Grade-II) Mock Tests 1-10 | 150 Questions, 100 Marks (Each Paper) | ToolShala',
+                      description: 'Practice Rajasthan LDC (Junior Assistant / Clerk Grade-II) Mock Test 1 to 10 with 150 questions (100 Marks (Each Paper)) and a 180-minute timer on ToolShala.'
+                    }
+                : {
+          title: `${exam.title} Mock Tests | Rajasthan Govt Exams | ToolShala`,
+          description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
+        };
+
+    document.title = rajasthanSeo.title;
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', rajasthanSeo.description);
+    }
+    setSeoMetaContent('meta[property="og:title"]', rajasthanSeo.title);
+    setSeoMetaContent('meta[property="og:description"]', rajasthanSeo.description);
+    setCanonicalUrl(`${SITE_ORIGIN}/mock-test/rajasthan-govt-exams/${encodeURIComponent(rajasthanExamSlug)}.html`);
+
+    const examTitle = document.getElementById('rajasthan-exam-title') || document.getElementById('teaching-exam-title');
+    const examIntro = document.getElementById('rajasthan-exam-intro') || document.getElementById('teaching-exam-intro');
+    const examOverview = document.getElementById('rajasthan-exam-overview') || document.getElementById('teaching-exam-overview');
+    const mockList = document.getElementById('rajasthan-exam-mocks') || document.getElementById('teaching-exam-mocks');
+
+    if (examTitle) examTitle.textContent = `${exam.title} Mock Tests`;
+    if (examIntro) examIntro.textContent = exam.practiceIntro || `Prepare for ${exam.title} with structured practice. Attempt all 10 mock tests in sequence to improve speed, accuracy, and exam confidence.`;
+    if (examOverview) examOverview.textContent = `${exam.title} practice pack includes 10 mock tests with ${exam.questionsCount || 100} questions each and ${exam.duration || '120 min'} duration.`;
+
+    if (mockList) {
+      mockList.innerHTML = Array.from({ length: 10 }, (_, index) => {
+        const testNumber = index + 1;
+        const customCtaLink = `./${rajasthanExamSlug}-mock-test-${testNumber}.html`;
+        return buildMockCard({
+          badge: `Mock Test ${testNumber}`,
+          meta: `${exam.questionsCount || 100} Qs • ${exam.duration || '120 min'}`,
+          ctaLabel: 'Attempt Test',
+          ctaLink: customCtaLink,
+          title: `${exam.title} Mock Test ${testNumber}`,
+          description: `${exam.title} Mock Test ${testNumber} with ${exam.questionsCount || 100} questions (${exam.duration || '120 min'}) aligned to the latest RPSC/RSSB syllabus.`
         });
       }).join('');
     }
