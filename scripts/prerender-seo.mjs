@@ -1,18 +1,17 @@
 #!/usr/bin/env node
 /**
- * ToolShala SEO Pre-renderer & Canonical Fixer
- * --------------------------------------------
- * Fixes Google Search Console indexing issues (~354+ "Not indexed" pages):
- *   1. Removes conflicting hardcoded <link rel="canonical"> from guide.html, tool.html, mock-test/exam.html
- *      and injects a synchronous <head> canonical + meta robots tag.
- *   2. Pre-renders static HTML pages for all guides, tools, and mock-test hubs so Googlebot receives
- *      unique <title>, <meta description>, <link rel="canonical">, and populated <h1> + content
- *      without waiting for DOMContentLoaded JS execution.
- *   3. Generates a clean, deduplicated sitemap.xml with all static pages.
+ * ToolShala SEO Pre-renderer & Canonical Fixer (Fixed)
+ * ----------------------------------------------------
+ * 1. Patches guide.html, tool.html, mock-test/exam.html with a single synchronous <head> canonical + robots tag.
+ * 2. Pre-renders static HTML pages in /guides/, /tools/, and /mock-test/exams/ with:
+ *    - Strictly ONE <link rel="canonical"> (removes the dynamic canonical script from static outputs)
+ *    - Updated <title>, <meta description>, og:title, og:description, og:url, twitter:title, twitter:description
+ *    - Fixed relative CSS/JS/Nav links (handles both "file" and "./file" and "../file")
+ *    - Body data attributes (data-guide-slug, data-tool-id, data-mock-exam) + populated <h1>
  *
- * Usage:
- *   node scripts/prerender-seo.mjs
- *   (Add to package.json "build": "node scripts/prerender-seo.mjs")
+ * Note: Ensure script.js and mock-test-data-renderer.js fall back to
+ *   document.body.dataset.guideSlug / dataset.toolId / dataset.mockExam
+ *   when window.location.search has no query param.
  */
 
 import fs from 'node:fs';
@@ -45,11 +44,7 @@ function escapeHtml(str = '') {
 function loadBrowserDataFile(relPath) {
   const code = readIfExists(relPath);
   if (!code) return {};
-  const sandbox = {
-    window: {},
-    globalThis: {},
-    console,
-  };
+  const sandbox = { window: {}, globalThis: {}, console };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
@@ -61,17 +56,16 @@ function loadBrowserDataFile(relPath) {
   return sandbox;
 }
 
-// 1. Patch guide.html, tool.html, mock-test/exam.html with synchronous <head> canonical
 const SYNC_HEAD_CANONICAL = `    <meta name="robots" content="index, follow" />
-    <script>
+    <script data-sync-canonical="true">
       (function () {
         var p = new URLSearchParams(window.location.search);
-        var path = window.location.pathname;
-        var param = path.endsWith('/guide.html') ? 'slug'
-                  : path.endsWith('/tool.html') ? 'tool'
-                  : path.endsWith('/mock-test/exam.html') ? 'exam' : '';
+        var pathname = window.location.pathname;
+        var param = pathname.endsWith('/guide.html') ? 'slug'
+                  : pathname.endsWith('/tool.html') ? 'tool'
+                  : pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
         var val = param ? p.get(param) : '';
-        var canonicalHref = '${SITE_ORIGIN}' + path + (val ? '?' + param + '=' + encodeURIComponent(val) : '');
+        var canonicalHref = '${SITE_ORIGIN}' + pathname + (val ? '?' + param + '=' + encodeURIComponent(val) : '');
         var existing = document.querySelector('link[rel="canonical"]');
         if (existing) {
           existing.setAttribute('href', canonicalHref);
@@ -84,16 +78,50 @@ const SYNC_HEAD_CANONICAL = `    <meta name="robots" content="index, follow" />
       })();
     </script>`;
 
+function stripDynamicCanonical(html) {
+  return html
+    .replace(/\s*<script[^>]*data-sync-canonical="true"[^>]*>[\s\S]*?<\/script>\s*/gi, '\n')
+    .replace(/\s*<script>\s*\(function\s*\(\)\s*\{[\s\S]*?var canonicalHref[\s\S]*?\}\)\(\);\s*<\/script>\s*/gi, '\n')
+    .replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
+}
+
+function updateSocialMeta(html, { title, desc, url }) {
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
+    .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`)
+    .replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${desc}" />`)
+    .replace(/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${title}" />`)
+    .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${desc}" />`);
+}
+
+function rewriteRootRelativePaths(html, prefix) {
+  const rootFiles = [
+    'styles.css',
+    'script.js',
+    'index.html',
+    'guide.html',
+    'tool.html',
+    'mock-test.html',
+    'about.html',
+    'contact.html',
+  ];
+  let out = html;
+  for (const file of rootFiles) {
+    const escaped = file.replace('.', '\\.');
+    out = out.replace(new RegExp(`(href|src)=["'](?:\\./)?${escaped}["']`, 'g'), `$1="${prefix}${file}"`);
+  }
+  out = out.replace(/(href|src)=["'](?:\.\/)?data\//g, `$1="${prefix}data/`);
+  return out;
+}
+
 function patchShellFile(relPath) {
   let html = readIfExists(relPath);
   if (!html) return false;
-  // Remove hardcoded canonical pointing to bare /guide.html or /tool.html
-  html = html.replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
-  // Remove duplicate static robots tag if we're injecting our block
+  html = stripDynamicCanonical(html);
   html = html.replace(/\s*<meta\s+name=["']robots["'][^>]*>\s*/gi, '\n');
-  if (!html.includes('var canonicalHref =')) {
-    html = html.replace(/<\/head>/i, `${SYNC_HEAD_CANONICAL}\n  </head>`);
-  }
+  html = html.replace(/<\/head>/i, `${SYNC_HEAD_CANONICAL}\n  </head>`);
   writeFileEnsureDir(relPath, html);
   console.log(`[PATCHED] ${relPath} (synchronous <head> canonical + robots)`);
   return true;
@@ -103,7 +131,6 @@ patchShellFile('guide.html');
 patchShellFile('tool.html');
 patchShellFile('mock-test/exam.html');
 
-// 2. Load data files for static pre-rendering (optional if data files exist)
 const articlesEnv = loadBrowserDataFile('data/articles.js');
 const toolsEnv = loadBrowserDataFile('data/tool-definitions.js');
 const mockEnv = loadBrowserDataFile('data/mock-test-categories.js');
@@ -119,7 +146,7 @@ const examsObj = (mockEnv.MOCK_TEST_DATA && mockEnv.MOCK_TEST_DATA.exams) || {};
 
 const prerenderedUrls = [];
 
-// Pre-render static guides (/guides/<slug>.html)
+// 1. Pre-render static guides (/guides/<slug>.html)
 const guideShell = readIfExists('guide.html');
 if (guideShell && articlesList.length > 0) {
   for (const item of articlesList) {
@@ -127,18 +154,11 @@ if (guideShell && articlesList.length > 0) {
     const title = escapeHtml(`${item.title || item.slug} | ToolShala`);
     const desc = escapeHtml(item.description || item.summary || `Read ${item.title || item.slug} on ToolShala.`);
     const url = `${SITE_ORIGIN}/guides/${item.slug}.html`;
-    let out = guideShell
-      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
-      .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`)
-      .replace(/href="styles\.css"/g, 'href="../styles.css"')
-      .replace(/src="script\.js"/g, 'src="../script.js"')
-      .replace(/src="data\//g, 'src="../data/')
-      .replace(/href="index\.html"/g, 'href="../index.html"')
-      .replace(/href="guide\.html"/g, 'href="../guide.html"')
-      .replace(/href="mock-test\.html"/g, 'href="../mock-test.html"')
-      .replace(/href="about\.html"/g, 'href="../about.html"')
-      .replace(/href="contact\.html"/g, 'href="../contact.html"')
-      .replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    let out = stripDynamicCanonical(guideShell);
+    out = updateSocialMeta(out, { title, desc, url });
+    out = rewriteRootRelativePaths(out, '../');
+    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/<body([^>]*)>/i, `<body$1 data-guide-slug="${escapeHtml(item.slug)}">`);
     if (item.title) {
       out = out.replace(/(<h1[^>]*data-guide-title[^>]*>)(<\/h1>)/i, `$1${escapeHtml(item.title)}$2`);
     }
@@ -148,7 +168,7 @@ if (guideShell && articlesList.length > 0) {
   console.log(`[SSG] Pre-rendered ${articlesList.length} static guide pages in /guides/`);
 }
 
-// Pre-render static tools (/tools/<slug>.html)
+// 2. Pre-render static tools (/tools/<slug>.html)
 const toolShell = readIfExists('tool.html');
 const toolKeys = Object.keys(toolsObj);
 if (toolShell && toolKeys.length > 0) {
@@ -158,15 +178,11 @@ if (toolShell && toolKeys.length > 0) {
     const title = escapeHtml(`${t.title || key} | ToolShala`);
     const desc = escapeHtml(t.description || `Use free online ${t.title || key} on ToolShala.`);
     const url = `${SITE_ORIGIN}/tools/${key}.html`;
-    let out = toolShell
-      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
-      .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`)
-      .replace(/href="styles\.css"/g, 'href="../styles.css"')
-      .replace(/src="script\.js"/g, 'src="../script.js"')
-      .replace(/src="data\//g, 'src="../data/')
-      .replace(/href="index\.html"/g, 'href="../index.html"')
-      .replace(/href="mock-test\.html"/g, 'href="../mock-test.html"')
-      .replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    let out = stripDynamicCanonical(toolShell);
+    out = updateSocialMeta(out, { title, desc, url });
+    out = rewriteRootRelativePaths(out, '../');
+    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/<body([^>]*)>/i, `<body$1 data-tool-id="${escapeHtml(key)}">`);
     if (t.title) {
       out = out.replace(/(<h1[^>]*>)(<\/h1>)/i, `$1${escapeHtml(t.title)}$2`);
     }
@@ -176,7 +192,7 @@ if (toolShell && toolKeys.length > 0) {
   console.log(`[SSG] Pre-rendered ${toolKeys.length} static tool pages in /tools/`);
 }
 
-// Pre-render static exam hubs (/mock-test/exams/<slug>.html)
+// 3. Pre-render static exam hubs (/mock-test/exams/<slug>.html)
 const examShell = readIfExists('mock-test/exam.html');
 const examKeys = Object.keys(examsObj);
 if (examShell && examKeys.length > 0) {
@@ -186,14 +202,19 @@ if (examShell && examKeys.length > 0) {
     const title = escapeHtml(`${ex.title || key} Mock Test | ToolShala`);
     const desc = escapeHtml(ex.description || `Attempt free ${ex.title || key} mock tests on ToolShala.`);
     const url = `${SITE_ORIGIN}/mock-test/exams/${key}.html`;
-    let out = examShell
-      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
-      .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`)
-      .replace(/href="\.\.\/styles\.css"/g, 'href="../../styles.css"')
-      .replace(/src="\.\.\/script\.js"/g, 'src="../../script.js"')
-      .replace(/src="\.\.\/data\//g, 'src="../../data/')
-      .replace(/src="\.\.\/mock-test-data-renderer\.js"/g, 'src="../../mock-test-data-renderer.js"')
-      .replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    let out = stripDynamicCanonical(examShell);
+    out = updateSocialMeta(out, { title, desc, url });
+    out = out
+      .replace(/(href|src)=["']\.\.\/styles\.css["']/g, '$1="../../styles.css"')
+      .replace(/(href|src)=["']\.\.\/script\.js["']/g, '$1="../../script.js"')
+      .replace(/(href|src)=["']\.\.\/data\//g, '$1="../../data/')
+      .replace(/(href|src)=["']\.\.\/index\.html["']/g, '$1="../../index.html"')
+      .replace(/(href|src)=["']\.\.\/mock-test\.html["']/g, '$1="../../mock-test.html"')
+      .replace(/(href|src)=["']\.\.\/about\.html["']/g, '$1="../../about.html"')
+      .replace(/(href|src)=["']\.\.\/contact\.html["']/g, '$1="../../contact.html"')
+      .replace(/(href|src)=["'](?:\.\/)?mock-test-data-renderer\.js["']/g, '$1="../mock-test-data-renderer.js"');
+    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/<body([^>]*)>/i, `<body$1 data-mock-exam="${escapeHtml(key)}">`);
     if (ex.title) {
       out = out.replace(/(<h1[^>]*id=["']exam-title["'][^>]*>)(<\/h1>)/i, `$1${escapeHtml(ex.title)} Mock Tests$2`);
     }
