@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const SITE_ORIGIN = 'https://toolshala.in';
 const ROOT = process.cwd();
-const TODAY = '2026-07-07';
+const TODAY = 'new Date().toISOString().slice(0, 10)';
 
 const context = { window: {}, console };
 vm.createContext(context);
