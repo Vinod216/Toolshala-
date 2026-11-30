@@ -66,12 +66,71 @@ window.mockTestData = (() => {
       description: 'UGC NET Paper 1 (Teaching & Research Aptitude) mock tests with 50 questions (100 marks) and a 60-minute timer covering all 10 official units.',
       practiceIntro: 'Attempt UGC NET Paper 1 mock tests with 50 questions and a 60-minute timer for JRF and Assistant Professor readiness.'
     },
-    ras: createExam('ras', 'RAS', 'Rajasthan Govt Exams', 'Advanced', 90, 75), 'sub-inspector': createExam('sub-inspector', 'Sub Inspector', 'Rajasthan Govt Exams'),
-    constable: createExam('constable', 'Constable', 'Rajasthan Govt Exams', 'Beginner', 45, 40), 'cet-12th': createExam('cet-12th', 'CET 12th', 'Rajasthan Govt Exams', 'Beginner', 45, 40),
-    'cet-graduation': createExam('cet-graduation', 'CET Graduation', 'Rajasthan Govt Exams'), vdo: createExam('vdo', 'VDO', 'Rajasthan Govt Exams'), patwar: createExam('patwar', 'Patwar', 'Rajasthan Govt Exams'),
-    'jail-prahari': createExam('jail-prahari', 'Jail Prahari', 'Rajasthan Govt Exams', 'Beginner', 45, 40), 'lab-assistant': createExam('lab-assistant', 'Lab Assistant', 'Rajasthan Govt Exams', 'Beginner', 45, 40),
-    'woman-supervisor': createExam('woman-supervisor', 'Woman Supervisor', 'Rajasthan Govt Exams'), librarian: createExam('librarian', 'Librarian', 'Rajasthan Govt Exams'),
-    stenographer: createExam('stenographer', 'Stenographer', 'Rajasthan Govt Exams', 'Beginner', 45, 40), ldc: createExam('ldc', 'LDC', 'Rajasthan Govt Exams', 'Beginner', 45, 40),
+    ras: {
+      ...createExam('ras', 'RAS', 'Rajasthan Govt Exams', 'Advanced', 180, 150),
+      description: 'RPSC RAS (Prelims) mock tests with 150 questions (200 Marks) and a 180-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt RPSC RAS (Prelims) mock tests with 150 questions, 200 Marks, and a 180-minute timer (1/3rd Negative Marking).'
+    },
+    'sub-inspector': {
+      ...createExam('sub-inspector', 'Sub Inspector', 'Rajasthan Govt Exams', 'Advanced', 120, 100),
+      description: 'Rajasthan Police Sub Inspector (RPSC SI) mock tests with 100 questions (200 Marks (Each Paper)) and a 120-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Police Sub Inspector (RPSC SI) mock tests with 100 questions, 200 Marks (Each Paper), and a 120-minute timer (1/3rd Negative Marking).'
+    },
+    constable: {
+      ...createExam('constable', 'Constable', 'Rajasthan Govt Exams', 'Intermediate', 120, 150),
+      description: 'Rajasthan Police Constable mock tests with 150 questions (150 Marks) and a 120-minute timer (1/4th (0.25) Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Police Constable mock tests with 150 questions, 150 Marks, and a 120-minute timer (1/4th (0.25) Negative Marking).'
+    },
+    'cet-12th': {
+      ...createExam('cet-12th', 'CET 12th', 'Rajasthan Govt Exams', 'Intermediate', 150, 120),
+      description: 'Rajasthan CET (12th / Senior Secondary Level) mock tests with 120 questions (240 Marks) and a 150-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan CET (12th / Senior Secondary Level) mock tests with 120 questions, 240 Marks, and a 150-minute timer (1/3rd Negative Marking).'
+    },
+    'cet-graduation': {
+      ...createExam('cet-graduation', 'CET Graduation', 'Rajasthan Govt Exams', 'Intermediate', 180, 150),
+      description: 'Rajasthan CET (Graduation Level) mock tests with 150 questions (300 Marks) and a 180-minute timer (No / As per RSSB Scheme).',
+      practiceIntro: 'Attempt Rajasthan CET (Graduation Level) mock tests with 150 questions, 300 Marks, and a 180-minute timer (No / As per RSSB Scheme).'
+    },
+    vdo: {
+      ...createExam('vdo', 'VDO', 'Rajasthan Govt Exams', 'Intermediate', 180, 160),
+      description: 'Rajasthan VDO (Gram Vikas Adhikari) mock tests with 160 questions (200 Marks) and a 180-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan VDO (Gram Vikas Adhikari) mock tests with 160 questions, 200 Marks, and a 180-minute timer (1/3rd Negative Marking).'
+    },
+    patwar: {
+      ...createExam('patwar', 'Patwar', 'Rajasthan Govt Exams', 'Intermediate', 180, 150),
+      description: 'Rajasthan Patwari (RSSB Patwar) mock tests with 150 questions (300 Marks) and a 180-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Patwari (RSSB Patwar) mock tests with 150 questions, 300 Marks, and a 180-minute timer (1/3rd Negative Marking).'
+    },
+    'jail-prahari': {
+      ...createExam('jail-prahari', 'Jail Prahari', 'Rajasthan Govt Exams', 'Beginner', 120, 100),
+      description: 'Rajasthan Jail Prahari (Warden) mock tests with 100 questions (400 Marks) and a 120-minute timer (1/4th (-1 Mark) Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Jail Prahari (Warden) mock tests with 100 questions, 400 Marks, and a 120-minute timer (1/4th (-1 Mark) Negative Marking).'
+    },
+    'lab-assistant': {
+      ...createExam('lab-assistant', 'Lab Assistant', 'Rajasthan Govt Exams', 'Intermediate', 120, 100),
+      description: 'Rajasthan Lab Assistant (Science / Geography) mock tests with 100 questions (200 Marks (Each Paper)) and a 120-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Lab Assistant (Science / Geography) mock tests with 100 questions, 200 Marks (Each Paper), and a 120-minute timer (1/3rd Negative Marking).'
+    },
+    'woman-supervisor': {
+      ...createExam('woman-supervisor', 'Woman Supervisor', 'Rajasthan Govt Exams', 'Intermediate', 180, 200),
+      description: 'Rajasthan Woman Supervisor (Mahila Paryavekshak) mock tests with 200 questions (200 Marks) and a 180-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Woman Supervisor (Mahila Paryavekshak) mock tests with 200 questions, 200 Marks, and a 180-minute timer (1/3rd Negative Marking).'
+    },
+    librarian: {
+      ...createExam('librarian', 'Librarian', 'Rajasthan Govt Exams', 'Intermediate', 120, 100),
+      description: 'Rajasthan Librarian Grade-III mock tests with 100 questions (200 Marks (Each Paper)) and a 120-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan Librarian Grade-III mock tests with 100 questions, 200 Marks (Each Paper), and a 120-minute timer (1/3rd Negative Marking).'
+    },
+    stenographer: {
+      ...createExam('stenographer', 'Stenographer', 'Rajasthan Govt Exams', 'Intermediate', 180, 150),
+      description: 'Rajasthan Stenographer (RSSB) mock tests with 150 questions (100 Marks (Each Paper)) and a 180-minute timer (As per RSSB Scheme).',
+      practiceIntro: 'Attempt Rajasthan Stenographer (RSSB) mock tests with 150 questions, 100 Marks (Each Paper), and a 180-minute timer (As per RSSB Scheme).'
+    },
+    ldc: {
+      ...createExam('ldc', 'LDC', 'Rajasthan Govt Exams', 'Intermediate', 180, 150),
+      description: 'Rajasthan LDC (Junior Assistant / Clerk Grade-II) mock tests with 150 questions (100 Marks (Each Paper)) and a 180-minute timer (1/3rd Negative Marking).',
+      practiceIntro: 'Attempt Rajasthan LDC (Junior Assistant / Clerk Grade-II) mock tests with 150 questions, 100 Marks (Each Paper), and a 180-minute timer (1/3rd Negative Marking).'
+    },
     'ssc-cgl': createExam('ssc-cgl', 'SSC CGL', 'Central Govt Exams'), 'ssc-gd': createExam('ssc-gd', 'SSC GD (Constable)', 'Central Govt Exams', 'Beginner', 45, 40),
     'delhi-police': createExam('delhi-police', 'Delhi Police', 'Central Govt Exams'), 'ssc-chsl': createExam('ssc-chsl', 'SSC CHSL', 'Central Govt Exams'), mts: createExam('mts', 'MTS', 'Central Govt Exams', 'Beginner', 45, 40),
     ntpc: createExam('ntpc', 'NTPC', 'Central Govt Exams'), 'technician-grade-3': createExam('technician-grade-3', 'Technician Grade 3', 'Central Govt Exams'), 'technician-grade-1': createExam('technician-grade-1', 'Technician Grade 1', 'Central Govt Exams'),
