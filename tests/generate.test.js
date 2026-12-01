@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { handler } from './generate.js';
+import { handler } from '../netlify/functions/generate.js';
 
 const originalFetch = globalThis.fetch;
 const originalGeminiApiKey = process.env.GEMINI_API_KEY;
