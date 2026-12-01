@@ -751,14 +751,17 @@
     }
   }
 
-  const examSlug = new URLSearchParams(window.location.search).get('exam');
+  const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
+  const examSlug = queryExamSlug || document.body?.dataset?.mockExam;
   const examPage = document.getElementById('mock-exam-page');
   if (examPage && examSlug) {
     const exam = data.exams[examSlug];
     if (!exam) return;
     document.title = `${exam.title} Mock Test Practice | ToolShala`;
     setSeoMetaContent('meta[name="description"]', `${exam.title} mock test practice with exam-focused MCQs, timing guidance, and preparation support on ToolShala.`);
-    setCanonicalUrl(`${SITE_ORIGIN}/mock-test/exam.html?exam=${encodeURIComponent(exam.slug)}`);
+    if (queryExamSlug) {
+      setCanonicalUrl(`${SITE_ORIGIN}/mock-test/exam.html?exam=${encodeURIComponent(exam.slug)}`);
+    }
     document.getElementById('exam-title').textContent = exam.title;
     document.getElementById('exam-description').textContent = exam.description;
     document.getElementById('exam-meta').textContent = `${exam.category} • ${exam.questionsCount} questions • ${exam.duration}`;

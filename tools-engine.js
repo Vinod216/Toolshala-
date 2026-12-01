@@ -5605,7 +5605,7 @@ ${senderName}`;
 
     const params = new URLSearchParams(window.location.search);
     const requestedToolId = params.get('tool');
-    const toolId = requestedToolId || toolDefinitions[0].id;
+    const toolId = requestedToolId || document.body?.dataset?.toolId || toolDefinitions[0].id;
     const hasInvalidToolQuery = Boolean(requestedToolId) && !isValidToolId(requestedToolId);
     const tool = hasInvalidToolQuery ? null : getToolById(toolId);
     const toolFields = tool ? getToolFields(tool) : [];
@@ -5644,7 +5644,9 @@ ${senderName}`;
       outputNode.setAttribute('aria-busy', 'false');
       outputNode.innerHTML = '<p class="text-slate-600">Invalid tool URL. Go back to <a href="./tools.html" class="text-teal-700 underline">Tools</a> and choose a valid tool.</p>';
       setRobotsMeta('noindex, follow');
-      setCanonicalUrl(`${SITE_ORIGIN}/tools.html`);
+      if (requestedToolId) {
+        setCanonicalUrl(`${SITE_ORIGIN}/tools.html`);
+      }
       if (window.console && typeof window.console.warn === 'function') {
         window.console.warn(`[ToolShala] Invalid tool query value: ${requestedToolId}`);
       }
@@ -5663,7 +5665,9 @@ ${senderName}`;
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     const canonicalToolUrl = `${SITE_ORIGIN}/tool.html?tool=${encodeURIComponent(tool.id)}`;
     const searchableDescription = tool.metaDescription || tool.description;
-    setCanonicalUrl(canonicalToolUrl);
+    if (requestedToolId) {
+      setCanonicalUrl(canonicalToolUrl);
+    }
     setRobotsMeta('index, follow');
     if (metaDescription) metaDescription.setAttribute('content', searchableDescription);
     if (ogTitle) ogTitle.setAttribute('content', `${tool.title} | ToolShala`);

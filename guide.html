@@ -16,8 +16,7 @@
       name="description"
       content="ToolShala guide page template for students and freshers. Full article content can be added later using the same slug and metadata structure."
     />
-    <meta name="robots" content="index, follow" />
-    <script>
+<script>
       (function () {
         var p = new URLSearchParams(window.location.search);
         var allow = location.pathname.endsWith('/guide.html') ? 'slug'
@@ -49,6 +48,27 @@
         "headline": "ToolShala Guide",
         "description": "Metadata-first guide page template for ToolShala."
       }
+    </script>
+    <meta name="robots" content="index, follow" />
+    <script data-sync-canonical="true">
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var pathname = window.location.pathname;
+        var param = pathname.endsWith('/guide.html') ? 'slug'
+                  : pathname.endsWith('/tool.html') ? 'tool'
+                  : pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
+        var val = param ? p.get(param) : '';
+        var canonicalHref = 'https://toolshala.in' + pathname + (val ? '?' + param + '=' + encodeURIComponent(val) : '');
+        var existing = document.querySelector('link[rel="canonical"]');
+        if (existing) {
+          existing.setAttribute('href', canonicalHref);
+        } else {
+          var link = document.createElement('link');
+          link.setAttribute('rel', 'canonical');
+          link.setAttribute('href', canonicalHref);
+          document.head.appendChild(link);
+        }
+      })();
     </script>
   </head>
   <body class="bg-white text-slate-800">
