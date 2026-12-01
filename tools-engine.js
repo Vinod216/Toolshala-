@@ -249,9 +249,39 @@
   };
 
   const PHOTO_TO_TEXT_CONFIG = {
-    endpoint: '/api/photo-to-text',
     maxFileSize: 8 * 1024 * 1024,
     allowedTypes: new Set(['image/jpeg', 'image/png', 'image/webp'])
+  };
+  const TESSERACT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  let tesseractScriptPromise = null;
+
+  const loadTesseract = () => {
+    if (window.Tesseract) {
+      return Promise.resolve(window.Tesseract);
+    }
+    if (tesseractScriptPromise) {
+      return tesseractScriptPromise;
+    }
+
+    tesseractScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = TESSERACT_SCRIPT_URL;
+      script.async = true;
+      script.onload = () => {
+        if (window.Tesseract) {
+          resolve(window.Tesseract);
+        } else {
+          reject(new Error('Tesseract.js could not be initialized. Please try again.'));
+        }
+      };
+      script.onerror = () => reject(new Error('Could not load the OCR engine. Check your connection and try again.'));
+      document.head.appendChild(script);
+    });
+
+    return tesseractScriptPromise.catch((error) => {
+      tesseractScriptPromise = null;
+      throw error;
+    });
   };
 
   const LECTURE_NOTES_IMAGE_CONFIG = {
@@ -3794,7 +3824,7 @@ ${senderName}`;
       input = document.createElement('select');
       input.className = 'field-select';
       input.innerHTML = `<option value="">Select ${escapeHtml(field.label)}</option>${(field.options || [])
-        .map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`)
+        .map((option) => `<option value="${escapeHtml(option.value)}"${option.value === field.defaultValue ? ' selected' : ''}>${escapeHtml(option.label)}</option>`)
         .join('')}`;
     } else if (field.type === 'file') {
       input = document.createElement('input');
@@ -5452,6 +5482,7 @@ ${senderName}`;
       return false;
     }
 
+    let previewUrl = '';
     const fieldWrap = fileInput.closest('.field-wrap');
     const preview = document.createElement('div');
     preview.className = 'photo-preview hidden';
@@ -5533,27 +5564,27 @@ ${senderName}`;
       loadingNode.classList.remove('hidden');
 
       try {
-        const imageData = await readFileAsDataUrl(file);
-        const imageBase64 = imageData.replace(/^data:[^;]+;base64,/i, '');
-        if (!imageBase64) {
-          throw new Error('Could not read the selected image. Please try another file.');
-        }
-        const response = await fetch(PHOTO_TO_TEXT_CONFIG.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            imageBase64,
-            fileName: file.name || 'uploaded-image',
-            mimeType: file.type
-          })
+        loadingNode.textContent = 'Loading OCR engine...';
+        const tesseract = await loadTesseract();
+        const language = formNode.querySelector('[name="language"]')?.value || 'eng+hin';
+        const worker = await tesseract.createWorker(language, undefined, {
+          logger: (message) => {
+            if (message.status === 'recognizing text') {
+              const percentage = Math.round((message.progress || 0) * 100);
+              loadingNode.textContent = `Recognizing text... ${percentage}%`;
+            } else if (message.status) {
+              loadingNode.textContent = 'Preparing OCR language data...';
+            }
+          }
         });
-
-        const payload = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          throw new Error(String(payload?.error || `Request failed with status ${response.status}`).trim());
+        let text;
+        try {
+          loadingNode.textContent = 'Recognizing text... 0%';
+          const result = await worker.recognize(file);
+          text = String(result?.data?.text || '').trim();
+        } finally {
+          await worker.terminate();
         }
-
-        const text = String(payload?.text || '').trim();
         if (!text) {
           throw new Error('No readable text was found in this image. Try a clearer or higher-resolution photo.');
         }

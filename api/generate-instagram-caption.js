@@ -1,38 +1,7 @@
-const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
+import { generateWithFallback } from '../lib/ai-provider-fallback.js';
+
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-
-const CAPTION_SCHEMA = {
-  name: 'instagram_caption_response',
-  strict: true,
-  schema: {
-    type: 'object',
-    additionalProperties: false,
-    properties: {
-      visualAnalysis: { type: 'string' },
-      captions: {
-        type: 'array',
-        minItems: 5,
-        maxItems: 5,
-        items: {
-          type: 'object',
-          additionalProperties: false,
-          properties: {
-            text: { type: 'string' },
-            style: { type: 'string' },
-            bestPick: { type: 'boolean' },
-            hashtags: {
-              type: 'array',
-              items: { type: 'string' }
-            }
-          },
-          required: ['text', 'style', 'bestPick', 'hashtags']
-        }
-      }
-    },
-    required: ['visualAnalysis', 'captions']
-  }
-};
 
 const clean = (value = '') => String(value).trim();
 
@@ -52,7 +21,7 @@ const parseModelJson = (rawContent = '') => {
 };
 
 const buildUserContent = ({ topic, contentType, tone, keywords, image }) => {
-  const prompt = [
+  return [
     'Generate Instagram caption options in structured JSON.',
     `Topic/Text Input: ${topic}`,
     `Content Type: ${contentType}`,
@@ -69,26 +38,12 @@ const buildUserContent = ({ topic, contentType, tone, keywords, image }) => {
     '- Include optional hashtag suggestions (0-5 per caption).',
     '- Exactly one caption must have bestPick=true; all others false.'
   ].join('\n');
-
-  if (!image) return prompt;
-
-  return [
-    { type: 'text', text: prompt },
-    { type: 'image_url', image_url: { url: `data:${image.mimeType};base64,${image.base64}` } }
-  ];
 };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
-  }
-
-  const apiKey = String(process.env.INSTAGRAM_CAPTION_API_KEY || process.env.VISION_API_KEY || process.env.OPENAI_API_KEY || '').trim();
-  if (!apiKey) {
-    return res.status(500).json({
-      error: 'Instagram Caption Generator is not configured. Add INSTAGRAM_CAPTION_API_KEY, VISION_API_KEY, or OPENAI_API_KEY on the server.'
-    });
   }
 
   const body = req.body || {};
@@ -120,44 +75,21 @@ export default async function handler(req, res) {
     image = { mimeType, base64: normalizedBase64 };
   }
 
-  const systemPrompt = [
-    'You are a social media caption strategist for creators, students, and personal brands.',
-    'You can analyze images for social-media context when one is provided.',
-    'Generate natural, engaging, platform-ready Instagram captions in clean English.',
-    'Mix lengths and styles across options and include emojis only when they fit naturally.',
-    'Return exactly valid JSON matching the requested schema.'
-  ].join(' ');
-
   try {
-    const openAiResponse = await fetch(OPENAI_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: process.env.INSTAGRAM_CAPTION_MODEL || process.env.VISION_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini',
-        temperature: 0.7,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: buildUserContent({ topic, contentType, tone, keywords, image }) }
-        ],
-        response_format: {
-          type: 'json_schema',
-          json_schema: CAPTION_SCHEMA
-        }
-      })
+    const generation = await generateWithFallback({
+      prompt: buildUserContent({ topic, contentType, tone, keywords, image }),
+      systemPrompt: [
+        'You are a social media caption strategist for creators, students, and personal brands.',
+        'You can analyze images for social-media context when one is provided.',
+        'Generate natural, engaging, platform-ready Instagram captions in clean English.',
+        'Mix lengths and styles across options and include emojis only when they fit naturally.',
+        'Return exactly valid JSON matching the requested schema.'
+      ].join(' '),
+      image,
+      jsonMode: true,
+      mode: image ? 'vision' : 'text'
     });
-
-    const responseJson = await openAiResponse.json().catch(() => ({}));
-    if (!openAiResponse.ok) {
-      return res.status(openAiResponse.status).json({
-        error: responseJson?.error?.message || 'OpenAI request failed.'
-      });
-    }
-
-    const modelContent = responseJson?.choices?.[0]?.message?.content || '';
-    const parsed = parseModelJson(modelContent);
+    const parsed = parseModelJson(generation.text);
 
     if (!parsed || !Array.isArray(parsed?.captions) || parsed.captions.length !== 5) {
       return res.status(502).json({ error: 'Model response was not valid structured JSON.' });
@@ -185,7 +117,10 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ visualAnalysis: clean(parsed.visualAnalysis), captions: normalized });
   } catch (error) {
-    return res.status(500).json({
+    if (error?.code === 'provider_config_missing') {
+      return res.status(500).json({ error: 'Instagram Caption Generator is not configured.' });
+    }
+    return res.status(error?.statusCode || 503).json({
       error: 'Unable to generate captions at the moment. Please try again.'
     });
   }
