@@ -34,8 +34,14 @@
     phi: 'φ', omega: 'ω', times: '×', cdot: '·', div: '÷',
     pm: '±', leq: '≤', geq: '≥', neq: '≠', approx: '≈',
     propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
-    Rightarrow: '⇒', Leftrightarrow: '⇔', circ: '∘', degree: '°',
-    quad: ' ', qquad: '  ', space: ' ', comma: ','
+    Rightarrow: '⇒', Leftrightarrow: '⇔', circ: '°', degree: '°',
+    angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
+    cup: '∪', cap: '∩', subset: '⊂', in: '∈', notin: '∉',
+    forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
+    equiv: '≡', cong: '≅', sim: '∼', therefore: '∴', because: '∵',
+    ldots: '…', cdots: '⋯',
+    quad: ' ', qquad: '  ', space: ' ', comma: ',',
+    ';': ' ', ',': ' ', ':': ' ', '!': ''
   };
 
   const renderMath = (value = '') => {
@@ -55,6 +61,15 @@
           continue;
         }
       }
+      if (source.startsWith('\\binom', index)) {
+        const nArg = readArgument(source, index + 6);
+        const kArg = nArg && readArgument(source, nArg.end);
+        if (nArg && kArg) {
+          html += `C(${renderMath(nArg.content)}, ${renderMath(kArg.content)})`;
+          index = kArg.end;
+          continue;
+        }
+      }
       if (source.startsWith('\\sqrt', index)) {
         const radicand = readArgument(source, index + 5);
         if (radicand) {
@@ -63,7 +78,7 @@
           continue;
         }
       }
-      if (source.startsWith('\\text', index)) {
+      if (source.startsWith('\\text', index) && !/^\\text(?:bf|it|rm)\b/.test(source.slice(index))) {
         const text = readArgument(source, index + 5);
         if (text) {
           html += escapeHtml(text.content);
@@ -71,10 +86,52 @@
           continue;
         }
       }
+      if (/^\\(?:mathbf|textbf)\b/.test(source.slice(index))) {
+        const cmdLen = source.startsWith('\\mathbf', index) ? 7 : 7;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<strong>${renderMath(arg.content)}</strong>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mathrm|textrm)\b/.test(source.slice(index))) {
+        const arg = readArgument(source, index + 7);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:textit|emph)\b/.test(source.slice(index))) {
+        const cmdLen = source.startsWith('\\textit', index) ? 7 : 5;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<em>${renderMath(arg.content)}</em>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\overline', index)) {
+        const arg = readArgument(source, index + 9);
+        if (arg) {
+          html += `<span style="text-decoration:overline">${renderMath(arg.content)}</span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source[index] === '^') {
+        const degMatch = /^\^(?:\{\s*\\(?:circ|degree)\s*\}|\\(?:circ|degree)\b)/.exec(source.slice(index));
+        if (degMatch) {
+          html += '°';
+          index += degMatch[0].length;
+          continue;
+        }
+      }
       const suffix = source[index] === '^' || source[index] === '_' ? source[index] : '';
       if (suffix) {
         const argument = readArgument(source, index + 1);
-        const simple = argument || (/^[A-Za-z0-9+-]/.exec(source.slice(index + 1)) || [])[0];
+        const simple = argument || (/^(?:\\[A-Za-z]+|[A-Za-z0-9+-])/.exec(source.slice(index + 1)) || [])[0];
         if (simple) {
           const content = typeof simple === 'string' ? simple : simple.content;
           const end = typeof simple === 'string' ? index + 1 + simple.length : simple.end;
@@ -105,7 +162,7 @@
       .replace(/&lt;\/?(?:b|i|u|strong|em|br|p|div|span|ul|ol|li|sup|sub)(?:\s+[^&]*?)?&gt;/gi, '')
       .replace(/&lt;\/?[a-z][^&]*?&gt;/gi, '')
       .replace(/<[^>]*>/g, '');
-    const pattern = /(\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\\(?:frac|sqrt|text)\s*\{|\\[A-Za-z]+)/g;
+    const pattern = /(\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline)\s*\{|\\[A-Za-z]+)/g;
     let result = '';
     let last = 0;
     let match;
@@ -118,11 +175,11 @@
           last = pattern.lastIndex;
           continue;
         }
-        const command = match[1].slice(1, match[1].indexOf('{'));
-        if (command === 'frac') {
+        const command = match[1].slice(1, match[1].indexOf('{')).trim();
+        if (command === 'frac' || command === 'binom') {
           const denominator = readArgument(source, argument.end);
           if (denominator) {
-            result += renderMath(`\\frac{${argument.content}}{${denominator.content}}`);
+            result += renderMath(`\\${command}{${argument.content}}{${denominator.content}}`);
             last = denominator.end;
             pattern.lastIndex = denominator.end;
             continue;
@@ -140,6 +197,7 @@
     return result
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
       .replace(/(^|<br>)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
       .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
       .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
