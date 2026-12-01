@@ -86,33 +86,51 @@ function stripDynamicCanonical(html) {
 }
 
 function updateSocialMeta(html, { title, desc, url }) {
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
-    .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`)
-    .replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`)
-    .replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${desc}" />`)
-    .replace(/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${url}" />`)
-    .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${title}" />`)
-    .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${desc}" />`);
+  const updates = [
+    [/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`],
+    [/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${desc}" />`],
+    [/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`],
+    [/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${desc}" />`],
+    [/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${url}" />`],
+    [/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${title}" />`],
+    [/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${desc}" />`],
+  ];
+  let out = html;
+  for (const [pattern, replacement] of updates) {
+    if (pattern.test(out)) {
+      out = out.replace(pattern, replacement);
+    } else {
+      out = out.replace(/<\/head>/i, `    ${replacement}\n  </head>`);
+    }
+  }
+  return out;
 }
 
 function rewriteRootRelativePaths(html, prefix) {
   const rootFiles = [
     'styles.css',
     'script.js',
+    'mock-test-data-renderer.js',
+    'toolshala-ai-provider.js',
+    'tools-engine.js',
     'index.html',
     'guide.html',
     'tool.html',
     'mock-test.html',
     'about.html',
     'contact.html',
+    'tools.html',
+    'opportunities.html',
+    'career.html',
+    'templates.html',
+    'guides.html',
   ];
   let out = html;
   for (const file of rootFiles) {
     const escaped = file.replace('.', '\\.');
-    out = out.replace(new RegExp(`(href|src)=["'](?:\\./)?${escaped}["']`, 'g'), `$1="${prefix}${file}"`);
+    out = out.replace(new RegExp(`(href|src)=["'](?:\\.\\.?/)*${escaped}([?#][^"']*)?["']`, 'gi'), `$1="${prefix}${file}$2"`);
   }
-  out = out.replace(/(href|src)=["'](?:\.\/)?data\//g, `$1="${prefix}data/`);
+  out = out.replace(/(href|src)=["'](?:\.\.?\/)*data\/([^"']*)["']/gi, `$1="${prefix}data/$2"`);
   return out;
 }
 
@@ -139,10 +157,15 @@ const articlesList = Array.isArray(articlesEnv.ARTICLES)
   ? articlesEnv.ARTICLES
   : Array.isArray(articlesEnv.articles)
   ? articlesEnv.articles
+  : Array.isArray(articlesEnv.ToolShalaArticleContent?.collections?.seoGuides)
+  ? articlesEnv.ToolShalaArticleContent.collections.seoGuides
   : [];
 
-const toolsObj = toolsEnv.TOOL_DEFINITIONS || toolsEnv.toolDefinitions || {};
-const examsObj = (mockEnv.MOCK_TEST_DATA && mockEnv.MOCK_TEST_DATA.exams) || {};
+const toolDefinitions = toolsEnv.TOOL_DEFINITIONS || toolsEnv.toolDefinitions || toolsEnv.ToolShalaToolDefinitions || {};
+const toolsObj = Array.isArray(toolDefinitions)
+  ? Object.fromEntries(toolDefinitions.filter((tool) => tool?.id).map((tool) => [tool.id, tool]))
+  : toolDefinitions;
+const examsObj = mockEnv.MOCK_TEST_DATA?.exams || mockEnv.mockTestData?.exams || {};
 
 const prerenderedUrls = [];
 
@@ -151,18 +174,20 @@ const guideShell = readIfExists('guide.html');
 if (guideShell && articlesList.length > 0) {
   for (const item of articlesList) {
     if (!item || !item.slug) continue;
-    const title = escapeHtml(`${item.title || item.slug} | ToolShala`);
-    const desc = escapeHtml(item.description || item.summary || `Read ${item.title || item.slug} on ToolShala.`);
-    const url = `${SITE_ORIGIN}/guides/${item.slug}.html`;
+    const slug = String(item.slug).replace(/^\/?guides\//, '').replace(/^\/+/, '');
+    if (!slug) continue;
+    const title = escapeHtml(item.metaTitle || `${item.title || slug} | ToolShala`);
+    const desc = escapeHtml(item.description || item.metaDescription || item.summary || `Read ${item.title || slug} on ToolShala.`);
+    const url = `${SITE_ORIGIN}/guides/${slug}.html`;
     let out = stripDynamicCanonical(guideShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../');
     out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
-    out = out.replace(/<body([^>]*)>/i, `<body$1 data-guide-slug="${escapeHtml(item.slug)}">`);
+    out = out.replace(/<body([^>]*)>/i, `<body$1 data-guide-slug="${escapeHtml(slug)}">`);
     if (item.title) {
       out = out.replace(/(<h1[^>]*data-guide-title[^>]*>)(<\/h1>)/i, `$1${escapeHtml(item.title)}$2`);
     }
-    writeFileEnsureDir(`guides/${item.slug}.html`, out);
+    writeFileEnsureDir(`guides/${slug}.html`, out);
     prerenderedUrls.push({ loc: url, priority: '0.75' });
   }
   console.log(`[SSG] Pre-rendered ${articlesList.length} static guide pages in /guides/`);
@@ -204,15 +229,7 @@ if (examShell && examKeys.length > 0) {
     const url = `${SITE_ORIGIN}/mock-test/exams/${key}.html`;
     let out = stripDynamicCanonical(examShell);
     out = updateSocialMeta(out, { title, desc, url });
-    out = out
-      .replace(/(href|src)=["']\.\.\/styles\.css["']/g, '$1="../../styles.css"')
-      .replace(/(href|src)=["']\.\.\/script\.js["']/g, '$1="../../script.js"')
-      .replace(/(href|src)=["']\.\.\/data\//g, '$1="../../data/')
-      .replace(/(href|src)=["']\.\.\/index\.html["']/g, '$1="../../index.html"')
-      .replace(/(href|src)=["']\.\.\/mock-test\.html["']/g, '$1="../../mock-test.html"')
-      .replace(/(href|src)=["']\.\.\/about\.html["']/g, '$1="../../about.html"')
-      .replace(/(href|src)=["']\.\.\/contact\.html["']/g, '$1="../../contact.html"')
-      .replace(/(href|src)=["'](?:\.\/)?mock-test-data-renderer\.js["']/g, '$1="../mock-test-data-renderer.js"');
+    out = rewriteRootRelativePaths(out, '../../');
     out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
     out = out.replace(/<body([^>]*)>/i, `<body$1 data-mock-exam="${escapeHtml(key)}">`);
     if (ex.title) {

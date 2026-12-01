@@ -16,8 +16,7 @@
       name="description"
       content="Use practical AI and career tools on ToolShala for students, freshers, and creators. Generate useful outputs instantly."
     />
-    <meta name="robots" content="index, follow" />
-    <script>
+<script>
       (function () {
         var p = new URLSearchParams(window.location.search);
         var allow = location.pathname.endsWith('/guide.html') ? 'slug'
@@ -49,6 +48,27 @@
     <meta name="twitter:image" content="https://toolshala.in/og-cover.svg" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="./styles.css" />
+    <meta name="robots" content="index, follow" />
+    <script data-sync-canonical="true">
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var pathname = window.location.pathname;
+        var param = pathname.endsWith('/guide.html') ? 'slug'
+                  : pathname.endsWith('/tool.html') ? 'tool'
+                  : pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
+        var val = param ? p.get(param) : '';
+        var canonicalHref = 'https://toolshala.in' + pathname + (val ? '?' + param + '=' + encodeURIComponent(val) : '');
+        var existing = document.querySelector('link[rel="canonical"]');
+        if (existing) {
+          existing.setAttribute('href', canonicalHref);
+        } else {
+          var link = document.createElement('link');
+          link.setAttribute('rel', 'canonical');
+          link.setAttribute('href', canonicalHref);
+          document.head.appendChild(link);
+        }
+      })();
+    </script>
   </head>
   <body class="bg-white text-slate-800">
     <header class="top-nav sticky top-0 z-50">

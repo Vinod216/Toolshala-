@@ -36,13 +36,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const path = window.location.pathname || '/';
     const filePath = path.endsWith('/index.html') ? path.replace(/index\.html$/, '') : path;
     const params = new URLSearchParams(window.location.search);
+    const queryToolId = params.get('tool');
+    const toolId = queryToolId || document.body?.dataset?.toolId;
+    const querySlug = params.get('slug');
+    const slug = querySlug || document.body?.dataset?.guideSlug;
 
-    if (filePath.endsWith('/tool.html') && params.get('tool')) {
-      return `${filePath}?tool=${encodeURIComponent(params.get('tool'))}`;
+    if (filePath.endsWith('/tool.html') && toolId) {
+      return queryToolId ? `${filePath}?tool=${encodeURIComponent(queryToolId)}` : filePath;
     }
 
-    if (filePath.endsWith('/guide.html') && params.get('slug')) {
-      return `${filePath}?slug=${encodeURIComponent(params.get('slug'))}`;
+    if (filePath.endsWith('/guide.html') && slug) {
+      return querySlug ? `${filePath}?slug=${encodeURIComponent(querySlug)}` : filePath;
     }
 
     if (filePath.endsWith('/mock-test/exam.html') && params.get('exam')) {
@@ -53,6 +57,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const setupCanonicalDefaults = () => {
+    if (
+      document.body?.dataset?.guideSlug ||
+      document.body?.dataset?.toolId ||
+      document.body?.dataset?.mockExam
+    ) {
+      return;
+    }
     setCanonicalUrl(`${SITE_ORIGIN}${getCanonicalPathWithAllowedQuery()}`);
   };
 
@@ -1517,12 +1528,15 @@ window.ToolShalaTemplateFeedback = {
     }
 
     const params = new URLSearchParams(window.location.search);
-    const slug = normalizeGuideSlug(params.get('slug') || '');
+    const querySlug = params.get('slug');
+    const slug = normalizeGuideSlug(querySlug || document.body?.dataset?.guideSlug || '');
     const guide = seoGuides.find((entry) => normalizeGuideSlug(entry.slug) === slug);
 
     if (!guide) {
       setRobotsMeta('noindex, follow');
-      setCanonicalUrl(`${SITE_ORIGIN}/guides.html`);
+      if (querySlug) {
+        setCanonicalUrl(`${SITE_ORIGIN}/guides.html`);
+      }
       root.innerHTML = `<section class="section-wrap"><div class="no-results"><p class="empty-title">This page doesn't seem to exist.</p><p class="empty-desc">Let's get you back to something useful.</p><div class="empty-actions"><a href="./guides.html" class="btn-primary">Browse All Guides</a><a href="./index.html" class="btn-secondary">Go Back Home</a></div></div></section>`;
       return;
     }
@@ -1719,7 +1733,9 @@ window.ToolShalaTemplateFeedback = {
 
     const canonicalGuidePath = getGuidePath(guide);
     const canonicalGuideUrl = `${SITE_ORIGIN}/guide.html?slug=${encodeURIComponent(normalizeGuideSlug(canonicalGuidePath))}`;
-    setCanonicalUrl(canonicalGuideUrl);
+    if (querySlug) {
+      setCanonicalUrl(canonicalGuideUrl);
+    }
 
     const schemaNode = document.getElementById('guideSchema');
     if (schemaNode) {
