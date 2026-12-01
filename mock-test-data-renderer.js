@@ -215,8 +215,10 @@
   if (categorySlug) {
     const category = data.categories.find((c) => c.slug === categorySlug);
     if (!category) return;
-    document.getElementById('category-title').textContent = category.title;
-    document.getElementById('category-intro').textContent = category.slug === 'teaching-exams'
+    const categoryTitleEl = document.getElementById('category-title');
+    if (categoryTitleEl) categoryTitleEl.textContent = category.title;
+    const categoryIntroEl = document.getElementById('category-intro');
+    if (categoryIntroEl) categoryIntroEl.textContent = category.slug === 'teaching-exams'
       ? 'Teaching Exams ke liye exam-wise preparation hub. Apna exam select karo aur BSTC, PTET, REET, CTET, 3rd Grade, 2nd Grade, 1st Grade, KVS PRT, UGC NET aur other tracks par smart practice start karo.'
       : category.slug === 'rajasthan-govt-exams'
         ? 'Rajasthan Govt Exams ke liye exam-wise preparation hub. RAS, Sub Inspector, CET 12th, CET Graduation, VDO, Patwar, Jail Prahari aur other tracks par structured practice start karo.'
@@ -241,10 +243,10 @@
     if (categoryOverview) {
       if (category.slug === 'rajasthan-govt-exams') {
         const overviewSection = categoryOverview.closest('section.section-wrap');
-        if (overviewSection) {
+        if (overviewSection && !overviewSection.querySelector('#category-exam-sections')) {
           overviewSection.remove();
         } else {
-          categoryOverview.textContent = '';
+          categoryOverview.textContent = `${category.title} includes ${category.exams.length} exam tracks.`;
         }
       } else {
         categoryOverview.textContent = `${category.title} includes ${category.exams.length} exam tracks.`;
@@ -738,14 +740,13 @@
       mockList.innerHTML = Array.from({ length: 10 }, (_, index) => {
         const testNumber = index + 1;
         const customCtaLink = `./${rajasthanExamSlug}-mock-test-${testNumber}.html`;
-        return buildMockCard({
-          badge: `Mock Test ${testNumber}`,
-          meta: `${exam.questionsCount || 100} Qs • ${exam.duration || '120 min'}`,
-          ctaLabel: 'Attempt Test',
+        return cardForExam({
+          ...exam,
+          difficulty: `Mock Test ${testNumber}`,
           ctaLink: customCtaLink,
           title: `${exam.title} Mock Test ${testNumber}`,
           description: `${exam.title} Mock Test ${testNumber} with ${exam.questionsCount || 100} questions (${exam.duration || '120 min'}) aligned to the latest RPSC/RSSB syllabus.`
-        });
+        }, 'Attempt Test');
       }).join('');
     }
   }
