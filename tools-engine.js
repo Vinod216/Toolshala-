@@ -252,7 +252,13 @@
     maxFileSize: 8 * 1024 * 1024,
     allowedTypes: new Set(['image/jpeg', 'image/png', 'image/webp'])
   };
-  const TESSERACT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  const TESSERACT_SCRIPT_URLS = [
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'
+  ];
+  const TESSERACT_WORKER_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js';
+  const TESSERACT_CORE_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5/tesseract-core.wasm.js';
+  const TESSERACT_LANG_URL = 'https://tessdata.projectnaptha.com/4.0.0';
   let tesseractScriptPromise = null;
 
   const loadTesseract = () => {
@@ -264,52 +270,37 @@
     }
 
     tesseractScriptPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = TESSERACT_SCRIPT_URL;
-      script.async = true;
-      script.onload = () => {
-        if (window.Tesseract) {
-          resolve(window.Tesseract);
-        } else {
-          reject(new Error('Tesseract.js could not be initialized. Please try again.'));
+      const loadScript = (index, previousError = null) => {
+        if (index >= TESSERACT_SCRIPT_URLS.length) {
+          reject(new Error('Could not load the OCR engine from either CDN.', { cause: previousError }));
+          return;
         }
+
+        const script = document.createElement('script');
+        script.src = TESSERACT_SCRIPT_URLS[index];
+        script.async = true;
+        script.onload = () => {
+          if (window.Tesseract) {
+            resolve(window.Tesseract);
+            return;
+          }
+          script.remove();
+          loadScript(index + 1, new Error(`Tesseract.js did not initialize from ${script.src}.`));
+        };
+        script.onerror = () => {
+          script.remove();
+          loadScript(index + 1, new Error(`Could not load Tesseract.js from ${script.src}.`));
+        };
+        document.head.appendChild(script);
       };
-      script.onerror = () => reject(new Error('Could not load the OCR engine. Check your connection and try again.'));
-      document.head.appendChild(script);
+
+      loadScript(0);
     });
 
     return tesseractScriptPromise.catch((error) => {
       tesseractScriptPromise = null;
       throw error;
     });
-  };
-
-  const LECTURE_NOTES_IMAGE_CONFIG = {
-    endpoint: '/api/summarize-notes-image',
-    maxFileSize: 4 * 1024 * 1024,
-    allowedTypes: PHOTO_TO_TEXT_CONFIG.allowedTypes
-  };
-
-  const NOTES_TO_BULLETS_IMAGE_CONFIG = {
-    endpoint: '/api/notes-to-bullets-image',
-    maxFileSize: 4 * 1024 * 1024,
-    allowedTypes: PHOTO_TO_TEXT_CONFIG.allowedTypes
-  };
-
-  const FLASHCARD_IMAGE_CONFIG = {
-    endpoint: '/api/generate-flashcards-image',
-    maxFileSize: 4 * 1024 * 1024,
-    allowedTypes: PHOTO_TO_TEXT_CONFIG.allowedTypes
-  };
-
-  const IMAGE_QUIZ_CONFIG = {
-    endpoint: '/api/generate-image-quiz',
-    maxOriginalFileSize: 4 * 1024 * 1024,
-    maxOptimizedImageSize: Math.floor(3.5 * 1024 * 1024),
-    maxRequestPayloadSize: Math.floor(5.25 * 1024 * 1024),
-    maxDimension: 1600,
-    jpegQualities: [0.82, 0.74, 0.66, 0.58],
-    allowedTypes: PHOTO_TO_TEXT_CONFIG.allowedTypes
   };
 
   const buildPromptFromValues = (toolId, values = {}) => {
@@ -4335,7 +4326,7 @@ ${senderName}`;
     }
 
     if (!optimizedBlob || optimizedBlob.size > maxOutputBytes) {
-      throw new Error('Image is too detailed to process safely. Please crop it to the notes area or upload a smaller/clearer image.');
+      throw new Error('Image is too detailed to process safely. Please crop it to the text area or upload a smaller/clearer image.');
     }
 
     const optimizedDataUrl = await blobToDataUrl(optimizedBlob);
@@ -4345,7 +4336,7 @@ ${senderName}`;
     return {
       imageBase64,
       mimeType: 'image/jpeg',
-      fileName: file.name || 'uploaded-study-image',
+      fileName: file.name || 'uploaded-photo',
       originalSize: file.size,
       optimizedSize: optimizedBlob.size,
       width: targetWidth,
@@ -4371,1109 +4362,26 @@ ${senderName}`;
     return '';
   };
 
-  const setupQuizMcqGeneratorTool = ({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields }) => {
-    const notesField = formNode.querySelector('[name="notesText"]')?.closest('.field-wrap');
-    const topicInput = formNode.querySelector('[name="topicSubject"]');
-    const notesInput = formNode.querySelector('[name="notesText"]');
-    if (!notesField || !topicInput || !notesInput) {
-      return false;
+  const extractPhotoTextWithVision = async (file) => {
+    const image = await optimizeVisionImageForUpload(file, {
+      maxDimension: 1400,
+      maxOutputBytes: Math.floor(1.35 * 1024 * 1024),
+      qualities: [0.82, 0.72, 0.62, 0.52, 0.42, 0.34]
+    });
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: 'Transcribe all visible text in the attached image exactly. Preserve line breaks and return only the transcribed text. Do not summarize or describe the image.',
+        image: { base64: image.imageBase64, mimeType: image.mimeType },
+        mode: 'vision'
+      })
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(String(payload?.error || `Server OCR request failed with status ${response.status}.`).trim());
     }
-
-    const modeWrap = document.createElement('div');
-    modeWrap.className = 'quiz-mode-switch';
-    modeWrap.innerHTML = `
-      <p class="field-label">Choose input mode</p>
-      <div class="quiz-mode-tabs" role="tablist" aria-label="Quiz input mode">
-        <button type="button" class="quiz-mode-tab is-active" data-quiz-mode="text" aria-selected="true">Text Input</button>
-        <button type="button" class="quiz-mode-tab" data-quiz-mode="image" aria-selected="false">Image Upload</button>
-      </div>
-      <p class="field-helper">Text mode keeps the existing notes-based flow. Image mode reads a normal gallery/file upload and generates questions from visible content.</p>
-    `;
-    formNode.insertBefore(modeWrap, formNode.firstChild);
-
-    const imageWrap = document.createElement('div');
-    imageWrap.className = 'field-wrap hidden';
-    imageWrap.innerHTML = `
-      <label class="field-label" for="tool-field-quizImage">Upload Image <span class="field-required">*</span></label>
-      <input class="field-input" id="tool-field-quizImage" name="quizImage" type="file" accept="image/jpeg,image/png,image/webp">
-      <p class="field-helper">Upload a clear JPEG, PNG, or WEBP image under 4 MB. Images are resized/compressed before upload so the request stays safely below Netlify limits. The main picker uses normal gallery/file selection and does not force camera.</p>
-      <p id="tool-field-quizImage-error" class="field-error hidden" data-field-error="true" aria-live="polite"></p>
-    `;
-    notesField.parentNode.insertBefore(imageWrap, notesField.nextSibling);
-
-    const fileInput = imageWrap.querySelector('[name="quizImage"]');
-    const preview = document.createElement('div');
-    preview.className = 'photo-preview hidden';
-    preview.setAttribute('aria-live', 'polite');
-    preview.innerHTML = '<img alt="Selected image preview" /><p data-photo-file-meta></p><button type="button" class="btn-secondary mt-3" data-clear-quiz-image>Remove image</button>';
-    imageWrap.appendChild(preview);
-    const previewImage = preview.querySelector('img');
-    const previewMeta = preview.querySelector('[data-photo-file-meta]');
-    const clearImageButton = preview.querySelector('[data-clear-quiz-image]');
-
-    let activeMode = 'text';
-    let lastValues = null;
-    let variantCount = 0;
-
-    const getSelectedQuizImage = () => fileInput?.files?.[0] || null;
-
-    const validateQuizImage = (file) => {
-      if (!file) return 'Please select an image first.';
-      if (!IMAGE_QUIZ_CONFIG.allowedTypes.has(file.type)) return 'Unsupported image type. Please upload a JPEG, PNG, or WEBP image.';
-      if (file.size > IMAGE_QUIZ_CONFIG.maxOriginalFileSize) return `Image too large. Please upload a smaller image (under ${formatFileSize(IMAGE_QUIZ_CONFIG.maxOriginalFileSize)}).`;
-      return '';
-    };
-
-    const clearPreview = () => {
-      preview.classList.add('hidden');
-      previewImage?.removeAttribute('src');
-      if (previewMeta) previewMeta.textContent = '';
-    };
-
-    const setMode = (mode) => {
-      activeMode = mode === 'image' ? 'image' : 'text';
-      modeWrap.querySelectorAll('[data-quiz-mode]').forEach((button) => {
-        const selected = button.dataset.quizMode === activeMode;
-        button.classList.toggle('is-active', selected);
-        button.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      const textRequired = activeMode === 'text';
-      notesField.classList.toggle('hidden', !textRequired);
-      imageWrap.classList.toggle('hidden', textRequired);
-      notesInput.required = textRequired;
-      topicInput.required = textRequired;
-      fileInput.required = !textRequired;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [topicInput, notesInput, fileInput].forEach(clearFieldError);
-      renderOutput({ outputNode, result: null, tool });
-    };
-
-
-    const loadImageElement = async (file) => {
-      let imageDataUrl = '';
-      try {
-        imageDataUrl = await readFileAsDataUrl(file);
-      } catch (error) {
-        throw new Error(error?.message || 'Could not read the selected image. Please try another file.');
-      }
-
-      return new Promise((resolve, reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error(`Could not decode ${file?.name || 'the selected image'} in this browser. Please try a different clear JPEG, PNG, or WEBP image.`));
-        image.src = imageDataUrl;
-      });
-    };
-
-    const getPayloadByteSize = (payload) => new TextEncoder().encode(JSON.stringify(payload)).length;
-
-    const optimizeImageForQuizUpload = async (file) => {
-      const validationMessage = validateQuizImage(file);
-      if (validationMessage) throw new Error(validationMessage);
-
-      const image = await loadImageElement(file);
-      const width = image.naturalWidth || image.width;
-      const height = image.naturalHeight || image.height;
-      if (!width || !height) {
-        throw new Error('Invalid image payload. Please upload a readable JPEG, PNG, or WEBP image.');
-      }
-
-      const scale = Math.min(1, IMAGE_QUIZ_CONFIG.maxDimension / Math.max(width, height));
-      const targetWidth = Math.max(1, Math.round(width * scale));
-      const targetHeight = Math.max(1, Math.round(height * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
-      const context = canvas.getContext('2d', { alpha: false });
-      if (!context) throw new Error('Could not optimize this image in your browser. Please try another image.');
-      context.fillStyle = '#ffffff';
-      context.fillRect(0, 0, targetWidth, targetHeight);
-      context.drawImage(image, 0, 0, targetWidth, targetHeight);
-
-      let optimizedBlob = null;
-      for (const quality of IMAGE_QUIZ_CONFIG.jpegQualities) {
-        const candidate = await canvasToBlobSafe(canvas, 'image/jpeg', quality);
-        if (!candidate) continue;
-        optimizedBlob = candidate;
-        if (candidate.size <= IMAGE_QUIZ_CONFIG.maxOptimizedImageSize) break;
-      }
-
-      if (!optimizedBlob || optimizedBlob.size > IMAGE_QUIZ_CONFIG.maxOptimizedImageSize) {
-        throw new Error(`Image too large. Please upload a smaller image (under ${formatFileSize(IMAGE_QUIZ_CONFIG.maxOriginalFileSize)}).`);
-      }
-
-      const imageData = await blobToDataUrl(optimizedBlob);
-      const imageBase64 = imageData.replace(/^data:[^;]+;base64,/i, '');
-      if (!imageBase64) {
-        throw new Error('Invalid image payload. Please upload the image again.');
-      }
-
-      return {
-        imageBase64,
-        mimeType: 'image/jpeg',
-        optimizedSize: optimizedBlob.size,
-        originalSize: file.size,
-        fileName: file.name || 'uploaded-image'
-      };
-    };
-
-    const collectTextValues = () => {
-      const values = {};
-      toolFields.forEach((field) => {
-        const input = formNode.querySelector(`[name="${field.key}"]`);
-        values[field.key] = input ? input.value.trim() : '';
-      });
-      return values;
-    };
-
-    const collectImageValues = async (reuseValues = null) => {
-      if (reuseValues?.imageBase64) return reuseValues;
-      const file = getSelectedQuizImage();
-      const validationMessage = validateQuizImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'quizImage', validationMessage);
-        throw new Error(validationMessage);
-      }
-      const commonValues = collectTextValues();
-      const optimizedImage = await optimizeImageForQuizUpload(file);
-      const payload = {
-        topicSubject: commonValues.topicSubject,
-        questionCount: commonValues.questionCount,
-        difficulty: commonValues.difficulty,
-        questionType: commonValues.questionType,
-        imageBase64: optimizedImage.imageBase64,
-        mimeType: optimizedImage.mimeType,
-        fileName: optimizedImage.fileName
-      };
-      if (getPayloadByteSize(payload) > IMAGE_QUIZ_CONFIG.maxRequestPayloadSize) {
-        throw new Error(`Image too large. Please upload a smaller image (under ${formatFileSize(IMAGE_QUIZ_CONFIG.maxOriginalFileSize)}).`);
-      }
-      return payload;
-    };
-
-    const validateImageValues = (values) => {
-      const count = Number(values.questionCount || 0);
-      const fieldErrors = {};
-      if (!Number.isInteger(count) || count < 3 || count > 25) fieldErrors.questionCount = 'Please choose between 3 and 25 questions.';
-      if (!values.difficulty) fieldErrors.difficulty = 'Difficulty is required.';
-      if (!values.questionType) fieldErrors.questionType = 'Question Type is required.';
-      if (Object.keys(fieldErrors).length) return { fieldErrors, formError: 'Please correct the highlighted field.' };
-      return null;
-    };
-
-    const generateImageQuiz = async (values) => {
-      const response = await fetch(IMAGE_QUIZ_CONFIG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const serverError = String(payload?.error || `Request failed with status ${response.status}`).trim();
-        if (serverError === 'Provider not configured') {
-          throw new Error('Image quiz is not configured. Please set the provider environment variables.');
-        }
-        if (serverError === 'Image too large') {
-          throw new Error(`Image too large. Please upload a smaller image (under ${formatFileSize(IMAGE_QUIZ_CONFIG.maxOriginalFileSize)}).`);
-        }
-        if (serverError === 'Invalid image payload') {
-          throw new Error('Invalid image payload. Please upload the image again.');
-        }
-        throw new Error(serverError);
-      }
-      const text = String(payload?.text || '').trim();
-      if (!text) throw new Error('AI provider returned an empty quiz response.');
-      return { type: 'text', text, copyLabel: 'Copy Quiz', fileName: 'toolshala-image-quiz.txt' };
-    };
-
-    const runGeneration = async ({ regenerate = false } = {}) => {
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      toolFields.forEach((field) => clearFieldError(formNode.querySelector(`[name="${field.key}"]`)));
-      clearFieldError(fileInput);
-
-      let values;
-      let result;
-      submitButton.disabled = true;
-      if (generateMoreButton) generateMoreButton.disabled = true;
-      resetButton.disabled = true;
-      submitButton.dataset.defaultLabel = submitButton.dataset.defaultLabel || submitButton.textContent;
-      submitButton.textContent = activeMode === 'image' ? 'Analyzing...' : 'Generating...';
-      loadingNode.textContent = activeMode === 'image' ? 'Optimizing image, then generating quiz...' : TOOL_ENGINE_CONFIG.defaultLoadingMessages[variantCount % TOOL_ENGINE_CONFIG.defaultLoadingMessages.length];
-      loadingNode.classList.remove('hidden');
-      outputNode.setAttribute('aria-busy', 'true');
-      renderOutput({ outputNode, result: null, tool });
-
-      try {
-        if (activeMode === 'image') {
-          values = await collectImageValues(regenerate ? lastValues : null);
-          const validation = validateImageValues(values);
-          if (validation) {
-            Object.entries(validation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-            throw new Error(validation.formError || 'Please check the form and try again.');
-          }
-          result = await generateImageQuiz(values);
-          lastValues = values;
-        } else {
-          values = collectTextValues();
-          const validation = validate(tool, values);
-          if (validation) {
-            Object.entries(validation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-            throw new Error(validation.formError || 'Please check the form and try again.');
-          }
-          result = await generateResult(tool.id, values, { variant: variantCount, mode: tool.generationMode || 'hybrid' });
-          lastValues = values;
-        }
-        renderOutput({ outputNode, result, tool });
-        showToast('success', activeMode === 'image' ? 'Image quiz generated.' : 'Your result is ready.');
-      } catch (error) {
-        const message = error?.message || 'AI service failed. Please check your inputs and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Unable to generate right now.', message);
-      } finally {
-        outputNode.setAttribute('aria-busy', 'false');
-        loadingNode.classList.add('hidden');
-        submitButton.disabled = false;
-        if (generateMoreButton) generateMoreButton.disabled = false;
-        resetButton.disabled = false;
-        submitButton.textContent = submitButton.dataset.defaultLabel;
-      }
-    };
-
-    modeWrap.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-quiz-mode]');
-      if (!button) return;
-      lastValues = null;
-      variantCount = 0;
-      setMode(button.dataset.quizMode);
-    });
-
-    fileInput.addEventListener('change', () => {
-      clearFieldError(fileInput);
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      clearPreview();
-      lastValues = null;
-      const file = getSelectedQuizImage();
-      if (!file) return;
-      const validationMessage = validateQuizImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'quizImage', validationMessage);
-        errorNode.textContent = validationMessage;
-        errorNode.classList.remove('hidden');
-        fileInput.value = '';
-        showToast('error', 'Please check the image.', validationMessage);
-        return;
-      }
-      readFileAsDataUrl(file)
-        .then((imageDataUrl) => {
-          if (previewImage) previewImage.src = imageDataUrl;
-          if (previewMeta) previewMeta.textContent = `${file.name || 'Selected image'} · ${formatFileSize(file.size)}`;
-          preview.classList.remove('hidden');
-        })
-        .catch((error) => {
-          const message = error?.message || 'Could not read the selected image. Please try another file.';
-          setFieldError(formNode, 'quizImage', message);
-          errorNode.textContent = message;
-          errorNode.classList.remove('hidden');
-          fileInput.value = '';
-          showToast('error', 'Please check the image.', message);
-        });
-    });
-
-    clearImageButton?.addEventListener('click', () => {
-      fileInput.value = '';
-      clearFieldError(fileInput);
-      clearPreview();
-      lastValues = null;
-    });
-
-    formNode.addEventListener('input', (event) => clearFieldError(event.target));
-    formNode.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      await runGeneration();
-    });
-
-    if (generateMoreButton) {
-      generateMoreButton.addEventListener('click', async () => {
-        if (!lastValues) {
-          showToast('error', 'Please generate a quiz first.');
-          return;
-        }
-        variantCount += 1;
-        await runGeneration({ regenerate: true });
-      });
-    }
-
-    resetButton.addEventListener('click', () => {
-      formNode.reset();
-      toolFields.forEach((field) => clearFieldError(formNode.querySelector(`[name="${field.key}"]`)));
-      clearFieldError(fileInput);
-      clearPreview();
-      lastValues = null;
-      variantCount = 0;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      outputNode.setAttribute('aria-busy', 'false');
-      loadingNode.classList.add('hidden');
-      renderOutput({ outputNode, result: null, tool });
-      setMode('text');
-      showToast('success', 'Cleared.', 'You can start a fresh generation now.');
-    });
-
-    window.addEventListener('beforeunload', clearPreview);
-    setMode('text');
-    return true;
-  };
-
-  const setupFlashcardGeneratorTool = ({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields }) => {
-    const notesField = formNode.querySelector('[name="notesText"]')?.closest('.field-wrap');
-    const notesInput = formNode.querySelector('[name="notesText"]');
-    if (!notesField || !notesInput) return false;
-
-    const modeWrap = document.createElement('div');
-    modeWrap.className = 'quiz-mode-switch';
-    modeWrap.innerHTML = `
-      <p class="field-label">Choose input mode</p>
-      <div class="quiz-mode-tabs" role="tablist" aria-label="Flashcard input mode">
-        <button type="button" class="quiz-mode-tab is-active" data-flashcard-mode="text" aria-selected="true">Text Input</button>
-        <button type="button" class="quiz-mode-tab" data-flashcard-mode="image" aria-selected="false">Image Upload</button>
-      </div>
-      <p class="field-helper">Text mode keeps the existing notes-based flow. Image mode uses a normal gallery/file picker, reads visible content, and generates short Q&A flashcards with memory hints.</p>
-    `;
-    formNode.insertBefore(modeWrap, formNode.firstChild);
-
-    const imageWrap = document.createElement('div');
-    imageWrap.className = 'field-wrap hidden';
-    imageWrap.innerHTML = `
-      <label class="field-label" for="tool-field-flashcardImage">Upload Study Image <span class="field-required">*</span></label>
-      <input class="field-input" id="tool-field-flashcardImage" name="flashcardImage" type="file" accept="image/*">
-      <p class="field-helper">Choose a clear gallery/file image of notes, textbook pages, slides, charts, or diagrams. JPEG, PNG, or WEBP up to 4 MB. The main picker does not force camera.</p>
-      <p id="tool-field-flashcardImage-error" class="field-error hidden" data-field-error="true" aria-live="polite"></p>
-    `;
-    notesField.parentNode.insertBefore(imageWrap, notesField.nextSibling);
-
-    const fileInput = imageWrap.querySelector('[name="flashcardImage"]');
-    const preview = document.createElement('div');
-    preview.className = 'photo-preview hidden';
-    preview.setAttribute('aria-live', 'polite');
-    preview.innerHTML = '<img alt="Selected study image preview" /><p data-photo-file-meta></p><button type="button" class="btn-secondary mt-3" data-clear-flashcard-image>Remove image</button>';
-    imageWrap.appendChild(preview);
-    const previewImage = preview.querySelector('img');
-    const previewMeta = preview.querySelector('[data-photo-file-meta]');
-    const clearImageButton = preview.querySelector('[data-clear-flashcard-image]');
-
-    let activeMode = 'text';
-    let lastValues = null;
-    let variantCount = 0;
-
-    const getSelectedFlashcardImage = () => fileInput?.files?.[0] || null;
-    const validateFlashcardImage = (file) => {
-      if (!file) return 'Please select an image first.';
-      if (!FLASHCARD_IMAGE_CONFIG.allowedTypes.has(file.type)) return 'Unsupported image type. Please upload a JPEG, PNG, or WEBP image.';
-      if (file.size > FLASHCARD_IMAGE_CONFIG.maxFileSize) return `Image too large (${formatFileSize(file.size)}). Please upload an image up to ${formatFileSize(FLASHCARD_IMAGE_CONFIG.maxFileSize)}.`;
-      return '';
-    };
-    const clearPreview = () => {
-      preview.classList.add('hidden');
-      previewImage?.removeAttribute('src');
-      if (previewMeta) previewMeta.textContent = '';
-    };
-    const collectTextValues = () => {
-      const values = {};
-      toolFields.forEach((field) => {
-        const input = formNode.querySelector(`[name="${field.key}"]`);
-        values[field.key] = input ? input.value.trim() : '';
-      });
-      return values;
-    };
-    const validateSharedOptions = (values) => {
-      const fieldErrors = {};
-      const count = Number(values.flashcardCount || 0);
-      if (!String(values.topicTitle || '').trim()) fieldErrors.topicTitle = 'Topic / Chapter Title is required.';
-      if (!Number.isInteger(count) || count < 3 || count > 30) fieldErrors.flashcardCount = 'Please choose between 3 and 30 flashcards.';
-      if (!String(values.difficulty || '').trim()) fieldErrors.difficulty = 'Difficulty is required.';
-      if (!String(values.outputStyle || '').trim()) fieldErrors.outputStyle = 'Output Style is required.';
-      return Object.keys(fieldErrors).length ? { fieldErrors, formError: 'Please correct the highlighted field.' } : null;
-    };
-    const collectImageValues = async (reuseValues = null) => {
-      if (reuseValues?.imageBase64) return reuseValues;
-      const commonValues = collectTextValues();
-      const sharedValidation = validateSharedOptions(commonValues);
-      if (sharedValidation) {
-        Object.entries(sharedValidation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-        throw new Error(sharedValidation.formError || 'Please check the form and try again.');
-      }
-      const file = getSelectedFlashcardImage();
-      const validationMessage = validateFlashcardImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'flashcardImage', validationMessage);
-        throw new Error(validationMessage);
-      }
-      const optimizedImage = await optimizeVisionImageForUpload(file);
-      return {
-        imageBase64: optimizedImage.imageBase64,
-        mimeType: optimizedImage.mimeType,
-        fileName: optimizedImage.fileName || 'flashcard-study-image',
-        topicTitle: commonValues.topicTitle,
-        flashcardCount: commonValues.flashcardCount,
-        difficulty: commonValues.difficulty,
-        outputStyle: commonValues.outputStyle
-      };
-    };
-    const setMode = (mode) => {
-      activeMode = mode === 'image' ? 'image' : 'text';
-      modeWrap.querySelectorAll('[data-flashcard-mode]').forEach((button) => {
-        const selected = button.dataset.flashcardMode === activeMode;
-        button.classList.toggle('is-active', selected);
-        button.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      const textMode = activeMode === 'text';
-      notesField.classList.toggle('hidden', !textMode);
-      imageWrap.classList.toggle('hidden', textMode);
-      notesInput.required = textMode;
-      fileInput.required = !textMode;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      renderOutput({ outputNode, result: null, tool });
-    };
-    const generateImageFlashcards = async (values) => {
-      const response = await fetch(FLASHCARD_IMAGE_CONFIG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(String(payload?.error || `Request failed with status ${response.status}`).trim());
-      const text = String(payload?.text || '').trim();
-      if (!text) throw new Error('AI provider returned empty flashcards. Please try a clearer image.');
-      return { type: 'text', text, copyLabel: 'Copy Flashcards', fileName: 'toolshala-image-flashcards.txt' };
-    };
-    const runGeneration = async ({ regenerate = false } = {}) => {
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      let values;
-      try {
-        if (activeMode === 'image') {
-          values = await collectImageValues(regenerate ? lastValues : null);
-        } else {
-          values = collectTextValues();
-          const validation = validate(tool, values);
-          if (validation) {
-            Object.entries(validation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-            throw new Error(validation.formError || 'Please check the form and try again.');
-          }
-        }
-      } catch (error) {
-        const message = error?.message || 'Please check the form and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check your input.', message);
-        return;
-      }
-
-      submitButton.disabled = true;
-      if (generateMoreButton) generateMoreButton.disabled = true;
-      resetButton.disabled = true;
-      submitButton.dataset.defaultLabel = submitButton.dataset.defaultLabel || submitButton.textContent;
-      submitButton.textContent = activeMode === 'image' ? 'Analyzing...' : 'Generating...';
-      loadingNode.textContent = activeMode === 'image' ? 'Reading image and creating flashcards...' : TOOL_ENGINE_CONFIG.defaultLoadingMessages[variantCount % TOOL_ENGINE_CONFIG.defaultLoadingMessages.length];
-      loadingNode.classList.remove('hidden');
-      outputNode.setAttribute('aria-busy', 'true');
-      renderOutput({ outputNode, result: null, tool });
-      await wait(500);
-      try {
-        const result = activeMode === 'image'
-          ? await generateImageFlashcards(values)
-          : await generateResult(tool.id, values, { variant: variantCount, mode: tool.generationMode || 'hybrid' });
-        lastValues = values;
-        renderOutput({ outputNode, result, tool });
-        showToast('success', activeMode === 'image' ? 'Image flashcards are ready.' : 'Your result is ready.');
-      } catch (error) {
-        const message = error?.message || 'AI service failed. Please check your inputs and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Unable to generate right now.', message);
-      } finally {
-        outputNode.setAttribute('aria-busy', 'false');
-        loadingNode.classList.add('hidden');
-        submitButton.disabled = false;
-        if (generateMoreButton) generateMoreButton.disabled = false;
-        resetButton.disabled = false;
-        submitButton.textContent = submitButton.dataset.defaultLabel;
-      }
-    };
-
-    modeWrap.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-flashcard-mode]');
-      if (!button) return;
-      lastValues = null;
-      variantCount = 0;
-      setMode(button.dataset.flashcardMode);
-    });
-    fileInput.addEventListener('change', () => {
-      clearFieldError(fileInput);
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      clearPreview();
-      const file = getSelectedFlashcardImage();
-      if (!file) return;
-      const validationMessage = validateFlashcardImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'flashcardImage', validationMessage);
-        errorNode.textContent = validationMessage;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check the image.', validationMessage);
-        fileInput.value = '';
-        return;
-      }
-      readFileAsDataUrl(file)
-        .then((imageDataUrl) => {
-          if (previewImage) previewImage.src = imageDataUrl;
-          if (previewMeta) previewMeta.textContent = `${file.name || 'Selected image'} · ${formatFileSize(file.size)}`;
-          preview.classList.remove('hidden');
-        })
-        .catch((error) => {
-          const message = error?.message || 'Could not read the selected image. Please try another file.';
-          setFieldError(formNode, 'flashcardImage', message);
-          errorNode.textContent = message;
-          errorNode.classList.remove('hidden');
-          fileInput.value = '';
-          showToast('error', 'Please check the image.', message);
-        });
-      lastValues = null;
-    });
-    clearImageButton.addEventListener('click', () => {
-      fileInput.value = '';
-      clearPreview();
-      clearFieldError(fileInput);
-      lastValues = null;
-    });
-    formNode.addEventListener('input', (event) => clearFieldError(event.target));
-    formNode.addEventListener('submit', (event) => {
-      event.preventDefault();
-      variantCount = 0;
-      runGeneration();
-    });
-    if (generateMoreButton) {
-      generateMoreButton.addEventListener('click', () => {
-        if (!lastValues) {
-          showToast('error', 'Please generate flashcards first.');
-          return;
-        }
-        variantCount += 1;
-        runGeneration({ regenerate: true });
-      });
-    }
-    resetButton.addEventListener('click', () => {
-      formNode.reset();
-      clearPreview();
-      lastValues = null;
-      variantCount = 0;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      outputNode.setAttribute('aria-busy', 'false');
-      loadingNode.classList.add('hidden');
-      setMode('text');
-      renderOutput({ outputNode, result: null, tool });
-      showToast('success', 'Cleared.', 'You can start a fresh generation now.');
-    });
-    window.addEventListener('beforeunload', clearPreview);
-    return true;
-  };
-
-  const setupNotesToBulletsConverterTool = ({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields }) => {
-    const notesField = formNode.querySelector('[name="notes"]')?.closest('.field-wrap');
-    const notesInput = formNode.querySelector('[name="notes"]');
-    if (!notesField || !notesInput) return false;
-
-    const modeWrap = document.createElement('div');
-    modeWrap.className = 'quiz-mode-switch';
-    modeWrap.innerHTML = `
-      <p class="field-label">Choose input mode</p>
-      <div class="quiz-mode-tabs" role="tablist" aria-label="Notes to bullets input mode">
-        <button type="button" class="quiz-mode-tab is-active" data-bullets-mode="text" aria-selected="true">Text Input</button>
-        <button type="button" class="quiz-mode-tab" data-bullets-mode="image" aria-selected="false">Image Upload</button>
-      </div>
-      <p class="field-helper">Text mode keeps the existing notes-to-bullets flow. Image mode uses a normal gallery/file picker, reads visible notes, and converts only that content into concise bullet points.</p>
-    `;
-    formNode.insertBefore(modeWrap, formNode.firstChild);
-
-    const imageWrap = document.createElement('div');
-    imageWrap.className = 'field-wrap hidden';
-    imageWrap.innerHTML = `
-      <label class="field-label" for="tool-field-bulletsImage">Upload Notes Image <span class="field-required">*</span></label>
-      <input class="field-input" id="tool-field-bulletsImage" name="bulletsImage" type="file" accept="image/*">
-      <p class="field-helper">Choose a clear gallery/file image of notes, slides, textbook text, or document content. JPEG, PNG, or WEBP up to 4 MB. The main picker does not force camera.</p>
-      <p id="tool-field-bulletsImage-error" class="field-error hidden" data-field-error="true" aria-live="polite"></p>
-    `;
-    notesField.parentNode.insertBefore(imageWrap, notesField.nextSibling);
-
-    const fileInput = imageWrap.querySelector('[name="bulletsImage"]');
-    const preview = document.createElement('div');
-    preview.className = 'photo-preview hidden';
-    preview.setAttribute('aria-live', 'polite');
-    preview.innerHTML = '<img alt="Selected notes image preview" /><p data-photo-file-meta></p><button type="button" class="btn-secondary mt-3" data-clear-bullets-image>Remove image</button>';
-    imageWrap.appendChild(preview);
-    const previewImage = preview.querySelector('img');
-    const previewMeta = preview.querySelector('[data-photo-file-meta]');
-    const clearImageButton = preview.querySelector('[data-clear-bullets-image]');
-
-    let activeMode = 'text';
-    let lastValues = null;
-    let variantCount = 0;
-
-    const getSelectedBulletsImage = () => fileInput?.files?.[0] || null;
-    const validateBulletsImage = (file) => {
-      if (!file) return 'Please select an image first.';
-      if (!NOTES_TO_BULLETS_IMAGE_CONFIG.allowedTypes.has(file.type)) return 'Unsupported image type. Please upload a JPEG, PNG, or WEBP image.';
-      if (file.size > NOTES_TO_BULLETS_IMAGE_CONFIG.maxFileSize) return `Image too large (${formatFileSize(file.size)}). Please upload an image up to ${formatFileSize(NOTES_TO_BULLETS_IMAGE_CONFIG.maxFileSize)}.`;
-      return '';
-    };
-    const clearPreview = () => {
-      preview.classList.add('hidden');
-      previewImage?.removeAttribute('src');
-      if (previewMeta) previewMeta.textContent = '';
-    };
-    const collectTextValues = () => {
-      const values = {};
-      toolFields.forEach((field) => {
-        const input = formNode.querySelector(`[name="${field.key}"]`);
-        values[field.key] = input ? input.value.trim() : '';
-      });
-      return values;
-    };
-    const collectImageValues = async (reuseValues = null) => {
-      if (reuseValues?.imageBase64) return reuseValues;
-      const file = getSelectedBulletsImage();
-      const validationMessage = validateBulletsImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'bulletsImage', validationMessage);
-        throw new Error(validationMessage);
-      }
-      const optimizedImage = await optimizeVisionImageForUpload(file);
-      const commonValues = collectTextValues();
-      return {
-        imageBase64: optimizedImage.imageBase64,
-        mimeType: optimizedImage.mimeType,
-        fileName: optimizedImage.fileName || 'notes-to-bullets-image',
-        topic: commonValues.topic,
-        educationLevel: commonValues.educationLevel,
-        summaryStyle: commonValues.summaryStyle,
-        focus: commonValues.focus
-      };
-    };
-    const setMode = (mode) => {
-      activeMode = mode === 'image' ? 'image' : 'text';
-      modeWrap.querySelectorAll('[data-bullets-mode]').forEach((button) => {
-        const selected = button.dataset.bulletsMode === activeMode;
-        button.classList.toggle('is-active', selected);
-        button.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      const textMode = activeMode === 'text';
-      notesField.classList.toggle('hidden', !textMode);
-      imageWrap.classList.toggle('hidden', textMode);
-      notesInput.required = textMode;
-      fileInput.required = !textMode;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      renderOutput({ outputNode, result: null, tool });
-    };
-    const generateImageBullets = async (values) => {
-      const response = await fetch(NOTES_TO_BULLETS_IMAGE_CONFIG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(String(payload?.error || `Request failed with status ${response.status}`).trim());
-      const text = String(payload?.text || '').trim();
-      if (!text) throw new Error('AI provider returned empty bullet points. Please try a clearer image.');
-      return { type: 'text', text, copyLabel: 'Copy Bullet Points', fileName: 'toolshala-notes-bullet-points.txt' };
-    };
-    const runGeneration = async ({ regenerate = false } = {}) => {
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      let values;
-      try {
-        if (activeMode === 'image') {
-          values = await collectImageValues(regenerate ? lastValues : null);
-        } else {
-          values = collectTextValues();
-          const validation = validate(tool, values);
-          if (validation) {
-            Object.entries(validation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-            throw new Error(validation.formError || 'Please check the form and try again.');
-          }
-        }
-      } catch (error) {
-        const message = error?.message || 'Please check the form and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check your input.', message);
-        return;
-      }
-
-      submitButton.disabled = true;
-      if (generateMoreButton) generateMoreButton.disabled = true;
-      resetButton.disabled = true;
-      submitButton.dataset.defaultLabel = submitButton.dataset.defaultLabel || submitButton.textContent;
-      submitButton.textContent = activeMode === 'image' ? 'Analyzing...' : 'Generating...';
-      loadingNode.textContent = activeMode === 'image' ? 'Reading image and creating bullet points...' : TOOL_ENGINE_CONFIG.defaultLoadingMessages[variantCount % TOOL_ENGINE_CONFIG.defaultLoadingMessages.length];
-      loadingNode.classList.remove('hidden');
-      outputNode.setAttribute('aria-busy', 'true');
-      renderOutput({ outputNode, result: null, tool });
-      await wait(500);
-      try {
-        const result = activeMode === 'image'
-          ? await generateImageBullets(values)
-          : await generateResult(tool.id, values, { variant: variantCount, mode: tool.generationMode || 'hybrid' });
-        lastValues = values;
-        renderOutput({ outputNode, result, tool });
-        showToast('success', activeMode === 'image' ? 'Image bullet points are ready.' : 'Your result is ready.');
-      } catch (error) {
-        const message = error?.message || 'AI service failed. Please check your inputs and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Unable to generate right now.', message);
-      } finally {
-        outputNode.setAttribute('aria-busy', 'false');
-        loadingNode.classList.add('hidden');
-        submitButton.disabled = false;
-        if (generateMoreButton) generateMoreButton.disabled = false;
-        resetButton.disabled = false;
-        submitButton.textContent = submitButton.dataset.defaultLabel;
-      }
-    };
-
-    modeWrap.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-bullets-mode]');
-      if (!button) return;
-      lastValues = null;
-      variantCount = 0;
-      setMode(button.dataset.bulletsMode);
-    });
-    fileInput.addEventListener('change', () => {
-      clearFieldError(fileInput);
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      clearPreview();
-      const file = getSelectedBulletsImage();
-      if (!file) return;
-      const validationMessage = validateBulletsImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'bulletsImage', validationMessage);
-        errorNode.textContent = validationMessage;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check the image.', validationMessage);
-        fileInput.value = '';
-        return;
-      }
-      readFileAsDataUrl(file)
-        .then((imageDataUrl) => {
-          if (previewImage) previewImage.src = imageDataUrl;
-          if (previewMeta) previewMeta.textContent = `${file.name || 'Selected image'} · ${formatFileSize(file.size)}`;
-          preview.classList.remove('hidden');
-        })
-        .catch((error) => {
-          const message = error?.message || 'Could not read the selected image. Please try another file.';
-          setFieldError(formNode, 'bulletsImage', message);
-          errorNode.textContent = message;
-          errorNode.classList.remove('hidden');
-          fileInput.value = '';
-          showToast('error', 'Please check the image.', message);
-        });
-      lastValues = null;
-    });
-    clearImageButton.addEventListener('click', () => {
-      fileInput.value = '';
-      clearPreview();
-      clearFieldError(fileInput);
-      lastValues = null;
-    });
-    formNode.addEventListener('input', (event) => clearFieldError(event.target));
-    formNode.addEventListener('submit', (event) => {
-      event.preventDefault();
-      variantCount = 0;
-      runGeneration();
-    });
-    if (generateMoreButton) {
-      generateMoreButton.addEventListener('click', () => {
-        if (!lastValues) {
-          showToast('error', 'Please generate bullet points first.');
-          return;
-        }
-        variantCount += 1;
-        runGeneration({ regenerate: true });
-      });
-    }
-    resetButton.addEventListener('click', () => {
-      formNode.reset();
-      clearPreview();
-      lastValues = null;
-      variantCount = 0;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      outputNode.setAttribute('aria-busy', 'false');
-      loadingNode.classList.add('hidden');
-      setMode('text');
-      renderOutput({ outputNode, result: null, tool });
-      showToast('success', 'Cleared.', 'You can start a fresh generation now.');
-    });
-    window.addEventListener('beforeunload', clearPreview);
-    return true;
-  };
-
-  const setupLectureNotesSummarizerTool = ({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields }) => {
-    const notesField = formNode.querySelector('[name="notes"]')?.closest('.field-wrap');
-    const notesInput = formNode.querySelector('[name="notes"]');
-    if (!notesField || !notesInput) return false;
-
-    const modeWrap = document.createElement('div');
-    modeWrap.className = 'quiz-mode-switch';
-    modeWrap.innerHTML = `
-      <p class="field-label">Choose input mode</p>
-      <div class="quiz-mode-tabs" role="tablist" aria-label="Lecture notes input mode">
-        <button type="button" class="quiz-mode-tab is-active" data-lecture-mode="text" aria-selected="true">Text Input</button>
-        <button type="button" class="quiz-mode-tab" data-lecture-mode="image" aria-selected="false">Image Upload</button>
-      </div>
-      <p class="field-helper">Text mode keeps the existing paste-notes flow. Image mode uses a normal gallery/file picker, reads visible notes, and summarizes only that image content.</p>
-    `;
-    formNode.insertBefore(modeWrap, formNode.firstChild);
-
-    const imageWrap = document.createElement('div');
-    imageWrap.className = 'field-wrap hidden';
-    imageWrap.innerHTML = `
-      <label class="field-label" for="tool-field-lectureImage">Upload Notes Image <span class="field-required">*</span></label>
-      <input class="field-input" id="tool-field-lectureImage" name="lectureImage" type="file" accept="image/*">
-      <p class="field-helper">Choose a clear gallery/file image of class notes, textbook text, slides, or whiteboard notes. JPEG, PNG, or WEBP up to 4 MB. The main picker does not force camera.</p>
-      <p id="tool-field-lectureImage-error" class="field-error hidden" data-field-error="true" aria-live="polite"></p>
-    `;
-    notesField.parentNode.insertBefore(imageWrap, notesField.nextSibling);
-
-    const fileInput = imageWrap.querySelector('[name="lectureImage"]');
-    const preview = document.createElement('div');
-    preview.className = 'photo-preview hidden';
-    preview.setAttribute('aria-live', 'polite');
-    preview.innerHTML = '<img alt="Selected lecture notes image preview" /><p data-photo-file-meta></p><button type="button" class="btn-secondary mt-3" data-clear-lecture-image>Remove image</button>';
-    imageWrap.appendChild(preview);
-    const previewImage = preview.querySelector('img');
-    const previewMeta = preview.querySelector('[data-photo-file-meta]');
-    const clearImageButton = preview.querySelector('[data-clear-lecture-image]');
-
-    let activeMode = 'text';
-    let lastValues = null;
-    let variantCount = 0;
-
-    const getSelectedLectureImage = () => fileInput?.files?.[0] || null;
-    const validateLectureImage = (file) => {
-      if (!file) return 'Please select an image first.';
-      if (!LECTURE_NOTES_IMAGE_CONFIG.allowedTypes.has(file.type)) return 'Unsupported image type. Please upload a JPEG, PNG, or WEBP image.';
-      if (file.size > LECTURE_NOTES_IMAGE_CONFIG.maxFileSize) return `Image too large (${formatFileSize(file.size)}). Please upload an image up to ${formatFileSize(LECTURE_NOTES_IMAGE_CONFIG.maxFileSize)}.`;
-      return '';
-    };
-    const clearPreview = () => {
-      preview.classList.add('hidden');
-      previewImage?.removeAttribute('src');
-      if (previewMeta) previewMeta.textContent = '';
-    };
-    const collectTextValues = () => {
-      const values = {};
-      toolFields.forEach((field) => {
-        const input = formNode.querySelector(`[name="${field.key}"]`);
-        values[field.key] = input ? input.value.trim() : '';
-      });
-      return values;
-    };
-    const collectImageValues = async (reuseValues = null) => {
-      if (reuseValues?.imageBase64) return reuseValues;
-      const file = getSelectedLectureImage();
-      const validationMessage = validateLectureImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'lectureImage', validationMessage);
-        throw new Error(validationMessage);
-      }
-      const optimizedImage = await optimizeVisionImageForUpload(file);
-      const commonValues = collectTextValues();
-      return {
-        imageBase64: optimizedImage.imageBase64,
-        mimeType: optimizedImage.mimeType,
-        fileName: optimizedImage.fileName || 'lecture-notes-image',
-        subject: commonValues.subject,
-        summaryLength: commonValues.summaryLength,
-        summaryStyle: commonValues.summaryStyle
-      };
-    };
-    const setMode = (mode) => {
-      activeMode = mode === 'image' ? 'image' : 'text';
-      modeWrap.querySelectorAll('[data-lecture-mode]').forEach((button) => {
-        const selected = button.dataset.lectureMode === activeMode;
-        button.classList.toggle('is-active', selected);
-        button.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      const textMode = activeMode === 'text';
-      notesField.classList.toggle('hidden', !textMode);
-      imageWrap.classList.toggle('hidden', textMode);
-      notesInput.required = textMode;
-      fileInput.required = !textMode;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      renderOutput({ outputNode, result: null, tool });
-    };
-    const generateImageSummary = async (values) => {
-      const response = await fetch(LECTURE_NOTES_IMAGE_CONFIG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(String(payload?.error || `Request failed with status ${response.status}`).trim());
-      const text = String(payload?.text || '').trim();
-      if (!text) throw new Error('AI provider returned an empty summary. Please try a clearer image.');
-      return { type: 'text', text, copyLabel: 'Copy Summary', fileName: 'toolshala-lecture-notes-summary.txt' };
-    };
-    const runGeneration = async ({ regenerate = false } = {}) => {
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      let values;
-      try {
-        if (activeMode === 'image') {
-          values = await collectImageValues(regenerate ? lastValues : null);
-        } else {
-          values = collectTextValues();
-          const validation = validate(tool, values);
-          if (validation) {
-            Object.entries(validation.fieldErrors || {}).forEach(([fieldKey, message]) => setFieldError(formNode, fieldKey, message));
-            throw new Error(validation.formError || 'Please check the form and try again.');
-          }
-        }
-      } catch (error) {
-        const message = error?.message || 'Please check the form and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check your input.', message);
-        return;
-      }
-
-      submitButton.disabled = true;
-      if (generateMoreButton) generateMoreButton.disabled = true;
-      resetButton.disabled = true;
-      submitButton.dataset.defaultLabel = submitButton.dataset.defaultLabel || submitButton.textContent;
-      submitButton.textContent = activeMode === 'image' ? 'Analyzing...' : 'Generating...';
-      loadingNode.textContent = activeMode === 'image' ? 'Reading image and preparing lecture notes...' : TOOL_ENGINE_CONFIG.defaultLoadingMessages[variantCount % TOOL_ENGINE_CONFIG.defaultLoadingMessages.length];
-      loadingNode.classList.remove('hidden');
-      outputNode.setAttribute('aria-busy', 'true');
-      renderOutput({ outputNode, result: null, tool });
-      await wait(500);
-      try {
-        const result = activeMode === 'image'
-          ? await generateImageSummary(values)
-          : await generateResult(tool.id, values, { variant: variantCount, mode: tool.generationMode || 'hybrid' });
-        lastValues = values;
-        renderOutput({ outputNode, result, tool });
-        showToast('success', activeMode === 'image' ? 'Image summary is ready.' : 'Your result is ready.');
-      } catch (error) {
-        const message = error?.message || 'AI service failed. Please check your inputs and try again.';
-        errorNode.textContent = message;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Unable to generate right now.', message);
-      } finally {
-        outputNode.setAttribute('aria-busy', 'false');
-        loadingNode.classList.add('hidden');
-        submitButton.disabled = false;
-        if (generateMoreButton) generateMoreButton.disabled = false;
-        resetButton.disabled = false;
-        submitButton.textContent = submitButton.dataset.defaultLabel;
-      }
-    };
-
-    modeWrap.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-lecture-mode]');
-      if (!button) return;
-      lastValues = null;
-      variantCount = 0;
-      setMode(button.dataset.lectureMode);
-    });
-    fileInput.addEventListener('change', () => {
-      clearFieldError(fileInput);
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      clearPreview();
-      const file = getSelectedLectureImage();
-      if (!file) return;
-      const validationMessage = validateLectureImage(file);
-      if (validationMessage) {
-        setFieldError(formNode, 'lectureImage', validationMessage);
-        errorNode.textContent = validationMessage;
-        errorNode.classList.remove('hidden');
-        showToast('error', 'Please check the image.', validationMessage);
-        fileInput.value = '';
-        return;
-      }
-      readFileAsDataUrl(file)
-        .then((imageDataUrl) => {
-          if (previewImage) previewImage.src = imageDataUrl;
-          if (previewMeta) previewMeta.textContent = `${file.name || 'Selected image'} · ${formatFileSize(file.size)}`;
-          preview.classList.remove('hidden');
-        })
-        .catch((error) => {
-          const message = error?.message || 'Could not read the selected image. Please try another file.';
-          setFieldError(formNode, 'lectureImage', message);
-          errorNode.textContent = message;
-          errorNode.classList.remove('hidden');
-          fileInput.value = '';
-          showToast('error', 'Please check the image.', message);
-        });
-      lastValues = null;
-    });
-    clearImageButton.addEventListener('click', () => {
-      fileInput.value = '';
-      clearPreview();
-      clearFieldError(fileInput);
-      lastValues = null;
-    });
-    formNode.addEventListener('input', (event) => clearFieldError(event.target));
-    formNode.addEventListener('submit', (event) => {
-      event.preventDefault();
-      variantCount = 0;
-      runGeneration();
-    });
-    if (generateMoreButton) {
-      generateMoreButton.addEventListener('click', () => {
-        if (!lastValues) {
-          showToast('error', 'Please generate a summary first.');
-          return;
-        }
-        variantCount += 1;
-        runGeneration({ regenerate: true });
-      });
-    }
-    resetButton.addEventListener('click', () => {
-      formNode.reset();
-      clearPreview();
-      lastValues = null;
-      variantCount = 0;
-      errorNode.textContent = '';
-      errorNode.classList.add('hidden');
-      [...toolFields.map((field) => formNode.querySelector(`[name="${field.key}"]`)), fileInput].forEach(clearFieldError);
-      outputNode.setAttribute('aria-busy', 'false');
-      loadingNode.classList.add('hidden');
-      setMode('text');
-      renderOutput({ outputNode, result: null, tool });
-      showToast('success', 'Cleared.', 'You can start a fresh generation now.');
-    });
-    window.addEventListener('beforeunload', clearPreview);
-    return true;
+    return String(payload?.text || '').trim();
   };
 
   const setupPhotoToTextTool = ({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, tool }) => {
@@ -5565,26 +4473,66 @@ ${senderName}`;
 
       try {
         loadingNode.textContent = 'Loading OCR engine...';
-        const tesseract = await loadTesseract();
-        const language = formNode.querySelector('[name="language"]')?.value || 'eng+hin';
-        const worker = await tesseract.createWorker(language, undefined, {
-          logger: (message) => {
-            if (message.status === 'recognizing text') {
-              const percentage = Math.round((message.progress || 0) * 100);
-              loadingNode.textContent = `Recognizing text... ${percentage}%`;
-            } else if (message.status) {
-              loadingNode.textContent = 'Preparing OCR language data...';
+        const logger = (message) => {
+          if (message.status === 'recognizing text') {
+            const percentage = Math.round((message.progress || 0) * 100);
+            loadingNode.textContent = `Recognizing text... ${percentage}%`;
+          } else if (message.status) {
+            loadingNode.textContent = 'Preparing OCR language data...';
+          }
+        };
+        let worker;
+        let browserError;
+        let text = '';
+        try {
+          const tesseract = await loadTesseract();
+          const language = formNode.querySelector('[name="language"]')?.value || 'eng+hin';
+          let workerError;
+          for (const workerBlobURL of [true, false]) {
+            try {
+              worker = await tesseract.createWorker(language, 1, {
+                workerPath: TESSERACT_WORKER_URL,
+                corePath: TESSERACT_CORE_URL,
+                langPath: TESSERACT_LANG_URL,
+                workerBlobURL,
+                logger
+              });
+              break;
+            } catch (error) {
+              workerError = error;
             }
           }
-        });
-        let text;
-        try {
+          if (!worker) throw workerError || new Error('Could not initialize the Tesseract worker.');
           loadingNode.textContent = 'Recognizing text... 0%';
           const result = await worker.recognize(file);
           text = String(result?.data?.text || '').trim();
+        } catch (error) {
+          browserError = error;
+          console.error('[ToolShala] Browser OCR failed; falling back to server-side Vision OCR.', error);
         } finally {
-          await worker.terminate();
+          if (worker) {
+            try {
+              await worker.terminate();
+            } catch (error) {
+              console.error('[ToolShala] Could not terminate the Tesseract worker.', error);
+              if (!text && !browserError) browserError = error;
+            }
+          }
         }
+
+        if (!text) {
+          try {
+            loadingNode.textContent = 'Using server-side OCR...';
+            text = await extractPhotoTextWithVision(file);
+          } catch (error) {
+            console.error('[ToolShala] Server-side Vision OCR failed.', error);
+            if (browserError) {
+              throw new Error(`Browser OCR failed: ${browserError.message || 'worker initialization failed'}. Server OCR failed: ${error?.message || 'request failed'}`);
+            }
+            throw error;
+          }
+        }
+
         if (!text) {
           throw new Error('No readable text was found in this image. Try a clearer or higher-resolution photo.');
         }
@@ -5601,6 +4549,7 @@ ${senderName}`;
         });
         showToast('success', 'Text extracted successfully.');
       } catch (error) {
+        console.error('[ToolShala] Photo to Text OCR failed.', error);
         const message = error?.message || 'Text extraction failed. Please try another clear image.';
         errorNode.textContent = message;
         errorNode.classList.remove('hidden');
@@ -5813,30 +4762,6 @@ ${senderName}`;
     toolFields.forEach((field) => {
       formNode.appendChild(renderField(field));
     });
-
-    if (tool.id === 'flashcard-generator') {
-      renderOutput({ outputNode, result: null, tool });
-      setupFlashcardGeneratorTool({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields });
-      return;
-    }
-
-    if (tool.id === 'notes-to-bullet-points-converter') {
-      renderOutput({ outputNode, result: null, tool });
-      setupNotesToBulletsConverterTool({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields });
-      return;
-    }
-
-    if (tool.id === 'lecture-notes-summarizer') {
-      renderOutput({ outputNode, result: null, tool });
-      setupLectureNotesSummarizerTool({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields });
-      return;
-    }
-
-    if (tool.id === 'quiz-mcq-generator') {
-      renderOutput({ outputNode, result: null, tool });
-      setupQuizMcqGeneratorTool({ formNode, outputNode, errorNode, loadingNode, resetButton, submitButton, generateMoreButton, tool, toolFields });
-      return;
-    }
 
     if (tool.id === 'photo-to-text') {
       renderOutput({ outputNode, result: null, tool });
