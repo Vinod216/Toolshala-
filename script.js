@@ -2805,124 +2805,23 @@ window.ToolShalaTemplateFeedback = {
     const generateButton = form.querySelector('button[type="submit"]');
     const resetButton = document.getElementById('instagramCaptionReset');
     const outputGrid = document.getElementById('instagramCaptionOutput');
-    const analysisNode = document.getElementById('instagramCaptionAnalysis');
     const errorNode = document.getElementById('instagramCaptionError');
     const loadingNode = document.getElementById('instagramCaptionLoading');
-    const imageInput = document.getElementById('captionImage');
-    const previewWrap = document.getElementById('captionImagePreviewWrap');
-    const previewImage = document.getElementById('captionImagePreview');
-    const imageNameNode = document.getElementById('captionImageName');
-    const imageMetaNode = document.getElementById('captionImageMeta');
-    const removeImageButton = document.getElementById('captionImageRemove');
-    const allowedImageTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-    const maxImageBytes = 4 * 1024 * 1024;
-    let selectedImage = null;
-    let previewUrl = '';
-
-    const formatFileSize = (bytes = 0) => {
-      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    };
-
-    const clearSelectedImage = () => {
-      selectedImage = null;
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = '';
-      if (imageInput) imageInput.value = '';
-      if (previewImage) previewImage.removeAttribute('src');
-      if (imageNameNode) imageNameNode.textContent = '';
-      if (imageMetaNode) imageMetaNode.textContent = '';
-      previewWrap?.classList.add('hidden');
-    };
-
-    const readFileAsDataUrl = (file) => new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ''));
-      reader.onerror = () => reject(new Error('Could not read the selected image. Please try again.'));
-      reader.readAsDataURL(file);
-    });
 
     const clearOutput = () => {
-      if (analysisNode) {
-        analysisNode.textContent = '';
-        analysisNode.classList.add('hidden');
-      }
       outputGrid.innerHTML = '<p class="tool-empty">Generate captions to see 5 unique options here.</p>';
       showMessage(errorNode, '');
     };
 
-    const renderCaptions = ({ visualAnalysis, captions }) => {
-      const safeAnalysis = String(visualAnalysis || '').trim();
-      if (analysisNode) {
-        if (safeAnalysis) {
-          analysisNode.innerHTML = `<p class="text-xs font-semibold uppercase tracking-wide text-indigo-700">Image / Context Analysis</p><p class="mt-2">${escapeHtml(safeAnalysis)}</p>`;
-          analysisNode.classList.remove('hidden');
-        } else {
-          analysisNode.textContent = '';
-          analysisNode.classList.add('hidden');
-        }
-      }
-
+    const renderCaptions = (text) => {
       outputGrid.innerHTML = '';
-      captions.forEach((entry, index) => {
-        const hashtags = Array.isArray(entry.hashtags) ? entry.hashtags.filter(Boolean).join(' ') : '';
-        const content = [entry.text, hashtags].filter(Boolean).join('\n\n');
-        const card = createGeneratedOutputCard({
-          label: String(index + 1),
-          content,
-          copyTextValue: content,
-          labelPrefix: entry.bestPick ? 'Best Caption' : 'Caption'
-        });
-        const styleNode = document.createElement('p');
-        styleNode.className = 'mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500';
-        styleNode.textContent = `Style: ${entry.style || 'General'}`;
-        card.insertBefore(styleNode, card.querySelector('.mt-4'));
-        outputGrid.appendChild(card);
-      });
+      const output = document.createElement('div');
+      output.className = 'whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-slate-800';
+      output.textContent = text;
+      outputGrid.appendChild(output);
     };
 
     clearOutput();
-
-    imageInput?.addEventListener('change', async () => {
-      showMessage(errorNode, '');
-      const file = imageInput.files?.[0];
-      clearSelectedImage();
-      if (!file) return;
-
-      if (!allowedImageTypes.has(file.type)) {
-        showMessage(errorNode, 'Unsupported image type. Please upload a JPEG, PNG, or WEBP image.');
-        showToast('error', FEEDBACK_MESSAGES.toolValidation);
-        return;
-      }
-
-      if (file.size > maxImageBytes) {
-        showMessage(errorNode, 'Image is too large. Please upload an image up to 4 MB.');
-        showToast('error', FEEDBACK_MESSAGES.toolValidation);
-        return;
-      }
-
-      try {
-        const imageData = await readFileAsDataUrl(file);
-        selectedImage = {
-          imageBase64: imageData,
-          mimeType: file.type,
-          fileName: file.name
-        };
-        previewUrl = URL.createObjectURL(file);
-        if (previewImage) previewImage.src = previewUrl;
-        if (imageNameNode) imageNameNode.textContent = file.name;
-        if (imageMetaNode) imageMetaNode.textContent = `${file.type.replace('image/', '').toUpperCase()} • ${formatFileSize(file.size)}`;
-        previewWrap?.classList.remove('hidden');
-      } catch (error) {
-        clearSelectedImage();
-        showMessage(errorNode, error instanceof Error ? error.message : 'Could not read the selected image. Please try again.');
-      }
-    });
-
-    removeImageButton?.addEventListener('click', () => {
-      clearSelectedImage();
-      showMessage(errorNode, '');
-    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -2939,21 +2838,24 @@ window.ToolShalaTemplateFeedback = {
       }
 
       if (loadingNode) {
-        loadingNode.textContent = selectedImage ? 'Analyzing image and generating captions...' : FEEDBACK_MESSAGES.loadingResult;
+        loadingNode.textContent = FEEDBACK_MESSAGES.loadingResult;
       }
-      setButtonLoading(generateButton, true, selectedImage ? 'Analyzing image...' : FEEDBACK_MESSAGES.loadingResult);
+      setButtonLoading(generateButton, true, FEEDBACK_MESSAGES.loadingResult);
       loadingNode?.classList.remove('hidden');
 
       try {
-        const response = await fetch('/api/generate-instagram-caption', {
+        const prompt = [
+          'Generate exactly five distinct, ready-to-post social media captions for the user.',
+          'Use a relevant mix of concise styles and include a few relevant hashtags with each caption.',
+          'Return clean Markdown with numbered captions. Do not refer to an image.',
+          `Topic: ${topic}`,
+          `Tone: ${tone}`,
+          `Platform: ${platform}`
+        ].join('\n');
+        const response = await fetch('/api/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            topic,
-            tone,
-            contentType: platform,
-            ...(selectedImage || {})
-          })
+          body: JSON.stringify({ prompt })
         });
 
         const payload = await response.json().catch(() => ({}));
@@ -2961,12 +2863,9 @@ window.ToolShalaTemplateFeedback = {
           throw new Error(String(payload?.error || 'Could not generate captions right now.'));
         }
 
-        const captions = Array.isArray(payload?.captions) ? payload.captions : [];
-        if (captions.length !== 5) {
-          throw new Error('The caption response was incomplete. Please try again.');
-        }
-
-        renderCaptions({ visualAnalysis: payload.visualAnalysis, captions });
+        const text = String(payload?.text || payload?.output_text || payload?.result || '').trim();
+        if (!text) throw new Error('The generated response was empty. Please try again.');
+        renderCaptions(text);
         showToast('success', FEEDBACK_MESSAGES.toolSuccess);
       } catch (error) {
         showMessage(errorNode, error instanceof Error ? error.message : 'Could not generate captions right now.');
@@ -2979,7 +2878,6 @@ window.ToolShalaTemplateFeedback = {
 
     resetButton?.addEventListener('click', () => {
       form.reset();
-      clearSelectedImage();
       clearOutput();
       loadingNode?.classList.add('hidden');
     });

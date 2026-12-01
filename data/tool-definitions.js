@@ -790,14 +790,14 @@ window.ToolShalaToolDefinitions = [
     id: 'notes-to-bullet-points-converter',
     title: 'Notes to Bullet Points Converter',
     category: 'Student Tool',
-    description: 'Convert pasted notes or uploaded notes images into short, useful bullet points for revision and quick studying.',
+    description: 'Convert pasted notes into short, useful bullet points for revision and quick studying.',
     ctaLabel: 'Convert Notes',
     outputType: 'cards',
     enableGenerateMore: true,
-    helperText: 'Paste notes or upload a clear notes image; use the bullets as a revision helper and review once before exams.',
+    helperText: 'Paste your notes and use the bullets as a revision helper; review them once before exams.',
     tips: [
       'Keep points short',
-      'Upload a clear notes image if your notes are in a photo, slide, or document screenshot',
+      'Paste clear notes from your class, slides, or textbook',
       'Highlight formulas',
       'Revise repeatedly'
     ],
@@ -1159,12 +1159,12 @@ window.ToolShalaToolDefinitions = [
     id: 'lecture-notes-summarizer',
     title: 'Lecture Notes Summarizer',
     category: 'Student Tool',
-    description: 'Convert pasted notes or uploaded notes images into a clear summary, key points, definitions, revision bullets, and memory tips.',
-    metaDescription: 'Free Lecture Notes Summarizer for pasted notes and image-based notes. Summarize class notes, slides, textbook photos, or whiteboard images into revision-friendly study points.',
+    description: 'Convert pasted notes into a clear summary, key points, definitions, revision bullets, and memory tips.',
+    metaDescription: 'Free Lecture Notes Summarizer for class notes, slides, and textbook text. Turn pasted notes into revision-friendly study points.',
     ctaLabel: 'Summarize Lecture Notes',
     outputType: 'text',
     enableGenerateMore: true,
-    helperText: 'Hinglish tip: raw lecture notes paste karo ya notes image upload karo; AI concise summary, definitions, aur revision bullets bana dega.',
+    helperText: 'Hinglish tip: raw lecture notes paste karo; AI concise summary, definitions, aur revision bullets bana dega.',
     promptInstructions: [
       'You are a Lecture Notes Summarizer for students. Convert only the user-provided notes into an accurate, easy-to-revise study summary.',
       'Do not invent facts, examples, formulas, dates, definitions, or textbook details that are not supported by the notes. If something is unclear, mention it as unclear instead of guessing.',
@@ -1179,7 +1179,7 @@ window.ToolShalaToolDefinitions = [
       'Optional Memory Tips should include mnemonics, chunking, or recall tips only when they fit the notes.'
     ],
     tips: [
-      'Long lecture notes paste karne ya clear notes image upload karne se summary zyada accurate hoti hai.',
+      'Long, clear lecture notes paste karne se summary zyada accurate hoti hai.',
       'Exam revision style choose karo agar quick test/semester prep karna hai.',
       'Generated summary ko apne class slides ya textbook ke saath once verify kar lo.'
     ],
@@ -1228,12 +1228,12 @@ window.ToolShalaToolDefinitions = [
     id: 'flashcard-generator',
     title: 'Flashcard Generator',
     category: 'Student Tool',
-    description: 'Generate quick Q&A study flashcards from pasted notes, chapter text, or uploaded study images for daily revision.',
-    metaDescription: 'Free Flashcard Generator for study flashcards, notes to flashcards, and image-based flashcards. Turn notes, chapter text, slides, or textbook images into concise Q&A cards with memory hints.',
+    description: 'Generate quick Q&A study flashcards from pasted notes or chapter text for daily revision.',
+    metaDescription: 'Free Flashcard Generator for study flashcards and notes to flashcards. Turn notes, chapter text, or slides into concise Q&A cards with memory hints.',
     ctaLabel: 'Generate Flashcards',
     outputType: 'text',
     enableGenerateMore: true,
-    helperText: 'Hinglish tip: topic ke saath notes paste karo ya study image upload karo; AI short Q&A flashcards with memory hints bana dega.',
+    helperText: 'Hinglish tip: topic ke saath notes paste karo; AI short Q&A flashcards with memory hints bana dega.',
     promptInstructions: [
       'You are a Flashcard Generator for students. Create revision-friendly Q&A flashcards only from the user-provided topic and notes/chapter text.',
       'Do not invent unsupported facts. If the notes are unclear, keep the flashcard general and grounded in the visible content.',
@@ -1247,7 +1247,7 @@ window.ToolShalaToolDefinitions = [
       'Memory Hint can be one short mnemonic, keyword cue, formula cue, or recall trick. If no hint fits, write a brief recall cue.'
     ],
     tips: [
-      'Best results ke liye chapter notes paste karo ya clear notes/slide/textbook image upload karo.',
+      'Best results ke liye clear chapter notes ya textbook text paste karo.',
       'Exam revision style choose karo jab quick test preparation karni ho.',
       'Generated flashcards ko daily 5-10 minute active recall ke liye use karo.'
     ],
@@ -1304,14 +1304,14 @@ window.ToolShalaToolDefinitions = [
     id: 'quiz-mcq-generator',
     title: 'Quiz / MCQ Generator',
     category: 'Student Tool',
-    description: 'Generate clear MCQ, short-answer, or mixed quiz questions from a topic, notes, lesson content, or uploaded image for study and teaching.',
-    metaDescription: 'Free Quiz / MCQ Generator for quiz generator, MCQ generator, and question generator searches. Convert topic notes, lesson content, or uploaded images into educational quiz questions with answers and explanations.',
+    description: 'Generate clear MCQ, short-answer, or mixed quiz questions from a topic, notes, or lesson content for study and teaching.',
+    metaDescription: 'Free Quiz / MCQ Generator for quiz generator, MCQ generator, and question generator searches. Convert topic notes and lesson content into educational quiz questions with answers and explanations.',
     ctaLabel: 'Generate Quiz',
     outputType: 'text',
     enableGenerateMore: true,
-    helperText: 'Hinglish tip: topic/lesson notes paste karo ya image upload karo; AI teacher-friendly questions, answers, aur explanations bana dega.',
+    helperText: 'Hinglish tip: topic ya lesson notes paste karo; AI teacher-friendly questions, answers, aur explanations bana dega.',
     promptInstructions: [
-      'You are a Quiz / MCQ Generator for students, teachers, and educational creators. Generate quiz questions only from the user-provided topic, notes/lesson text, or uploaded image content.',
+      'You are a Quiz / MCQ Generator for students, teachers, and educational creators. Generate quiz questions only from the user-provided topic or notes/lesson text.',
       'Do not invent unsupported facts. If the notes do not contain enough detail, make fewer grounded questions and mention the limitation briefly.',
       'Use a student-friendly Hinglish tone for any guidance, but keep questions, options, correct answers, and explanations clear and subject-accurate.',
       'Generate exactly the requested number of questions when the notes support it.',
@@ -1324,7 +1324,7 @@ window.ToolShalaToolDefinitions = [
       'Questions must be clear and educational. Explanations must be concise and useful for revision.'
     ],
     tips: [
-      'Lesson ke main points paste karo ya clear image upload karo to MCQs zyada accurate banenge.',
+      'Lesson ke main points paste karo to MCQs zyada accurate banenge.',
       'Teachers quick class quiz ke liye 5-10 questions choose kar sakte hain.',
       'Students answers hide karke active recall practice kar sakte hain.'
     ],
