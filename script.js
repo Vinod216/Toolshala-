@@ -83,7 +83,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const normalizePath = (value = '') => value.replace(/^\.\//, '').replace(/^\//, '');
   const getRelativeRootPath = () => {
     const path = window.location.pathname || '';
-    if (path.includes('/mock-test/teaching-exams/')) return '../../';
+    if (
+      path.includes('/mock-test/teaching-exams/') ||
+      path.includes('/mock-test/rajasthan-govt-exams/') ||
+      path.includes('/mock-test/central-govt-exams/') ||
+      path.includes('/mock-test/civil-services-exams/') ||
+      path.includes('/mock-test/nursing-exams/') ||
+      path.includes('/mock-test/school-test/') ||
+      path.includes('/mock-test/other-state-govt-exams/') ||
+      path.includes('/mock-test/agriculture-exams/') ||
+      path.includes('/mock-test/college-entrance-exams/') ||
+      path.includes('/mock-test/miscellaneous-exams/')
+    ) {
+      return '../../';
+    }
     if (path.includes('/mock-test/')) return '../';
     return './';
   };
@@ -258,8 +271,9 @@ window.ToolShalaTemplateFeedback = {
 
     const base = getRelativeRootPath();
     const body = document.body;
-    const categorySlug = body?.getAttribute('data-mock-category') || '';
-    const examSlug = body?.getAttribute('data-mock-exam') || new URLSearchParams(window.location.search).get('exam') || '';
+    const rajasthanExamSlug = body?.getAttribute('data-rajasthan-exam') || '';
+    const categorySlug = body?.getAttribute('data-mock-category') || (rajasthanExamSlug ? 'rajasthan-govt-exams' : '');
+    const examSlug = body?.getAttribute('data-mock-exam') || rajasthanExamSlug || new URLSearchParams(window.location.search).get('exam') || '';
     const categoryLabelMap = {
       'teaching-exams': 'Teaching Exams',
       'rajasthan-govt-exams': 'Rajasthan Govt Exams',
@@ -368,7 +382,7 @@ window.ToolShalaTemplateFeedback = {
     const footerBasePath = getRelativeRootPath();
     const currentPath = window.location.pathname || '';
     const currentMockCategory = document.body?.getAttribute('data-mock-category') || '';
-    const currentExamSlug = document.body?.getAttribute('data-mock-exam') || new URLSearchParams(window.location.search).get('exam') || '';
+    const currentExamSlug = document.body?.getAttribute('data-mock-exam') || document.body?.getAttribute('data-rajasthan-exam') || new URLSearchParams(window.location.search).get('exam') || '';
     const categories = window.mockTestData?.categories || [];
     const categoryBySlug = Object.fromEntries(categories.map((category) => [category.slug, category]));
     const examData = window.mockTestData?.exams || {};
