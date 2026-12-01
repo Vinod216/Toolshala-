@@ -30,12 +30,23 @@ function createMockReqRes({ method = 'POST', body = {}, headers = {} } = {}) {
   return { req, res };
 }
 
+const geminiResponse = (text, status = 200) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => status >= 200 && status < 300
+    ? { candidates: [{ content: { parts: [{ text }] } }] }
+    : { error: { message: 'Provider request failed.' } }
+});
+
 describe('api/generate-instagram-caption handler', () => {
   const originalEnv = process.env;
   const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
-    process.env = { ...originalEnv, INSTAGRAM_CAPTION_API_KEY: 'test-api-key' };
+    process.env = { ...originalEnv, GEMINI_API_KEY: 'test-api-key' };
+    delete process.env.CLOUDFLARE_ACCOUNT_ID;
+    delete process.env.CLOUDFLARE_API_TOKEN;
+    delete process.env.NVIDIA_API_KEY;
   });
 
   afterEach(() => {
@@ -53,11 +64,17 @@ describe('api/generate-instagram-caption handler', () => {
   });
 
   test('returns 500 if no API key is set in environment', async () => {
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.CLOUDFLARE_ACCOUNT_ID;
+    delete process.env.CLOUDFLARE_API_TOKEN;
+    delete process.env.NVIDIA_API_KEY;
     delete process.env.INSTAGRAM_CAPTION_API_KEY;
     delete process.env.VISION_API_KEY;
     delete process.env.OPENAI_API_KEY;
 
-    const { req, res } = createMockReqRes();
+    const { req, res } = createMockReqRes({
+      body: { topic: 'Travel', contentType: 'Post', tone: 'Casual' }
+    });
     await handler(req, res);
 
     assert.equal(res.statusCode, 500);
@@ -139,35 +156,20 @@ describe('api/generate-instagram-caption handler', () => {
     assert.deepEqual(res.body, { error: 'Image is too large. Please upload an image up to 4 MB.' });
   });
 
-  test('returns OpenAI error status and message when OpenAI API fails', async () => {
-    globalThis.fetch = async () => ({
-      ok: false,
-      status: 401,
-      json: async () => ({ error: { message: 'Invalid API Key' } })
-    });
+  test('falls through when Gemini rejects the request', async () => {
+    globalThis.fetch = async () => geminiResponse('', 401);
 
     const { req, res } = createMockReqRes({
       body: { topic: 'Tech', contentType: 'Post', tone: 'Informative' }
     });
     await handler(req, res);
 
-    assert.equal(res.statusCode, 401);
-    assert.deepEqual(res.body, { error: 'Invalid API Key' });
+    assert.equal(res.statusCode, 503);
+    assert.deepEqual(res.body, { error: 'Unable to generate captions at the moment. Please try again.' });
   });
 
-  test('returns 502 when OpenAI returns invalid JSON structure', async () => {
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content: 'not valid json'
-            }
-          }
-        ]
-      })
-    });
+  test('returns 502 when Gemini returns invalid JSON structure', async () => {
+    globalThis.fetch = async () => geminiResponse('not valid json');
 
     const { req, res } = createMockReqRes({
       body: { topic: 'Tech', contentType: 'Post', tone: 'Informative' }
@@ -178,22 +180,11 @@ describe('api/generate-instagram-caption handler', () => {
     assert.deepEqual(res.body, { error: 'Model response was not valid structured JSON.' });
   });
 
-  test('returns 502 when OpenAI returns array with wrong number of captions', async () => {
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                visualAnalysis: 'N/A',
-                captions: [{ text: 'Only one caption', style: 'Catchy', bestPick: true, hashtags: [] }]
-              })
-            }
-          }
-        ]
-      })
-    });
+  test('returns 502 when Gemini returns array with wrong number of captions', async () => {
+    globalThis.fetch = async () => geminiResponse(JSON.stringify({
+      visualAnalysis: 'N/A',
+      captions: [{ text: 'Only one caption', style: 'Catchy', bestPick: true, hashtags: [] }]
+    }));
 
     const { req, res } = createMockReqRes({
       body: { topic: 'Tech', contentType: 'Post', tone: 'Informative' }
@@ -205,27 +196,16 @@ describe('api/generate-instagram-caption handler', () => {
   });
 
   test('returns 502 when normalized captions count is incomplete due to empty text', async () => {
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                visualAnalysis: 'N/A',
-                captions: [
-                  { text: 'Cap 1', style: 'Catchy', bestPick: true, hashtags: [] },
-                  { text: 'Cap 2', style: 'Minimal', bestPick: false, hashtags: [] },
-                  { text: 'Cap 3', style: 'Playful', bestPick: false, hashtags: [] },
-                  { text: 'Cap 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
-                  { text: '', style: 'CTA-style', bestPick: false, hashtags: [] } // empty text
-                ]
-              })
-            }
-          }
-        ]
-      })
-    });
+    globalThis.fetch = async () => geminiResponse(JSON.stringify({
+      visualAnalysis: 'N/A',
+      captions: [
+        { text: 'Cap 1', style: 'Catchy', bestPick: true, hashtags: [] },
+        { text: 'Cap 2', style: 'Minimal', bestPick: false, hashtags: [] },
+        { text: 'Cap 3', style: 'Playful', bestPick: false, hashtags: [] },
+        { text: 'Cap 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
+        { text: '', style: 'CTA-style', bestPick: false, hashtags: [] }
+      ]
+    }));
 
     const { req, res } = createMockReqRes({
       body: { topic: 'Tech', contentType: 'Post', tone: 'Informative' }
@@ -236,7 +216,7 @@ describe('api/generate-instagram-caption handler', () => {
     assert.deepEqual(res.body, { error: 'Caption response was incomplete.' });
   });
 
-  test('returns 500 when fetch throws an exception', async () => {
+  test('returns 503 when all configured providers fail', async () => {
     globalThis.fetch = async () => {
       throw new Error('Network error');
     };
@@ -246,7 +226,7 @@ describe('api/generate-instagram-caption handler', () => {
     });
     await handler(req, res);
 
-    assert.equal(res.statusCode, 500);
+    assert.equal(res.statusCode, 503);
     assert.deepEqual(res.body, {
       error: 'Unable to generate captions at the moment. Please try again.'
     });
@@ -254,29 +234,20 @@ describe('api/generate-instagram-caption handler', () => {
 
   test('successfully generates text-only captions and normalizes bestPick if none set', async () => {
     let capturedOptions;
+    let capturedUrl;
     globalThis.fetch = async (url, options) => {
+      capturedUrl = url;
       capturedOptions = options;
-      return {
-        ok: true,
-        json: async () => ({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  visualAnalysis: 'Based on text inputs only.',
-                  captions: [
-                    { text: 'Caption 1', style: '', bestPick: false, hashtags: ['#tag1'] },
-                    { text: 'Caption 2', style: 'Minimal', bestPick: false, hashtags: ['#tag2'] },
-                    { text: 'Caption 3', style: 'Playful', bestPick: false, hashtags: [] },
-                    { text: 'Caption 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
-                    { text: 'Caption 5', style: 'CTA-style', bestPick: false, hashtags: [] }
-                  ]
-                })
-              }
-            }
-          ]
-        })
-      };
+      return geminiResponse(JSON.stringify({
+        visualAnalysis: 'Based on text inputs only.',
+        captions: [
+          { text: 'Caption 1', style: '', bestPick: false, hashtags: ['#tag1'] },
+          { text: 'Caption 2', style: 'Minimal', bestPick: false, hashtags: ['#tag2'] },
+          { text: 'Caption 3', style: 'Playful', bestPick: false, hashtags: [] },
+          { text: 'Caption 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
+          { text: 'Caption 5', style: 'CTA-style', bestPick: false, hashtags: [] }
+        ]
+      }));
     };
 
     const { req, res } = createMockReqRes({
@@ -297,36 +268,27 @@ describe('api/generate-instagram-caption handler', () => {
     assert.equal(res.body.captions[0].style, 'Catchy'); // defaulted empty style based on index
 
     const payload = JSON.parse(capturedOptions.body);
-    assert.equal(payload.model, 'gpt-4o-mini');
-    assert.equal(capturedOptions.headers.Authorization, 'Bearer test-api-key');
+    assert.match(capturedUrl, /models\/gemini-2\.5-flash:generateContent\?key=test-api-key$/);
+    assert.equal(payload.contents[0].parts[0].text.includes('Coffee Morning'), true);
   });
 
   test('successfully generates captions with image data URL', async () => {
     let capturedOptions;
+    let capturedUrl;
     const base64Sample = Buffer.from('fake image content').toString('base64');
     globalThis.fetch = async (url, options) => {
+      capturedUrl = url;
       capturedOptions = options;
-      return {
-        ok: true,
-        json: async () => ({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  visualAnalysis: 'A warm cup of coffee on a wooden table.',
-                  captions: [
-                    { text: 'Caption 1', style: 'Catchy', bestPick: true, hashtags: ['#coffee'] },
-                    { text: 'Caption 2', style: 'Minimal', bestPick: false, hashtags: [] },
-                    { text: 'Caption 3', style: 'Playful', bestPick: false, hashtags: [] },
-                    { text: 'Caption 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
-                    { text: 'Caption 5', style: 'CTA-style', bestPick: false, hashtags: [] }
-                  ]
-                })
-              }
-            }
-          ]
-        })
-      };
+      return geminiResponse(JSON.stringify({
+        visualAnalysis: 'A warm cup of coffee on a wooden table.',
+        captions: [
+          { text: 'Caption 1', style: 'Catchy', bestPick: true, hashtags: ['#coffee'] },
+          { text: 'Caption 2', style: 'Minimal', bestPick: false, hashtags: [] },
+          { text: 'Caption 3', style: 'Playful', bestPick: false, hashtags: [] },
+          { text: 'Caption 4', style: 'Aesthetic', bestPick: false, hashtags: [] },
+          { text: 'Caption 5', style: 'CTA-style', bestPick: false, hashtags: [] }
+        ]
+      }));
     };
 
     const { req, res } = createMockReqRes({
@@ -344,8 +306,8 @@ describe('api/generate-instagram-caption handler', () => {
     assert.equal(res.body.captions.length, 5);
 
     const payload = JSON.parse(capturedOptions.body);
-    const userMessageContent = payload.messages.find((m) => m.role === 'user').content;
-    assert.ok(Array.isArray(userMessageContent));
-    assert.equal(userMessageContent[1].image_url.url, `data:image/png;base64,${base64Sample}`);
+    assert.match(capturedUrl, /models\/gemini-2\.5-flash:generateContent\?key=test-api-key$/);
+    assert.equal(payload.contents[0].parts[1].inlineData.mimeType, 'image/png');
+    assert.equal(payload.contents[0].parts[1].inlineData.data, base64Sample);
   });
 });

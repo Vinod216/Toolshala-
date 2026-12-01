@@ -29,13 +29,24 @@ function createMockReqRes(options = {}) {
   return { req, res };
 }
 
+const geminiResponse = (text, status = 200) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => status >= 200 && status < 300
+    ? { candidates: [{ content: { parts: [{ text }] } }] }
+    : { error: { message: 'Provider request failed.' } }
+});
+
 test('generate-instagram-caption handler tests', async (t) => {
   const originalEnv = { ...process.env };
   const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
     process.env = { ...originalEnv };
-    process.env.OPENAI_API_KEY = 'test-api-key';
+    process.env.GEMINI_API_KEY = 'test-api-key';
+    delete process.env.CLOUDFLARE_ACCOUNT_ID;
+    delete process.env.CLOUDFLARE_API_TOKEN;
+    delete process.env.NVIDIA_API_KEY;
   });
 
   afterEach(() => {
@@ -53,6 +64,10 @@ test('generate-instagram-caption handler tests', async (t) => {
   });
 
   await t.test('returns 500 if API key is not configured', async () => {
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.CLOUDFLARE_ACCOUNT_ID;
+    delete process.env.CLOUDFLARE_API_TOKEN;
+    delete process.env.NVIDIA_API_KEY;
     delete process.env.INSTAGRAM_CAPTION_API_KEY;
     delete process.env.VISION_API_KEY;
     delete process.env.OPENAI_API_KEY;
@@ -122,29 +137,20 @@ test('generate-instagram-caption handler tests', async (t) => {
     assert.deepEqual(res.body, { error: 'Image is too large. Please upload an image up to 4 MB.' });
   });
 
-  await t.test('returns error from OpenAI response when response is not ok', async () => {
-    globalThis.fetch = async () => ({
-      ok: false,
-      status: 401,
-      json: async () => ({ error: { message: 'Invalid API key' } })
-    });
+  await t.test('falls through when Gemini rejects the request', async () => {
+    globalThis.fetch = async () => geminiResponse('', 401);
 
     const { req, res } = createMockReqRes({
       body: { topic: 'test', contentType: 'post', tone: 'casual' }
     });
     await handler(req, res);
 
-    assert.equal(res.statusCode, 401);
-    assert.deepEqual(res.body, { error: 'Invalid API key' });
+    assert.equal(res.statusCode, 503);
+    assert.deepEqual(res.body, { error: 'Unable to generate captions at the moment. Please try again.' });
   });
 
   await t.test('returns 502 if model content is invalid JSON or lacks 5 captions', async () => {
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => ({
-        choices: [{ message: { content: 'not valid json' } }]
-      })
-    });
+    globalThis.fetch = async () => geminiResponse('not valid json');
 
     const { req, res } = createMockReqRes({
       body: { topic: 'test', contentType: 'post', tone: 'casual' }
@@ -164,21 +170,10 @@ test('generate-instagram-caption handler tests', async (t) => {
       { text: 'Caption 5', style: 'CTA-style', bestPick: false, hashtags: [] }
     ];
 
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                visualAnalysis: 'Based on text input.',
-                captions: mockCaptions
-              })
-            }
-          }
-        ]
-      })
-    });
+    globalThis.fetch = async () => geminiResponse(JSON.stringify({
+      visualAnalysis: 'Based on text input.',
+      captions: mockCaptions
+    }));
 
     const { req, res } = createMockReqRes({
       body: { topic: 'Travel', contentType: 'post', tone: 'exciting' }
@@ -192,7 +187,7 @@ test('generate-instagram-caption handler tests', async (t) => {
     assert.equal(res.body.captions[0].bestPick, true);
   });
 
-  await t.test('catches errors and returns 500 error response (error path test)', async () => {
+  await t.test('returns 503 when all configured providers fail', async () => {
     globalThis.fetch = async () => {
       throw new Error('Network error or fetch failure');
     };
@@ -202,7 +197,7 @@ test('generate-instagram-caption handler tests', async (t) => {
     });
     await handler(req, res);
 
-    assert.equal(res.statusCode, 500);
+    assert.equal(res.statusCode, 503);
     assert.deepEqual(res.body, {
       error: 'Unable to generate captions at the moment. Please try again.'
     });

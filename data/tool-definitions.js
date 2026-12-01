@@ -18,9 +18,22 @@ window.ToolShalaToolDefinitions = [
         key: 'image',
         label: 'Choose from Gallery',
         type: 'file',
-        accept: 'image/*',
+        accept: 'image/jpeg,image/png,image/webp',
         required: true,
         helperText: 'Choose an existing gallery image. JPEG, PNG or WEBP up to 8 MB.'
+      },
+      {
+        key: 'language',
+        label: 'OCR language',
+        type: 'select',
+        defaultValue: 'eng+hin',
+        required: true,
+        helperText: 'Choose the language or languages shown in the image.',
+        options: [
+          { value: 'eng', label: 'English' },
+          { value: 'hin', label: 'Hindi' },
+          { value: 'eng+hin', label: 'English + Hindi' }
+        ]
       }
     ]
   },
