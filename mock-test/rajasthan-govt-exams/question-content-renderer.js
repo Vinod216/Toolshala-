@@ -39,7 +39,7 @@
     cup: '∪', cap: '∩', subset: '⊂', in: '∈', notin: '∉',
     forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
     equiv: '≡', cong: '≅', sim: '∼', therefore: '∴', because: '∵',
-    ldots: '…', cdots: '⋯',
+    ldots: '…', dots: '…', cdots: '⋯',
     quad: ' ', qquad: '  ', space: ' ', comma: ',',
     ';': ' ', ',': ' ', ':': ' ', '!': ''
   };
@@ -169,7 +169,13 @@
       .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
       .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
       .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
-    const pattern = /(\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline)\s*\{|\\[A-Za-z]+)/g;
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$\n]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline)\s*\{|\\[A-Za-z]+)/g;
+    const renderedMath = [];
+    const pushMath = (html) => {
+      const token = `@@RMATH_${renderedMath.length}@@`;
+      renderedMath.push(html);
+      return token;
+    };
     let result = '';
     let last = 0;
     let match;
@@ -186,28 +192,29 @@
         if (command === 'frac' || command === 'binom') {
           const denominator = readArgument(source, argument.end);
           if (denominator) {
-            result += renderMath(`\\${command}{${argument.content}}{${denominator.content}}`);
+            result += pushMath(renderMath(`\\${command}{${argument.content}}{${denominator.content}}`));
             last = denominator.end;
             pattern.lastIndex = denominator.end;
             continue;
           }
         }
-        result += renderMath(`\\${command}{${argument.content}}`);
+        result += pushMath(renderMath(`\\${command}{${argument.content}}`));
         last = argument.end;
         pattern.lastIndex = argument.end;
         continue;
       }
-      result += renderMath(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[1]);
+      result += pushMath(renderMath(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[1]));
       last = pattern.lastIndex;
     }
     result += escapeHtml(source.slice(last));
     return result
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
-      .replace(/(^|<br>)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
+      .replace(/(^|\n)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
       .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>')
       .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
-      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+      .replace(/(^|[\s(>'"&#;])\*(?!\s)([^*\n]+?)(?<!\s)\*(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<em>$2</em>')
+      .replace(/@@RMATH_(\d+)@@/g, (_, idx) => renderedMath[Number(idx)])
       .replace(/\r?\n/g, '<br>');
   };
 
