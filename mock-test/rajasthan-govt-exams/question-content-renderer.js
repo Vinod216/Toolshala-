@@ -32,9 +32,9 @@
     alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
     theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
     phi: 'φ', omega: 'ω', times: '×', cdot: '·', div: '÷',
-    pm: '±', leq: '≤', geq: '≥', neq: '≠', approx: '≈',
+    pm: '±', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', approx: '≈',
     propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
-    Rightarrow: '⇒', Leftrightarrow: '⇔', circ: '°', degree: '°',
+    Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', to: '→', circ: '°', degree: '°',
     angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
     cup: '∪', cap: '∩', subset: '⊂', in: '∈', notin: '∉',
     forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
@@ -156,12 +156,19 @@
   };
 
   const renderMathInText = (value = '') => {
+    const mathPlaceholders = [];
     let source = String(value)
+      .replace(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+        const token = `@@MATH_${mathPlaceholders.length}@@`;
+        mathPlaceholders.push(m);
+        return token;
+      })
       .replace(/&lt;br\s*\/?&gt;/gi, '\n')
       .replace(/<br\s*\/?>/gi, '\n')
       .replace(/&lt;\/?(?:b|i|u|strong|em|br|p|div|span|ul|ol|li|sup|sub)(?:\s+[^&]*?)?&gt;/gi, '')
-      .replace(/&lt;\/?[a-z][^&]*?&gt;/gi, '')
-      .replace(/<[^>]*>/g, '');
+      .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
+      .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
+      .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
     const pattern = /(\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline)\s*\{|\\[A-Za-z]+)/g;
     let result = '';
     let last = 0;
