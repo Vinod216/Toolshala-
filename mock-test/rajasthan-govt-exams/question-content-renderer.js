@@ -31,17 +31,48 @@
   const symbols = {
     alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
     theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
-    phi: 'φ', omega: 'ω', times: '×', cdot: '·', div: '÷',
-    pm: '±', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', approx: '≈',
+    phi: 'φ', omega: 'ω',
+    Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
+    Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω',
+    times: '×', cdot: '·', div: '÷',
+    pm: '±', mp: '∓', leq: '≤', le: '≤', geq: '≥', ge: '≥',
+    neq: '≠', ne: '≠', approx: '≈',
     propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
-    Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', to: '→', circ: '°', degree: '°',
+    Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔',
+    to: '→', circ: '°', degree: '°',
     angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
-    cup: '∪', cap: '∩', subset: '⊂', in: '∈', notin: '∉',
+    cup: '∪', cap: '∩', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
+    in: '∈', notin: '∉', emptyset: '∅', varnothing: '∅',
     forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
     equiv: '≡', cong: '≅', sim: '∼', therefore: '∴', because: '∵',
     ldots: '…', dots: '…', cdots: '⋯',
+    log: 'log', ln: 'ln', lg: 'lg', exp: 'exp',
+    sin: 'sin', cos: 'cos', tan: 'tan', cot: 'cot', sec: 'sec', csc: 'csc', cosec: 'cosec',
+    arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
+    sinh: 'sinh', cosh: 'cosh', tanh: 'tanh',
+    lim: 'lim', max: 'max', min: 'min', sup: 'sup', inf: 'inf',
+    det: 'det', gcd: 'gcd', lcm: 'LCM', deg: 'deg', mod: 'mod',
     quad: ' ', qquad: '  ', space: ' ', comma: ',',
     ';': ' ', ',': ' ', ':': ' ', '!': ''
+  };
+
+  const renderMatrixEnv = (envName, body) => {
+    const rows = body
+      .trim()
+      .split(/\\\\/)
+      .map((r) => r.trim())
+      .filter((r) => r.length > 0);
+    const rowsHtml = rows
+      .map((row) => {
+        const cells = row.split('&').map((cell) => renderMath(cell.trim()));
+        return `<tr>${cells.map((c) => `<td style="padding:0.28rem 0.7rem;text-align:center;border:1px solid #cbd5e1;font-weight:600;">${c}</td>`).join('')}</tr>`;
+      })
+      .join('');
+    const tableHtml = `<table class="math-matrix" style="display:inline-table;vertical-align:middle;border-collapse:collapse;margin:0.25rem 0.35rem;background:#f8fafc;"><tbody>${rowsHtml}</tbody></table>`;
+    if (envName === 'pmatrix') return `(${tableHtml})`;
+    if (envName === 'bmatrix') return `[${tableHtml}]`;
+    if (envName === 'vmatrix') return `|${tableHtml}|`;
+    return tableHtml;
   };
 
   const renderMath = (value = '') => {
@@ -52,6 +83,24 @@
       .replace(/\\displaystyle\b/g, '');
     let html = '';
     for (let index = 0; index < source.length;) {
+      if (source.startsWith('\\begin', index)) {
+        const envArg = readArgument(source, index + 6);
+        if (envArg) {
+          const envName = envArg.content.trim();
+          const endTag = `\\end{${envName}}`;
+          const endIdx = source.indexOf(endTag, envArg.end);
+          if (endIdx !== -1) {
+            const body = source.slice(envArg.end, endIdx);
+            if (/^(?:p|b|v|B|V|small)?matrix$|^array$|^cases$|^aligned$/.test(envName)) {
+              html += renderMatrixEnv(envName, body);
+            } else {
+              html += renderMath(body);
+            }
+            index = endIdx + endTag.length;
+            continue;
+          }
+        }
+      }
       if (source.startsWith('\\frac', index)) {
         const numerator = readArgument(source, index + 5);
         const denominator = numerator && readArgument(source, numerator.end);
@@ -78,6 +127,14 @@
           continue;
         }
       }
+      if (source.startsWith('\\pmod', index)) {
+        const modArg = readArgument(source, index + 5);
+        if (modArg) {
+          html += ` (mod ${renderMath(modArg.content)})`;
+          index = modArg.end;
+          continue;
+        }
+      }
       if (source.startsWith('\\text', index) && !/^\\text(?:bf|it|rm)\b/.test(source.slice(index))) {
         const text = readArgument(source, index + 5);
         if (text) {
@@ -87,7 +144,7 @@
         }
       }
       if (/^\\(?:mathbf|textbf)\b/.test(source.slice(index))) {
-        const cmdLen = source.startsWith('\\mathbf', index) ? 7 : 7;
+        const cmdLen = 7;
         const arg = readArgument(source, index + cmdLen);
         if (arg) {
           html += `<strong>${renderMath(arg.content)}</strong>`;
@@ -158,7 +215,7 @@
   const renderMathInText = (value = '') => {
     const mathPlaceholders = [];
     let source = String(value)
-      .replace(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+      .replace(/(\$\$[\s\S]*?\$\$|\$[^$]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
         const token = `@@MATH_${mathPlaceholders.length}@@`;
         mathPlaceholders.push(m);
         return token;
@@ -169,7 +226,7 @@
       .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
       .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
       .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
-    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$\n]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline)\s*\{|\\[A-Za-z]+)/g;
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|begin)\s*\{|\\[A-Za-z]+)/g;
     const renderedMath = [];
     const pushMath = (html) => {
       const token = `@@RMATH_${renderedMath.length}@@`;
