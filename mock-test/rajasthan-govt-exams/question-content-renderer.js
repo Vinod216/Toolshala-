@@ -120,9 +120,20 @@
         }
       }
       if (source.startsWith('\\sqrt', index)) {
-        const radicand = readArgument(source, index + 5);
+        let pos = index + 5;
+        while (pos < source.length && /\s/.test(source[pos])) pos += 1;
+        let rootDegree = '';
+        if (source[pos] === '[') {
+          const closeBracket = source.indexOf(']', pos + 1);
+          if (closeBracket !== -1) {
+            rootDegree = source.slice(pos + 1, closeBracket).trim();
+            pos = closeBracket + 1;
+          }
+        }
+        const radicand = readArgument(source, pos);
         if (radicand) {
-          html += `<span class="math-root"><span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
+          const degreeHtml = rootDegree ? `<sup style="font-size:0.72em;margin-right:1px;">${renderMath(rootDegree)}</sup>` : '';
+          html += `<span class="math-root">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
           index = radicand.end;
           continue;
         }
@@ -226,7 +237,7 @@
       .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
       .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
       .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
-    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|begin)\s*\{|\\[A-Za-z]+)/g;
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt(?:\s*\[[^\]]*\])?|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|begin)\s*\{|\\[A-Za-z]+)/g;
     const renderedMath = [];
     const pushMath = (html) => {
       const token = `@@RMATH_${renderedMath.length}@@`;
