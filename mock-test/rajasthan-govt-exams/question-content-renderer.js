@@ -132,8 +132,8 @@
         }
         const radicand = readArgument(source, pos);
         if (radicand) {
-          const degreeHtml = rootDegree ? `<sup style="font-size:0.72em;margin-right:1px;">${renderMath(rootDegree)}</sup>` : '';
-          html += `<span class="math-root">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
+          const degreeHtml = rootDegree ? `<sup style="font-size:0.65em;line-height:0;vertical-align:0.42em;margin-right:-0.12em;">${renderMath(rootDegree)}</sup>` : '';
+          html += `<span class="math-root" style="display:inline;white-space:nowrap;">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
           index = radicand.end;
           continue;
         }
