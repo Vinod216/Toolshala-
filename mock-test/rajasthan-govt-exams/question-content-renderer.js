@@ -75,8 +75,14 @@
     return tableHtml;
   };
 
+  const recoverControlEscapes = (value = '') => String(value)
+    .replace(/\t(?=(?:imes|ext|heta|au|riangle|herefore|anh?|o\b))/g, '\\t')
+    .replace(/\f(?=(?:rac|orall))/g, '\\f')
+    .replace(/\u0008(?=(?:eta|inom|ar\b|egin|ullet|oldsymbol))/g, '\\b')
+    .replace(/\r(?!\n)(?=(?:ightarrow|ight|angle|ho\b))/g, '\\r');
+
   const renderMath = (value = '') => {
-    const source = String(value)
+    const source = recoverControlEscapes(value)
       .replace(/\\left\b/g, '')
       .replace(/\\right\b/g, '')
       .replace(/\\textstyle\b/g, '')
@@ -262,7 +268,7 @@
 
   const renderMathInText = (value = '') => {
     const mathPlaceholders = [];
-    let source = String(value)
+    let source = recoverControlEscapes(value)
       .replace(/(\$\$[\s\S]*?\$\$|\$[^$]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
         const token = `@@MATH_${mathPlaceholders.length}@@`;
         mathPlaceholders.push(m);
