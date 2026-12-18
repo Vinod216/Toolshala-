@@ -195,19 +195,64 @@
     return `<article class="feature-card reveal"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${exam.description}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${exam.ctaLink}" class="btn-primary" aria-label="${ctaText} for ${exam.title}">${ctaText}</a></div></article>`;
   }
 
+  // Some Rajasthan exams still use the shared, pre-rendered exam directory.
+  const rajasthanHubs = new Set(['cet-12th', 'cet-graduation', 'constable', 'patwar', 'ras', 'sub-inspector', 'vdo']);
+  const examPath = (category, slug) => {
+    const dedicated = category === 'teaching-exams' || (category === 'rajasthan-govt-exams' && rajasthanHubs.has(slug));
+    return `/mock-test/${dedicated ? category : 'exams'}/${encodeURIComponent(slug)}.html`;
+  };
+
   const grid = document.getElementById('mock-test-categories');
   if (grid) {
-    const renderCategories = (categories) => {
-      grid.innerHTML = categories.map((cat) => `<article class="feature-card reveal"><p class="template-badge">Category</p><h3 class="mt-3">${cat.title}</h3><p>${cat.description}</p><p class="template-meta">${cat.exams.length} exam tracks</p><div class="template-actions mt-4"><a href="./mock-test/${cat.slug}.html" class="btn-primary">Explore ${cat.title}</a></div></article>`).join('');
-    };
-    renderCategories(data.categories);
+    // Filter existing cards. Replacing them after the reveal observer runs
+    // leaves the new results transparent and inaccessible to sighted users.
+    const normalize = (value) => value.toLowerCase().replace(/[-./]+/g, ' ').trim().replace(/\s+/g, ' ');
+    const categories = data.categories.map((cat) => {
+      const card = document.createElement('article');
+      card.className = 'feature-card';
+      card.innerHTML = `<p class="template-badge">Category</p><h3 class="mt-3">${cat.title}</h3><p>${cat.description}</p><p class="template-meta">${cat.exams.length} exam tracks</p><div class="template-actions mt-4"><a href="./mock-test/${cat.slug}.html" class="btn-primary">Explore ${cat.title}</a></div>`;
+      const matches = document.createElement('div');
+      matches.className = 'mt-4 flex flex-wrap gap-2';
+      card.append(matches);
+      grid.append(card);
+      return { cat, card, matches };
+    });
+    const empty = document.createElement('p');
+    empty.textContent = 'No matching exam. Try a shorter name or clear your search.';
+    empty.hidden = true;
+    grid.append(empty);
+    const aliases = { bstc: 'pre d el ed pre deled deled बीएसटीसी', ptet: 'पीटीईटी', reet: 'रीट', ctet: 'सीटेट',
+      'cet-graduation': 'सीईटी स्नातक cet graduate', 'cet-12th': 'सीईटी 12वीं cet senior secondary' };
     const search = document.getElementById('mock-test-search');
+    const filter = () => {
+      const term = normalize(search.value).replace(/\b(mock|tests?|online|free)\b/g, '').trim().replace(/\s+/g, ' ');
+      const words = term.split(' ');
+      const contains = (value) => {
+        const parts = normalize(value).split(' ');
+        return words.every((word) => parts.some((part) => part.startsWith(word)));
+      };
+      for (const { cat, card, matches } of categories) {
+        matches.replaceChildren();
+        if (term) {
+          for (const key of cat.exams) {
+            const exam = data.exams[key];
+            if (!exam || !contains([cat.title, key, exam.title, aliases[key] || ''].join(' '))) continue;
+            const link = document.createElement('a');
+            link.href = examPath(cat.slug, exam.slug);
+            link.textContent = exam.title;
+            link.className = 'btn-secondary';
+            matches.append(link);
+          }
+        }
+        const show = !term || matches.childElementCount || contains(cat.title + ' ' + cat.description);
+        card.style.display = show ? '' : 'none';
+        matches.style.display = matches.childElementCount ? '' : 'none';
+      }
+      empty.hidden = categories.some(({ card }) => card.style.display !== 'none');
+    };
     if (search) {
-      search.addEventListener('input', (event) => {
-        const query = event.target.value.trim().toLowerCase();
-        const filtered = data.categories.filter((cat) => (`${cat.title} ${cat.description}`).toLowerCase().includes(query));
-        renderCategories(filtered);
-      });
+      search.addEventListener('input', filter);
+      filter();
     }
   }
 
@@ -259,11 +304,7 @@
         const exam = data.exams[key];
         if (!exam) return '';
 
-        const examLink = categorySlug === 'teaching-exams'
-          ? `./teaching-exams/${exam.slug}.html`
-          : categorySlug === 'rajasthan-govt-exams'
-            ? `./rajasthan-govt-exams/${exam.slug}.html`
-            : `/mock-test/exams/${encodeURIComponent(exam.slug)}.html`;
+        const examLink = examPath(categorySlug, exam.slug);
 
         const examDescription = categorySlug === 'teaching-exams'
           ? (teachingExamHighlights[exam.slug] || exam.description)
@@ -303,7 +344,9 @@
     const exam = data.exams[teachingExamSlug];
     if (!exam) return;
 
-    const teachingSeo = teachingExamSlug === 'reet'
+    const teachingSeo = ['bstc', 'ptet'].includes(teachingExamSlug)
+      ? { title: document.title, description: document.querySelector('meta[name="description"]').content }
+      : teachingExamSlug === 'reet'
       ? {
           title: 'REET Mock Tests 1-10 | 150 Questions, 150 Minutes | ToolShala',
           description: 'Practice REET Mock Test 1 to 10 with 150 questions, 150-minute timer, section-wise pedagogy, language, maths, EVS, science and social studies coverage on ToolShala.'
@@ -353,7 +396,7 @@
     const mockList = document.getElementById('teaching-exam-mocks');
 
     if (examTitle) examTitle.textContent = teachingExamSlug === 'kvs' ? 'KVS PRT Tier-1 Mock Tests' : `${exam.title} Mock Tests`;
-    if (examIntro) examIntro.textContent = teachingExamSlug === 'reet'
+    if (examIntro && !['bstc', 'ptet'].includes(teachingExamSlug)) examIntro.textContent = teachingExamSlug === 'reet'
       ? 'Prepare for REET with 10 full-length mock tests. Each paper follows a 150-question, 150-minute practice format for pedagogy, language and subject-wise revision.'
       : teachingExamSlug === 'ctet'
         ? 'Prepare for CTET exam preparation with full-length CTET mock test practice, Hindi-English questions, timed online tests, answer review, and syllabus-focused revision.'
@@ -667,13 +710,13 @@
                     }
                 : rajasthanExamSlug === 'cet-12th'
                   ? {
-                      title: 'Rajasthan CET (12th / Senior Secondary Level) Mock Tests 1-10 | 120 Questions, 240 Marks | ToolShala',
-                      description: 'Practice Rajasthan CET (12th / Senior Secondary Level) Mock Test 1 to 10 with 120 questions (240 Marks) and a 150-minute timer on ToolShala.'
+                      title: 'Rajasthan CET 12th Level Mock Tests | 10 Practice Sets | ToolShala',
+                      description: 'Practise for Rajasthan CET Senior Secondary Level with 10 online mock tests. Pick a timed 12th Level practice paper or open the topic-wise syllabus.'
                     }
                 : rajasthanExamSlug === 'cet-graduation'
                   ? {
-                      title: 'Rajasthan CET (Graduation Level) Mock Tests 1-10 | 150 Questions, 300 Marks | ToolShala',
-                      description: 'Practice Rajasthan CET (Graduation Level) Mock Test 1 to 10 with 150 questions (300 Marks) and a 180-minute timer on ToolShala.'
+                      title: 'Rajasthan CET Graduation Mock Tests | 10 Online Sets | ToolShala',
+                      description: 'Try a Rajasthan CET Graduation Level mock test with 150 questions and a 180-minute timer. Choose from 10 practice sets or review the topic-wise syllabus.'
                     }
                 : rajasthanExamSlug === 'vdo'
                   ? {
