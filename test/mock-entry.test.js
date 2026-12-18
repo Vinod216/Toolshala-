@@ -63,3 +63,51 @@ test('exam search returns direct links and recovers from a miss', () => {
   assert.deepEqual(filter(''), original);
   assert.equal(grid.children.at(-1).hidden, true);
 });
+
+test('quiz scores once, resets on retry and never shares a personal score', async () => {
+  const element = () => ({
+    children: [], hidden: false, textContent: '',
+    focus() {}, scrollIntoView() {},
+    append(button) { this.children.push(button); },
+    replaceChildren() { this.children = []; },
+    addEventListener(event, handle) { this[event] = handle; }
+  });
+  const parts = new Map();
+  const part = id => {
+    if (!parts.has(id)) parts.set(id, element());
+    return parts.get(id);
+  };
+  const quiz = { ...element(), querySelector: selector => part(selector.slice('#quiz-'.length)) };
+  const document = { getElementById: () => quiz, createElement: element };
+  const shared = [];
+  const navigator = { share: async info => { shared.push(info); } };
+  vm.runInNewContext(read('quick-quiz.js'), { document, navigator });
+  assert.equal(part('share').hidden, true);
+  const round = (answers) => {
+    for (const answer of answers) {
+      const button = part('choices').children.find(item => item.textContent === answer);
+      button.click();
+      button.click();
+      assert.ok(part('choices').children.every(item => item.disabled));
+      assert.ok(part('feedback').textContent);
+      part('next').click();
+    }
+  };
+  round(['565', 'A', 'J58Q']);
+  assert.match(part('title').textContent, /3 जवाब/);
+  assert.equal(part('share').hidden, false);
+  assert.equal(shared.length, 0);
+  await part('share').click();
+  assert.equal(new URL(shared[0].url).hash, '#quick-quiz');
+  part('next').click();
+  round(['452', 'B', 'J54P']);
+  assert.match(part('title').textContent, /0 जवाब/);
+  await part('share').click();
+  assert.deepEqual(shared[0], shared[1]);
+  navigator.share = async () => { throw { name: 'AbortError' }; };
+  await part('share').click();
+  assert.equal(part('share-status').textContent, '');
+  delete navigator.share;
+  await part('share').click();
+  assert.ok(part('share-status').textContent.includes(shared[0].url));
+});
