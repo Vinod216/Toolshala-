@@ -2831,7 +2831,7 @@ ${senderName}`;
         disclaimer: 'Choose ideas that match your audience’s questions, not just trends.',
         cta: platform === 'instagram'
           ? {
-            href: './tool.html?tool=instagram-caption-generator',
+            href: '/tools/instagram-caption-generator.html',
             label: 'Generate Instagram Captions',
             text: 'Turn your selected Instagram idea into ready-to-post captions in one click.'
           }
@@ -4643,7 +4643,7 @@ ${senderName}`;
     const ogDescription = document.querySelector('meta[property="og:description"]');
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    const canonicalToolUrl = `${SITE_ORIGIN}/tool.html?tool=${encodeURIComponent(tool.id)}`;
+    const canonicalToolUrl = `${SITE_ORIGIN}/tools/${encodeURIComponent(tool.id)}.html`;
     const searchableDescription = tool.metaDescription || tool.description;
     if (requestedToolId) {
       setCanonicalUrl(canonicalToolUrl);

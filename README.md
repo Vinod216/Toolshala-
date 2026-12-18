@@ -149,10 +149,10 @@ ToolShala now includes a scalable SEO guide architecture without full article bo
 ### Routing Strategy
 
 - Listing page: `guides.html`
-- Detail template: `guide.html?slug=<article-slug>`
-- Future pretty URL target: `/guides/<slug>`
+- Preferred detail URLs: `/guides/<slug>.html`, `/tools/<id>.html`, and `/mock-test/exams/<slug>.html`.
+- Legacy query links still render and point to their matching static canonical. The sitemap lists actual static HTML files, not the legacy query routes.
 
-Current static implementation maps `/guides/<slug>` style internal links to the template route automatically in `script.js`.
+After updating the registries, run `node scripts/prerender-seo.mjs` followed by `npm run sitemap` and commit the generated files.
 
 ### Listing and Related Logic
 

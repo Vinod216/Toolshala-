@@ -28,12 +28,12 @@
 
 [[redirects]]
   from = "/photo-to-text"
-  to = "/tool.html?tool=photo-to-text"
+  to = "/tools/photo-to-text.html"
   status = 301
   force = true
 [[redirects]]
   from = "/photo-to-text.html"
-  to = "/tool.html?tool=photo-to-text"
+  to = "/tools/photo-to-text.html"
   status = 301
   force = true
 [[redirects]]
