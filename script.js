@@ -1528,8 +1528,9 @@ window.ToolShalaTemplateFeedback = {
     }
 
     const params = new URLSearchParams(window.location.search);
-    const querySlug = params.get('slug');
-    const slug = normalizeGuideSlug(querySlug || document.body?.dataset?.guideSlug || '');
+    const staticSlug = document.body?.dataset?.guideSlug;
+    const querySlug = staticSlug ? null : params.get('slug');
+    const slug = normalizeGuideSlug(staticSlug || querySlug || '');
     const guide = seoGuides.find((entry) => normalizeGuideSlug(entry.slug) === slug);
 
     if (!guide) {
@@ -1732,7 +1733,9 @@ window.ToolShalaTemplateFeedback = {
     }
 
     const canonicalGuidePath = getGuidePath(guide);
-    const canonicalGuideUrl = `${SITE_ORIGIN}/guide.html?slug=${encodeURIComponent(normalizeGuideSlug(canonicalGuidePath))}`;
+    const canonicalGuideUrl = staticSlug
+      ? `${SITE_ORIGIN}/guides/${encodeURIComponent(staticSlug)}.html`
+      : `${SITE_ORIGIN}/guide.html?slug=${encodeURIComponent(normalizeGuideSlug(canonicalGuidePath))}`;
     if (querySlug) {
       setCanonicalUrl(canonicalGuideUrl);
     }
@@ -1755,6 +1758,7 @@ window.ToolShalaTemplateFeedback = {
           name: 'ToolShala',
           url: 'https://toolshala.in/'
         },
+        url: canonicalGuideUrl,
         mainEntityOfPage: canonicalGuideUrl
       };
 

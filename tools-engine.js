@@ -463,18 +463,17 @@
       .map((item) => item.entry);
   };
 
-  const renderToolSeoContent = (root, tool) => {
+  const renderToolSeoContent = (root, tool, isPrerendered) => {
     const overviewTitle = root.querySelector('[data-tool-overview-title]');
     const overviewText = root.querySelector('[data-tool-overview-text]');
     const howToNode = root.querySelector('[data-tool-how-to]');
     const relatedCard = root.querySelector('[data-tool-related-card]');
     const relatedLinks = root.querySelector('[data-tool-related-links]');
-    const overview = buildToolOverview(tool);
-
-    if (overviewTitle) overviewTitle.textContent = overview.title;
-    if (overviewText) overviewText.textContent = overview.text;
-    if (howToNode) {
-      howToNode.innerHTML = overview.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+    if (!isPrerendered) {
+      const overview = buildToolOverview(tool);
+      if (overviewTitle) overviewTitle.textContent = overview.title;
+      if (overviewText) overviewText.textContent = overview.text;
+      if (howToNode) howToNode.innerHTML = overview.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
     }
     if (relatedLinks && relatedCard) {
       const related = getRelatedTools(tool);
@@ -4584,8 +4583,9 @@ ${senderName}`;
     }
 
     const params = new URLSearchParams(window.location.search);
-    const requestedToolId = params.get('tool');
-    const toolId = requestedToolId || document.body?.dataset?.toolId || toolDefinitions[0].id;
+    const staticToolId = document.body?.dataset?.toolId;
+    const requestedToolId = staticToolId ? null : params.get('tool');
+    const toolId = staticToolId || requestedToolId || toolDefinitions[0].id;
     const hasInvalidToolQuery = Boolean(requestedToolId) && !isValidToolId(requestedToolId);
     const tool = hasInvalidToolQuery ? null : getToolById(toolId);
     const toolFields = tool ? getToolFields(tool) : [];
@@ -4667,7 +4667,7 @@ ${senderName}`;
       helperTextNode.textContent = tool.helperText || 'Tip: add clear and truthful details to get practical, role-ready output.';
     }
 
-    renderToolSeoContent(root, tool);
+    renderToolSeoContent(root, tool, Boolean(staticToolId));
     outputNode.setAttribute('aria-busy', 'false');
     
     if (generateMoreButton) {
