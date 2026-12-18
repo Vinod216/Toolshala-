@@ -263,7 +263,7 @@
           ? `./teaching-exams/${exam.slug}.html`
           : categorySlug === 'rajasthan-govt-exams'
             ? `./rajasthan-govt-exams/${exam.slug}.html`
-            : `./exam.html?exam=${exam.slug}`;
+            : `/mock-test/exams/${encodeURIComponent(exam.slug)}.html`;
 
         const examDescription = categorySlug === 'teaching-exams'
           ? (teachingExamHighlights[exam.slug] || exam.description)
@@ -607,7 +607,7 @@
                               ? './bstc-mock-test-9.html'
                                 : teachingExamSlug === 'bstc' && testNumber === 10
                                  ? './bstc-mock-test-10.html'
-              : `../exam.html?exam=${exam.slug}`;
+              : `/mock-test/exams/${encodeURIComponent(exam.slug)}.html`;
         return cardForExam({
           ...exam,
           ...(teachingExamSlug === '3rd-grade' || teachingExamSlug === 'ctet'
@@ -762,7 +762,7 @@
     document.title = `${exam.title} Mock Test Practice | ToolShala`;
     setSeoMetaContent('meta[name="description"]', `${exam.title} mock test practice with exam-focused MCQs, timing guidance, and preparation support on ToolShala.`);
     if (queryExamSlug) {
-      setCanonicalUrl(`${SITE_ORIGIN}/mock-test/exam.html?exam=${encodeURIComponent(exam.slug)}`);
+      setCanonicalUrl(`${SITE_ORIGIN}/mock-test/exams/${encodeURIComponent(exam.slug)}.html`);
     }
     document.getElementById('exam-title').textContent = exam.title;
     document.getElementById('exam-description').textContent = exam.description;

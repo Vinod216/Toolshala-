@@ -2,7 +2,7 @@
 /**
  * ToolShala SEO Pre-renderer & Canonical Fixer (Fixed)
  * ----------------------------------------------------
- * 1. Patches guide.html, tool.html, mock-test/exam.html with a single synchronous <head> canonical + robots tag.
+ * 1. Patches guide.html, tool.html, mock-test/exam.html to remove old inline canonical writers. The detail renderers handle legacy query URLs.
  * 2. Pre-renders static HTML pages in /guides/, /tools/, and /mock-test/exams/ with:
  *    - Strictly ONE <link rel="canonical"> (removes the dynamic canonical script from static outputs)
  *    - Updated <title>, <meta description>, og:title, og:description, og:url, twitter:title, twitter:description
@@ -55,28 +55,6 @@ function loadBrowserDataFile(relPath) {
   }
   return sandbox;
 }
-
-const SYNC_HEAD_CANONICAL = `    <meta name="robots" content="index, follow" />
-    <script data-sync-canonical="true">
-      (function () {
-        var p = new URLSearchParams(window.location.search);
-        var pathname = window.location.pathname;
-        var param = pathname.endsWith('/guide.html') ? 'slug'
-                  : pathname.endsWith('/tool.html') ? 'tool'
-                  : pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
-        var val = param ? p.get(param) : '';
-        var canonicalHref = '${SITE_ORIGIN}' + pathname + (val ? '?' + param + '=' + encodeURIComponent(val) : '');
-        var existing = document.querySelector('link[rel="canonical"]');
-        if (existing) {
-          existing.setAttribute('href', canonicalHref);
-        } else {
-          var link = document.createElement('link');
-          link.setAttribute('rel', 'canonical');
-          link.setAttribute('href', canonicalHref);
-          document.head.appendChild(link);
-        }
-      })();
-    </script>`;
 
 function stripDynamicCanonical(html) {
   return html
@@ -263,9 +241,9 @@ function patchShellFile(relPath) {
   if (!html) return false;
   html = stripDynamicCanonical(html);
   html = html.replace(/^[ \t]*<meta\s+name=["']robots["'][^>]*>[ \t]*\r?\n?/gim, '');
-  html = html.replace(/^[ \t]*<\/head>/im, `${SYNC_HEAD_CANONICAL}\n  </head>`);
+  html = html.replace(/^[ \t]*<\/head>/im, '    <meta name="robots" content="index, follow" />\n  </head>');
   writeFileEnsureDir(relPath, html);
-  console.log(`[PATCHED] ${relPath} (synchronous <head> canonical + robots)`);
+  console.log(`[PATCHED] ${relPath} (removed inline canonical writers)`);
   return true;
 }
 

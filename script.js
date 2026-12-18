@@ -32,39 +32,21 @@ document.addEventListener('DOMContentLoaded', () => {
     robotsNode.setAttribute('content', value);
   };
 
-  const getCanonicalPathWithAllowedQuery = () => {
-    const path = window.location.pathname || '/';
-    const filePath = path.endsWith('/index.html') ? path.replace(/index\.html$/, '') : path;
-    const params = new URLSearchParams(window.location.search);
-    const queryToolId = params.get('tool');
-    const toolId = queryToolId || document.body?.dataset?.toolId;
-    const querySlug = params.get('slug');
-    const slug = querySlug || document.body?.dataset?.guideSlug;
-
-    if (filePath.endsWith('/tool.html') && toolId) {
-      return queryToolId ? `${filePath}?tool=${encodeURIComponent(queryToolId)}` : filePath;
-    }
-
-    if (filePath.endsWith('/guide.html') && slug) {
-      return querySlug ? `${filePath}?slug=${encodeURIComponent(querySlug)}` : filePath;
-    }
-
-    if (filePath.endsWith('/mock-test/exam.html') && params.get('exam')) {
-      return `${filePath}?exam=${encodeURIComponent(params.get('exam'))}`;
-    }
-
-    return filePath || '/';
-  };
-
   const setupCanonicalDefaults = () => {
+    const { pathname, search } = window.location;
+    const params = new URLSearchParams(search);
+    // The detail renderers validate legacy query IDs and set their canonical.
     if (
       document.body?.dataset?.guideSlug ||
       document.body?.dataset?.toolId ||
-      document.body?.dataset?.mockExam
+      document.body?.dataset?.mockExam ||
+      (pathname.endsWith('/guide.html') && params.has('slug')) ||
+      (pathname.endsWith('/tool.html') && params.has('tool')) ||
+      (pathname.endsWith('/mock-test/exam.html') && params.has('exam'))
     ) {
       return;
     }
-    setCanonicalUrl(`${SITE_ORIGIN}${getCanonicalPathWithAllowedQuery()}`);
+    setCanonicalUrl(`${SITE_ORIGIN}${pathname.replace(/\/index\.html$/, '/') || '/'}`);
   };
 
   setupCanonicalDefaults();
@@ -409,82 +391,82 @@ window.ToolShalaTemplateFeedback = {
     let examLinkHeading = isRajasthanPage ? 'Rajasthan Exam Links' : isCentralPage ? 'Central Exam Links' : isCivilPage ? 'Civil Services Links' : isNursingPage ? 'Nursing Exam Links' : isSchoolPage ? 'School Class Links' : isOtherStatePage ? 'Other State Exam Links' : isAgriculturePage ? 'Agriculture Exam Links' : isCollegeEntrancePage ? 'College Entrance Links' : isMiscPage ? 'Misc Exam Links' : 'Teaching Exam Links';
     let examLinks = isRajasthanPage
       ? [
-        { href: `${footerBasePath}mock-test/exam.html?exam=ras`, label: 'RAS' },
-        { href: `${footerBasePath}mock-test/exam.html?exam=sub-inspector`, label: 'Sub Inspector' },
-        { href: `${footerBasePath}mock-test/exam.html?exam=cet-12th`, label: 'CET 12th' },
-        { href: `${footerBasePath}mock-test/exam.html?exam=cet-graduation`, label: 'CET Graduation' },
-        { href: `${footerBasePath}mock-test/exam.html?exam=vdo`, label: 'VDO' },
-        { href: `${footerBasePath}mock-test/exam.html?exam=patwar`, label: 'Patwar' }
+        { href: `/mock-test/exams/ras.html`, label: 'RAS' },
+        { href: `/mock-test/exams/sub-inspector.html`, label: 'Sub Inspector' },
+        { href: `/mock-test/exams/cet-12th.html`, label: 'CET 12th' },
+        { href: `/mock-test/exams/cet-graduation.html`, label: 'CET Graduation' },
+        { href: `/mock-test/exams/vdo.html`, label: 'VDO' },
+        { href: `/mock-test/exams/patwar.html`, label: 'Patwar' }
       ]
       : isCentralPage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=ssc-cgl`, label: 'SSC CGL' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ssc-gd`, label: 'SSC GD' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=delhi-police`, label: 'Delhi Police' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ssc-chsl`, label: 'SSC CHSL' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=mts`, label: 'MTS' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ntpc`, label: 'NTPC' }
+          { href: `/mock-test/exams/ssc-cgl.html`, label: 'SSC CGL' },
+          { href: `/mock-test/exams/ssc-gd.html`, label: 'SSC GD' },
+          { href: `/mock-test/exams/delhi-police.html`, label: 'Delhi Police' },
+          { href: `/mock-test/exams/ssc-chsl.html`, label: 'SSC CHSL' },
+          { href: `/mock-test/exams/mts.html`, label: 'MTS' },
+          { href: `/mock-test/exams/ntpc.html`, label: 'NTPC' }
         ]
       : isCivilPage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=upsc`, label: 'UPSC' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=bpsc`, label: 'BPSC' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=uppcs`, label: 'UPPCS' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ras`, label: 'RAS' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=eo-ro`, label: 'EO & RO' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ncert`, label: 'NCERT' }
+          { href: `/mock-test/exams/upsc.html`, label: 'UPSC' },
+          { href: `/mock-test/exams/bpsc.html`, label: 'BPSC' },
+          { href: `/mock-test/exams/uppcs.html`, label: 'UPPCS' },
+          { href: `/mock-test/exams/ras.html`, label: 'RAS' },
+          { href: `/mock-test/exams/eo-ro.html`, label: 'EO & RO' },
+          { href: `/mock-test/exams/ncert.html`, label: 'NCERT' }
         ]
       : isNursingPage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=norcet-12`, label: 'NORCET 12' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=norcet-11`, label: 'NORCET 11' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=aiims-cre`, label: 'AIIMS-CRE' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=rrb`, label: 'RRB Nursing' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=rajasthan-staff-nurse`, label: 'Rajasthan Staff Nurse' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ssc-nursing-officer`, label: 'SSC Nursing Officer' }
+          { href: `/mock-test/exams/norcet-12.html`, label: 'NORCET 12' },
+          { href: `/mock-test/exams/norcet-11.html`, label: 'NORCET 11' },
+          { href: `/mock-test/exams/aiims-cre.html`, label: 'AIIMS-CRE' },
+          { href: `/mock-test/exams/rrb.html`, label: 'RRB Nursing' },
+          { href: `/mock-test/exams/rajasthan-staff-nurse.html`, label: 'Rajasthan Staff Nurse' },
+          { href: `/mock-test/exams/ssc-nursing-officer.html`, label: 'SSC Nursing Officer' }
         ]
       : isSchoolPage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-10`, label: 'Class 10th' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-9`, label: 'Class 9th' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-8`, label: 'Class 8th' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-7`, label: 'Class 7th' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-6`, label: 'Class 6th' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=class-12-science`, label: 'Class 12th Science' }
+          { href: `/mock-test/exams/class-10.html`, label: 'Class 10th' },
+          { href: `/mock-test/exams/class-9.html`, label: 'Class 9th' },
+          { href: `/mock-test/exams/class-8.html`, label: 'Class 8th' },
+          { href: `/mock-test/exams/class-7.html`, label: 'Class 7th' },
+          { href: `/mock-test/exams/class-6.html`, label: 'Class 6th' },
+          { href: `/mock-test/exams/class-12-science.html`, label: 'Class 12th Science' }
         ]
       : isOtherStatePage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=up-constable`, label: 'UP Constable' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=up-sub-inspector`, label: 'UP Sub Inspector' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=up-home-guard`, label: 'UP Home Guard' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=high-court-ro-aro`, label: 'High Court RO/ARO' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=high-court-group-c-d`, label: 'High Court Group C & D' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=up-vdo`, label: 'UP VDO' }
+          { href: `/mock-test/exams/up-constable.html`, label: 'UP Constable' },
+          { href: `/mock-test/exams/up-sub-inspector.html`, label: 'UP Sub Inspector' },
+          { href: `/mock-test/exams/up-home-guard.html`, label: 'UP Home Guard' },
+          { href: `/mock-test/exams/high-court-ro-aro.html`, label: 'High Court RO/ARO' },
+          { href: `/mock-test/exams/high-court-group-c-d.html`, label: 'High Court Group C & D' },
+          { href: `/mock-test/exams/up-vdo.html`, label: 'UP VDO' }
         ]
       : isAgriculturePage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=agriculture-supervisor`, label: 'Agriculture Supervisor' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=veterinary-officer`, label: 'Veterinary Officer' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=jet`, label: 'JET' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=rssb-teaching-associate`, label: 'RSSB Teaching Associate' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=pashu-parichar`, label: 'Pashu Parichar' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=food-safety-officer`, label: 'Food Safety Officer' }
+          { href: `/mock-test/exams/agriculture-supervisor.html`, label: 'Agriculture Supervisor' },
+          { href: `/mock-test/exams/veterinary-officer.html`, label: 'Veterinary Officer' },
+          { href: `/mock-test/exams/jet.html`, label: 'JET' },
+          { href: `/mock-test/exams/rssb-teaching-associate.html`, label: 'RSSB Teaching Associate' },
+          { href: `/mock-test/exams/pashu-parichar.html`, label: 'Pashu Parichar' },
+          { href: `/mock-test/exams/food-safety-officer.html`, label: 'Food Safety Officer' }
         ]
       : isCollegeEntrancePage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=jee-12`, label: 'JEE Adv Class 12' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=jee-11`, label: 'JEE Adv Class 11' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=neet-12`, label: 'NEET UG Class 12' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=neet-11`, label: 'NEET UG Class 11' }
+          { href: `/mock-test/exams/jee-12.html`, label: 'JEE Adv Class 12' },
+          { href: `/mock-test/exams/jee-11.html`, label: 'JEE Adv Class 11' },
+          { href: `/mock-test/exams/neet-12.html`, label: 'NEET UG Class 12' },
+          { href: `/mock-test/exams/neet-11.html`, label: 'NEET UG Class 11' }
         ]
       : isMiscPage
         ? [
-          { href: `${footerBasePath}mock-test/exam.html?exam=state-judicial-services`, label: 'State Judicial Services' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=ssc-je`, label: 'SSC JE' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=rssb-je`, label: 'RSSB JE' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=rpsc-ae`, label: 'RPSC AE' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=mathematics`, label: 'Mathematics' },
-          { href: `${footerBasePath}mock-test/exam.html?exam=reasoning`, label: 'Reasoning' }
+          { href: `/mock-test/exams/state-judicial-services.html`, label: 'State Judicial Services' },
+          { href: `/mock-test/exams/ssc-je.html`, label: 'SSC JE' },
+          { href: `/mock-test/exams/rssb-je.html`, label: 'RSSB JE' },
+          { href: `/mock-test/exams/rpsc-ae.html`, label: 'RPSC AE' },
+          { href: `/mock-test/exams/mathematics.html`, label: 'Mathematics' },
+          { href: `/mock-test/exams/reasoning.html`, label: 'Reasoning' }
         ]
       : [
         { href: `${footerBasePath}mock-test/teaching-exams/bstc.html`, label: 'BSTC' },
@@ -543,11 +525,11 @@ window.ToolShalaTemplateFeedback = {
     } else if (isTranscriptionPage) {
       examLinkHeading = 'Other AI Tools';
       examLinks = [
-        { href: `${footerBasePath}tool.html?tool=photo-to-text`, label: 'Photo to Text' },
-        { href: `${footerBasePath}tool.html?tool=instagram-caption-generator`, label: 'Instagram Caption Generator' },
-        { href: `${footerBasePath}tool.html?tool=content-idea-generator`, label: 'Content Idea Generator' },
-        { href: `${footerBasePath}tool.html?tool=notes-to-bullet-points-converter`, label: 'Notes to Bullet Points' },
-        { href: `${footerBasePath}tool.html?tool=reel-shorts-hook-generator`, label: 'Reel & Shorts Hook Generator' },
+        { href: `/tools/photo-to-text.html`, label: 'Photo to Text' },
+        { href: `/tools/instagram-caption-generator.html`, label: 'Instagram Caption Generator' },
+        { href: `/tools/content-idea-generator.html`, label: 'Content Idea Generator' },
+        { href: `/tools/notes-to-bullet-points-converter.html`, label: 'Notes to Bullet Points' },
+        { href: `/tools/reel-shorts-hook-generator.html`, label: 'Reel & Shorts Hook Generator' },
         { href: `${footerBasePath}tools.html`, label: 'All AI Tools' }
       ];
     } else if (isOpportunitiesPage) {
@@ -593,7 +575,8 @@ window.ToolShalaTemplateFeedback = {
       const relatedExamLinks = currentCategory.exams.slice(0, 6).map((examKey) => {
         const exam = examData[examKey];
         if (!exam) return null;
-        const href = currentMockCategory === 'teaching-exams' ? `${footerBasePath}mock-test/teaching-exams/${exam.slug}.html` : `${footerBasePath}mock-test/exam.html?exam=${exam.slug}`;
+        const href = ['teaching-exams', 'rajasthan-govt-exams'].includes(currentMockCategory)
+          ? `/mock-test/${currentMockCategory}/${exam.slug}.html` : `/mock-test/exams/${exam.slug}.html`;
         return { href, label: exam.title };
       }).filter(Boolean);
 
@@ -859,12 +842,14 @@ window.ToolShalaTemplateFeedback = {
       '/guides': './guides.html'
     };
 
-    if (path.startsWith('/guides/')) {
-      const slug = path.replace('/guides/', '').replace(/^\/+/, '');
-      return `./guide.html?slug=${encodeURIComponent(slug)}`;
+    if (path.startsWith('/guides/') && !path.endsWith('.html')) {
+      return resolveGuideLink(path);
     }
-
-    return routeMap[path] || path;
+    const tool = path.match(/^(?:[.]?\/)?tool\.html\?tool=([a-z0-9-]+)(#.*)?$/);
+    if (tool) return `/tools/${tool[1]}.html${tool[2] || ''}`;
+    if (routeMap[path]) return routeMap[path].replace(/^\./, '');
+    // The guide registry's relative resource URLs are relative to the site root.
+    return path.startsWith('./') ? path.slice(1) : path;
   };
 
   const normalizeGuideSlug = (value = '') => String(value).replace(/^\/?guides\//, '').replace(/^\/+/, '');
@@ -917,6 +902,9 @@ window.ToolShalaTemplateFeedback = {
     )
   );
   const guideSlugAliases = {
+    '10th-ke-baad-kya-karein-complete-career-roadmap': '10th-ke-baad-kya-karein',
+    '12th-ke-baad-best-career-options-in-india': '12th-ke-baad-best-career-options',
+    'best-skills-to-learn-in-2026-for-students': 'best-skills-to-learn-in-2026',
     'business-analyst-roadmap-for-beginners': 'business-analyst-roadmap',
     'graphic-designer-roadmap-for-beginners': 'graphic-designer-roadmap',
     'no-code-automation-specialist-roadmap-for-beginners': 'no-code-automation-specialist-roadmap',
@@ -945,7 +933,7 @@ window.ToolShalaTemplateFeedback = {
   const resolveGuideLink = (guide) => {
     const canonicalPath = getGuidePath(guide);
     const slug = normalizeGuideSlug(canonicalPath || guide?.slug || guide || '');
-    return `./guide.html?slug=${encodeURIComponent(slug)}`;
+    return `/guides/${encodeURIComponent(slug)}.html`;
   };
 
   const getRelatedGuides = (currentGuide, limit = 3) => {
@@ -1530,7 +1518,7 @@ window.ToolShalaTemplateFeedback = {
     const params = new URLSearchParams(window.location.search);
     const staticSlug = document.body?.dataset?.guideSlug;
     const querySlug = staticSlug ? null : params.get('slug');
-    const slug = normalizeGuideSlug(staticSlug || querySlug || '');
+    const slug = staticSlug || resolveGuideSlugAlias(querySlug || '');
     const guide = seoGuides.find((entry) => normalizeGuideSlug(entry.slug) === slug);
 
     if (!guide) {
@@ -1732,10 +1720,7 @@ window.ToolShalaTemplateFeedback = {
       }
     }
 
-    const canonicalGuidePath = getGuidePath(guide);
-    const canonicalGuideUrl = staticSlug
-      ? `${SITE_ORIGIN}/guides/${encodeURIComponent(staticSlug)}.html`
-      : `${SITE_ORIGIN}/guide.html?slug=${encodeURIComponent(normalizeGuideSlug(canonicalGuidePath))}`;
+    const canonicalGuideUrl = `${SITE_ORIGIN}${resolveGuideLink(guide)}`;
     if (querySlug) {
       setCanonicalUrl(canonicalGuideUrl);
     }
