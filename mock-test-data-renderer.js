@@ -296,7 +296,9 @@
     }
   }
 
-  const teachingExamSlug = document.body.getAttribute('data-mock-exam');
+  // Generated exam pages share this data attribute with the dedicated teaching hubs.
+  const examPage = document.getElementById('mock-exam-page');
+  const teachingExamSlug = examPage ? null : document.body.getAttribute('data-mock-exam');
   if (teachingExamSlug) {
     const exam = data.exams[teachingExamSlug];
     if (!exam) return;
@@ -754,7 +756,6 @@
   const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
   const staticExamSlug = document.body?.dataset?.mockExam;
   const examSlug = staticExamSlug || queryExamSlug;
-  const examPage = document.getElementById('mock-exam-page');
   if (examPage && examSlug && !staticExamSlug) {
     const exam = data.exams[examSlug];
     if (!exam) return;
