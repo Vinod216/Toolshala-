@@ -752,9 +752,10 @@
   }
 
   const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
-  const examSlug = queryExamSlug || document.body?.dataset?.mockExam;
+  const staticExamSlug = document.body?.dataset?.mockExam;
+  const examSlug = staticExamSlug || queryExamSlug;
   const examPage = document.getElementById('mock-exam-page');
-  if (examPage && examSlug) {
+  if (examPage && examSlug && !staticExamSlug) {
     const exam = data.exams[examSlug];
     if (!exam) return;
     document.title = `${exam.title} Mock Test Practice | ToolShala`;

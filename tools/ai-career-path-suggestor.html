@@ -13,20 +13,6 @@
     <meta name="theme-color" content="#0284c7" />
     <title>AI Career Path Suggestor | ToolShala</title>
     <meta name="description" content="Discover realistic career directions with role-fit reasons, skill roadmap, and practical next steps." />
-<script>
-      (function () {
-        var p = new URLSearchParams(window.location.search);
-        var allow = location.pathname.endsWith('/guide.html') ? 'slug'
-                  : location.pathname.endsWith('/tool.html') ? 'tool'
-                  : location.pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
-        var val = allow ? p.get(allow) : '';
-        var href = 'https://toolshala.in' + location.pathname + (val ? '?' + allow + '=' + encodeURIComponent(val) : '');
-        var link = document.createElement('link');
-        link.rel = 'canonical';
-        link.href = href;
-        document.head.appendChild(link);
-      })();
-    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AI Career Path Suggestor | ToolShala" />
     <meta property="og:description" content="Discover realistic career directions with role-fit reasons, skill roadmap, and practical next steps." />
@@ -63,8 +49,8 @@
       <section class="page-hero border-b border-slate-200">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <p class="reveal text-sm font-semibold text-indigo-700" data-tool-category>AI Tool</p>
-          <h1 class="reveal mt-2 text-4xl font-extrabold tracking-tight text-slate-900" data-tool-title>ToolShala Tool</h1>
-          <p class="reveal mt-4 max-w-2xl text-slate-600" data-tool-description>Use practical generated outputs built for students, freshers, and creators.</p>
+          <h1 class="reveal mt-2 text-4xl font-extrabold tracking-tight text-slate-900" data-tool-title>AI Career Path Suggestor</h1>
+          <p class="reveal mt-4 max-w-2xl text-slate-600" data-tool-description>Discover realistic career directions with role-fit reasons, skill roadmap, and practical next steps.</p>
         </div>
       </section>
 
@@ -77,13 +63,13 @@
             <div class="tool-error hidden" data-tool-error role="alert" aria-live="assertive"></div>
             <div class="tool-loading hidden" data-tool-loading role="status" aria-live="polite">Generating your result...</div>
             <div class="tool-actions">
-              <button class="btn-primary" type="submit" form="tool-generator-form" data-tool-submit>Generate</button>
+              <button class="btn-primary" type="submit" form="tool-generator-form" data-tool-submit>Explore Path</button>
               <button class="btn-secondary hidden" type="button" data-tool-generate-more>Generate More</button>
               <button class="btn-secondary" type="button" data-tool-reset>Reset</button>
             </div>
             <div class="tool-tips mt-4">
               <p class="tool-tips-title">Quick tips</p>
-              <ul data-tool-tips></ul>
+              <ul data-tool-tips><li>Be specific with your interests and strengths for better matches.</li><li>Use the suggestions to shortlist 1-2 roles and test them through mini projects.</li><li>Treat this as direction, then validate by talking to mentors and professionals.</li></ul>
             </div>
           </article>
 
@@ -98,13 +84,13 @@
         <div class="tool-info-grid">
           <article class="tool-info-card">
             <p class="tool-info-eyebrow">Overview</p>
-            <h2 data-tool-overview-title>Why use this ToolShala tool?</h2>
-            <p data-tool-overview-text>Get structured, useful output from your own details in seconds.</p>
+            <h2 data-tool-overview-title>AI Career Path Suggestor: quick overview</h2>
+            <p data-tool-overview-text>Discover realistic career directions with role-fit reasons, skill roadmap, and practical next steps.</p>
           </article>
           <article class="tool-info-card">
             <p class="tool-info-eyebrow">How to use</p>
             <h2>Simple workflow</h2>
-            <ul class="tool-info-list" data-tool-how-to></ul>
+            <ul class="tool-info-list" data-tool-how-to><li>Provide: Current Stage, Interests, Preferred Work Style, Skills / Strengths.</li><li>Select “Explore Path” to run AI Career Path Suggestor.</li><li>Be specific with your interests and strengths for better matches.</li><li>Use the suggestions to shortlist 1-2 roles and test them through mini projects.</li><li>Treat this as direction, then validate by talking to mentors and professionals.</li></ul>
           </article>
           <article class="tool-info-card" data-tool-related-card>
             <p class="tool-info-eyebrow">Related tools</p>

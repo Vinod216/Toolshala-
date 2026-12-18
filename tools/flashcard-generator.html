@@ -12,30 +12,16 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0284c7" />
     <title>Flashcard Generator | ToolShala</title>
-    <meta name="description" content="Generate quick Q&amp;A study flashcards from pasted notes or chapter text for daily revision." />
-<script>
-      (function () {
-        var p = new URLSearchParams(window.location.search);
-        var allow = location.pathname.endsWith('/guide.html') ? 'slug'
-                  : location.pathname.endsWith('/tool.html') ? 'tool'
-                  : location.pathname.endsWith('/mock-test/exam.html') ? 'exam' : '';
-        var val = allow ? p.get(allow) : '';
-        var href = 'https://toolshala.in' + location.pathname + (val ? '?' + allow + '=' + encodeURIComponent(val) : '');
-        var link = document.createElement('link');
-        link.rel = 'canonical';
-        link.href = href;
-        document.head.appendChild(link);
-      })();
-    </script>
+    <meta name="description" content="Free Flashcard Generator for study flashcards and notes to flashcards. Turn notes, chapter text, or slides into concise Q&amp;A cards with memory hints." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Flashcard Generator | ToolShala" />
-    <meta property="og:description" content="Generate quick Q&amp;A study flashcards from pasted notes or chapter text for daily revision." />
+    <meta property="og:description" content="Free Flashcard Generator for study flashcards and notes to flashcards. Turn notes, chapter text, or slides into concise Q&amp;A cards with memory hints." />
     <meta property="og:url" content="https://toolshala.in/tools/flashcard-generator.html" />
     <meta property="og:site_name" content="ToolShala" />
     <meta property="og:image" content="https://toolshala.in/og-cover.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flashcard Generator | ToolShala" />
-    <meta name="twitter:description" content="Generate quick Q&amp;A study flashcards from pasted notes or chapter text for daily revision." />
+    <meta name="twitter:description" content="Free Flashcard Generator for study flashcards and notes to flashcards. Turn notes, chapter text, or slides into concise Q&amp;A cards with memory hints." />
     <meta name="twitter:image" content="https://toolshala.in/og-cover.svg" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../styles.css" />
@@ -62,9 +48,9 @@
     <main data-tool-detail>
       <section class="page-hero border-b border-slate-200">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <p class="reveal text-sm font-semibold text-indigo-700" data-tool-category>AI Tool</p>
-          <h1 class="reveal mt-2 text-4xl font-extrabold tracking-tight text-slate-900" data-tool-title>ToolShala Tool</h1>
-          <p class="reveal mt-4 max-w-2xl text-slate-600" data-tool-description>Use practical generated outputs built for students, freshers, and creators.</p>
+          <p class="reveal text-sm font-semibold text-indigo-700" data-tool-category>Student Tool</p>
+          <h1 class="reveal mt-2 text-4xl font-extrabold tracking-tight text-slate-900" data-tool-title>Flashcard Generator</h1>
+          <p class="reveal mt-4 max-w-2xl text-slate-600" data-tool-description>Generate quick Q&amp;A study flashcards from pasted notes or chapter text for daily revision.</p>
         </div>
       </section>
 
@@ -73,17 +59,17 @@
           <article class="tool-panel reveal">
             <h2>Enter your details</h2>
             <form id="tool-generator-form" class="mt-4" data-tool-form novalidate></form>
-            <p class="tool-helper-text" data-tool-helper-text></p>
+            <p class="tool-helper-text" data-tool-helper-text>Hinglish tip: topic ke saath notes paste karo; AI short Q&amp;A flashcards with memory hints bana dega.</p>
             <div class="tool-error hidden" data-tool-error role="alert" aria-live="assertive"></div>
             <div class="tool-loading hidden" data-tool-loading role="status" aria-live="polite">Generating your result...</div>
             <div class="tool-actions">
-              <button class="btn-primary" type="submit" form="tool-generator-form" data-tool-submit>Generate</button>
+              <button class="btn-primary" type="submit" form="tool-generator-form" data-tool-submit>Generate Flashcards</button>
               <button class="btn-secondary hidden" type="button" data-tool-generate-more>Generate More</button>
               <button class="btn-secondary" type="button" data-tool-reset>Reset</button>
             </div>
             <div class="tool-tips mt-4">
               <p class="tool-tips-title">Quick tips</p>
-              <ul data-tool-tips></ul>
+              <ul data-tool-tips><li>Best results ke liye clear chapter notes ya textbook text paste karo.</li><li>Exam revision style choose karo jab quick test preparation karni ho.</li><li>Generated flashcards ko daily 5-10 minute active recall ke liye use karo.</li></ul>
             </div>
           </article>
 
@@ -98,13 +84,13 @@
         <div class="tool-info-grid">
           <article class="tool-info-card">
             <p class="tool-info-eyebrow">Overview</p>
-            <h2 data-tool-overview-title>Why use this ToolShala tool?</h2>
-            <p data-tool-overview-text>Get structured, useful output from your own details in seconds.</p>
+            <h2 data-tool-overview-title>Flashcard Generator: quick overview</h2>
+            <p data-tool-overview-text>Hinglish tip: topic ke saath notes paste karo; AI short Q&amp;A flashcards with memory hints bana dega.</p>
           </article>
           <article class="tool-info-card">
             <p class="tool-info-eyebrow">How to use</p>
             <h2>Simple workflow</h2>
-            <ul class="tool-info-list" data-tool-how-to></ul>
+            <ul class="tool-info-list" data-tool-how-to><li>Provide: Topic / Chapter Title, Notes or Chapter Text, Number of Flashcards, Difficulty, Output Style.</li><li>Select “Generate Flashcards” to run Flashcard Generator.</li><li>Best results ke liye clear chapter notes ya textbook text paste karo.</li><li>Exam revision style choose karo jab quick test preparation karni ho.</li><li>Generated flashcards ko daily 5-10 minute active recall ke liye use karo.</li></ul>
           </article>
           <article class="tool-info-card" data-tool-related-card>
             <p class="tool-info-eyebrow">Related tools</p>

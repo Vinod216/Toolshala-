@@ -7,7 +7,7 @@
  *    - Strictly ONE <link rel="canonical"> (removes the dynamic canonical script from static outputs)
  *    - Updated <title>, <meta description>, og:title, og:description, og:url, twitter:title, twitter:description
  *    - Fixed relative CSS/JS/Nav links (handles both "file" and "./file" and "../file")
- *    - Body data attributes (data-guide-slug, data-tool-id, data-mock-exam) + populated <h1>
+ *    - Indexable page content from the same registries used by the browser
  *
  * Note: Ensure script.js and mock-test-data-renderer.js fall back to
  *   document.body.dataset.guideSlug / dataset.toolId / dataset.mockExam
@@ -80,9 +80,133 @@ const SYNC_HEAD_CANONICAL = `    <meta name="robots" content="index, follow" />
 
 function stripDynamicCanonical(html) {
   return html
-    .replace(/\s*<script[^>]*data-sync-canonical="true"[^>]*>[\s\S]*?<\/script>\s*/gi, '\n')
-    .replace(/\s*<script>\s*\(function\s*\(\)\s*\{[\s\S]*?var canonicalHref[\s\S]*?\}\)\(\);\s*<\/script>\s*/gi, '\n')
-    .replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
+    .replace(/^[\t ]*<script\b([^>]*)>([\s\S]*?)<\/script>[\t ]*\r?\n?|<script\b([^>]*)>([\s\S]*?)<\/script>/gim,
+      (block, lineAttrs, lineCode, inlineAttrs, inlineCode) => {
+        const attrs = lineAttrs ?? inlineAttrs;
+        const code = lineCode ?? inlineCode;
+        // Inspect each script separately, so unrelated inline code and JSON-LD survive.
+        if (/\bsrc\s*=/i.test(attrs) || /\btype\s*=\s*['"]?application\//i.test(attrs)) return block;
+        const canonicalValue = /['"]canonical['"]/i.test(code);
+        const writesRel = /\.rel\s*=|\.setAttribute\s*\(\s*['"]rel['"]/i.test(code);
+        const looksUpCanonical = /link\s*\[\s*rel\s*=\s*['"]?canonical\b/i.test(code);
+        return /\bdata-sync-canonical\b/i.test(attrs) ||
+          (canonicalValue && writesRel) || looksUpCanonical ? '' : block;
+      })
+    .replace(/^[\t ]*<link\b[^>]*>[\t ]*\r?\n?|<link\b[^>]*>/gim, (tag) => {
+      const rel = tag.match(/\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i);
+      return (rel?.slice(1).find((value) => value != null) || '').split(/\s+/).some((value) =>
+        value.toLowerCase() === 'canonical') ? '' : tag;
+    });
+}
+
+// These slots come from the three known shells; the original children are placeholders.
+function fillSlot(html, tag, marker, content) {
+  const slot = new RegExp('(<'+tag+'\\b(?=[^>]*\\s'+marker+'(?:\\s|>))[^>]*>)[\\s\\S]*?(<\\/'+tag+'>)', 'i');
+  if (!slot.test(html)) throw new Error('Missing template slot: ' + marker);
+  return html.replace(slot, (_, open, close) => open + content + close);
+}
+
+const list = (values) => Array.isArray(values) ? values : [];
+const paragraphs = (values) => list(values).map((text) => `<p>${escapeHtml(text)}</p>`).join('');
+const items = (values) => list(values).map((text) => `<li>${escapeHtml(text)}</li>`).join('');
+const bullets = (values) => list(values).length
+  ? `<ul class="mt-3 list-disc space-y-2 pl-5 text-slate-700">${items(values)}</ul>`
+  : '';
+const id = (value) => `id=["']${value}["']`;
+
+function fillGuide(html, guide, title, description, url) {
+  const content = guide.guideContent || guide.content || {};
+  const excerpt = guide.shortExcerpt || description;
+  const introduction = content.intro || content.overview || guide.body || excerpt;
+  const sections = list(content.sections).map((section) =>
+    `<section><h2 class="text-2xl font-extrabold text-slate-900">${escapeHtml(section.heading)}</h2>` +
+    `<div class="mt-3 space-y-3 text-slate-700">${paragraphs(section.paragraphs)}</div>` +
+    bullets(section.bullets) + list(section.subSections).map((sub) =>
+      `<div class="mt-4"><h3 class="text-lg font-bold text-slate-900">${escapeHtml(sub.heading)}</h3>` +
+      paragraphs(sub.paragraphs) + bullets(sub.bullets) + '</div>').join('') + '</section>').join('');
+  const faq = list(content.faq).map(({ question, answer }, index) =>
+    `<details class="faq-item"${index === 0 ? ' open' : ''}><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('');
+
+  for (const [tag, name, value] of [
+    ['h1', 'title', title], ['span', 'breadcrumb-current', title], ['p', 'intro', introduction],
+    ['p', 'excerpt', excerpt], ['blockquote', 'snippet', content.featuredSnippet],
+    ['p', 'conclusion', content.conclusion], ['span', 'keyword', guide.primaryKeyword],
+    ['span', 'intent', guide.searchIntent], ['span', 'reading', guide.readingTime],
+    ['span', 'status', guide.status], ['span', 'publish', guide.publishDate],
+    ['span', 'author', guide.author || 'ToolShala Editorial Team'],
+    ['h2', 'cta-title', content.cta?.title || 'Next Step'],
+    ['p', 'cta-text', content.cta?.text || 'Explore related resources to take action.']
+  ]) html = fillSlot(html, tag, 'data-guide-' + name, escapeHtml(value));
+
+  html = fillSlot(html, 'div', 'data-guide-sections', sections);
+  html = fillSlot(html, 'div', 'data-guide-faq-list', faq);
+  for (const [marker, value] of [
+    ['snippet', content.featuredSnippet], ['faq-wrap', faq], ['conclusion-wrap', content.conclusion]
+  ]) {
+    if (!value) {
+      html = html.replace(new RegExp('<(?:section|blockquote)\\b[^>]*\\sdata-guide-' + marker + '(?=\\s|>)[^>]*>', 'i'),
+        (tag) => tag.replace(/\bclass="/i, 'class="hidden '));
+    }
+  }
+
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url,
+    mainEntityOfPage: url,
+    datePublished: guide.publishDate, dateModified: guide.publishDate,
+    author: { '@type': 'Organization', name: guide.author || 'ToolShala Editorial Team' },
+    publisher: { '@type': 'Organization', name: 'ToolShala', url: SITE_ORIGIN + '/' }
+  };
+  return fillSlot(html, 'script', id('guideSchema'), '\n' +
+    JSON.stringify(schema, null, 2).replace(/</g, '\\u003c') + '\n    ');
+}
+
+function fillTool(html, tool, title, description) {
+  const fields = list(tool.fields).length ? tool.fields : list(tool.inputs);
+  const labels = fields.filter((field) => field.label && field.required).map((field) => field.label);
+  const cta = tool.ctaLabel || 'Generate';
+  const steps = [
+    labels.length ? `Provide: ${labels.join(', ')}.` : `Enter the details needed for ${title}.`,
+    `Select “${cta}” to run ${title}.`,
+    ...list(tool.tips)
+  ];
+  for (const [tag, name, value] of [
+    ['h1', 'title', title], ['p', 'category', tool.category || 'Tool'],
+    ['p', 'description', tool.description || description],
+    ['h2', 'overview-title', `${title}: quick overview`],
+    ['p', 'overview-text', tool.helperText || description],
+    ['p', 'helper-text', tool.helperText], ['button', 'submit', cta]
+  ]) html = fillSlot(html, tag, 'data-tool-' + name, escapeHtml(value));
+  html = fillSlot(html, 'ul', 'data-tool-tips', items(tool.tips));
+  return fillSlot(html, 'ul', 'data-tool-how-to', items(steps));
+}
+
+function getExamLink(exam, key, categories) {
+  const base = new URL('/mock-test/exam.html', SITE_ORIGIN);
+  if (exam.ctaLink) {
+    const url = new URL(exam.ctaLink, base);
+    if (url.origin === SITE_ORIGIN && url.pathname !== base.pathname && readIfExists(url.pathname.slice(1))) {
+      return { href: url.pathname + url.search + url.hash, text: exam.ctaText || 'Start Mock Test' };
+    }
+  }
+  const category = categories.find((entry) => list(entry.exams).includes(key));
+  if (!category) return null;
+  const hub = `/mock-test/${category.slug}/${key}.html`;
+  if (readIfExists(hub.slice(1))) return { href: hub, text: exam.ctaText || 'Start Mock Test' };
+  const categoryPath = `/mock-test/${category.slug}.html`;
+  return readIfExists(categoryPath.slice(1)) ? { href: categoryPath, text: `Browse ${category.title}` } : null;
+}
+
+function fillExam(html, exam, key, categories) {
+  const meta = [exam.category, exam.questionsCount && `${exam.questionsCount} questions`, exam.duration, exam.difficulty]
+    .filter(Boolean).join(' • ');
+  const link = getExamLink(exam, key, categories);
+  html = fillSlot(html, 'h1', id('exam-title'), escapeHtml(exam.title || key));
+  html = fillSlot(html, 'p', id('exam-description'), escapeHtml(exam.description || exam.practiceIntro));
+  html = fillSlot(html, 'p', id('exam-meta'), escapeHtml(meta));
+  return html.replace(/<\/article>/i, () =>
+    (exam.practiceIntro ? `<p class="mt-4 text-slate-600">${escapeHtml(exam.practiceIntro)}</p>\n      ` : '') +
+    (link ? `<p class="mt-4"><a class="btn-secondary" href="${escapeHtml(link.href)}">${escapeHtml(link.text)}</a></p>\n      ` : '') +
+    '</article>');
 }
 
 function updateSocialMeta(html, { title, desc, url }) {
@@ -98,9 +222,9 @@ function updateSocialMeta(html, { title, desc, url }) {
   let out = html;
   for (const [pattern, replacement] of updates) {
     if (pattern.test(out)) {
-      out = out.replace(pattern, replacement);
+      out = out.replace(pattern, () => replacement);
     } else {
-      out = out.replace(/<\/head>/i, `    ${replacement}\n  </head>`);
+      out = out.replace(/<\/head>/i, () => `    ${replacement}\n  </head>`);
     }
   }
   return out;
@@ -138,8 +262,8 @@ function patchShellFile(relPath) {
   let html = readIfExists(relPath);
   if (!html) return false;
   html = stripDynamicCanonical(html);
-  html = html.replace(/\s*<meta\s+name=["']robots["'][^>]*>\s*/gi, '\n');
-  html = html.replace(/<\/head>/i, `${SYNC_HEAD_CANONICAL}\n  </head>`);
+  html = html.replace(/^[ \t]*<meta\s+name=["']robots["'][^>]*>[ \t]*\r?\n?/gim, '');
+  html = html.replace(/^[ \t]*<\/head>/im, `${SYNC_HEAD_CANONICAL}\n  </head>`);
   writeFileEnsureDir(relPath, html);
   console.log(`[PATCHED] ${relPath} (synchronous <head> canonical + robots)`);
   return true;
@@ -165,7 +289,8 @@ const toolDefinitions = toolsEnv.TOOL_DEFINITIONS || toolsEnv.toolDefinitions ||
 const toolsObj = Array.isArray(toolDefinitions)
   ? Object.fromEntries(toolDefinitions.filter((tool) => tool?.id).map((tool) => [tool.id, tool]))
   : toolDefinitions;
-const examsObj = mockEnv.MOCK_TEST_DATA?.exams || mockEnv.mockTestData?.exams || {};
+const mockData = mockEnv.MOCK_TEST_DATA || mockEnv.mockTestData || {};
+const examsObj = mockData.exams || {};
 
 const prerenderedUrls = [];
 
@@ -176,17 +301,17 @@ if (guideShell && articlesList.length > 0) {
     if (!item || !item.slug) continue;
     const slug = String(item.slug).replace(/^\/?guides\//, '').replace(/^\/+/, '');
     if (!slug) continue;
-    const title = escapeHtml(item.metaTitle || `${item.title || slug} | ToolShala`);
-    const desc = escapeHtml(item.description || item.metaDescription || item.summary || `Read ${item.title || slug} on ToolShala.`);
+    const heading = item.title || slug;
+    const description = item.metaDescription || item.description || item.shortExcerpt || item.summary;
+    const title = escapeHtml(item.metaTitle || `${heading} | ToolShala`);
+    const desc = escapeHtml(description);
     const url = `${SITE_ORIGIN}/guides/${slug}.html`;
     let out = stripDynamicCanonical(guideShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../');
-    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/^[ \t]*<\/head>/im, `    <link rel="canonical" href="${url}" />\n  </head>`);
     out = out.replace(/<body([^>]*)>/i, `<body$1 data-guide-slug="${escapeHtml(slug)}">`);
-    if (item.title) {
-      out = out.replace(/(<h1[^>]*data-guide-title[^>]*>)(<\/h1>)/i, `$1${escapeHtml(item.title)}$2`);
-    }
+    out = fillGuide(out, item, heading, description, url);
     writeFileEnsureDir(`guides/${slug}.html`, out);
     prerenderedUrls.push({ loc: url, priority: '0.75' });
   }
@@ -200,17 +325,17 @@ if (toolShell && toolKeys.length > 0) {
   for (const key of toolKeys) {
     const t = toolsObj[key];
     if (!t) continue;
-    const title = escapeHtml(`${t.title || key} | ToolShala`);
-    const desc = escapeHtml(t.description || `Use free online ${t.title || key} on ToolShala.`);
+    const heading = t.title || key;
+    const description = t.metaDescription || t.description || t.helperText || heading;
+    const title = escapeHtml(`${heading} | ToolShala`);
+    const desc = escapeHtml(description);
     const url = `${SITE_ORIGIN}/tools/${key}.html`;
     let out = stripDynamicCanonical(toolShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../');
-    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/^[ \t]*<\/head>/im, `    <link rel="canonical" href="${url}" />\n  </head>`);
     out = out.replace(/<body([^>]*)>/i, `<body$1 data-tool-id="${escapeHtml(key)}">`);
-    if (t.title) {
-      out = out.replace(/(<h1[^>]*>)(<\/h1>)/i, `$1${escapeHtml(t.title)}$2`);
-    }
+    out = fillTool(out, t, heading, description);
     writeFileEnsureDir(`tools/${key}.html`, out);
     prerenderedUrls.push({ loc: url, priority: '0.80' });
   }
@@ -230,11 +355,9 @@ if (examShell && examKeys.length > 0) {
     let out = stripDynamicCanonical(examShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../../');
-    out = out.replace(/<\/head>/i, `    <link rel="canonical" href="${url}" />\n  </head>`);
+    out = out.replace(/^[ \t]*<\/head>/im, `    <link rel="canonical" href="${url}" />\n  </head>`);
     out = out.replace(/<body([^>]*)>/i, `<body$1 data-mock-exam="${escapeHtml(key)}">`);
-    if (ex.title) {
-      out = out.replace(/(<h1[^>]*id=["']exam-title["'][^>]*>)(<\/h1>)/i, `$1${escapeHtml(ex.title)} Mock Tests$2`);
-    }
+    out = fillExam(out, ex, key, list(mockData.categories));
     writeFileEnsureDir(`mock-test/exams/${key}.html`, out);
     prerenderedUrls.push({ loc: url, priority: '0.80' });
   }
