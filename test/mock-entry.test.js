@@ -114,3 +114,29 @@ test('quiz scores once, resets on retry and never shares a personal score', asyn
   await part('share').click();
   assert.ok(part('share-status').textContent.includes(shared[0].url));
 });
+
+test('dynamic category links stay under the GitHub Pages project folder', () => {
+  const sections = {};
+  const document = {
+    currentScript: { src: 'https://example.github.io/Toolshala-/mock-test-data-renderer.js' },
+    body: { getAttribute: key => key === 'data-mock-category' ? 'central-govt-exams' : null },
+    getElementById: id => id === 'category-exam-sections' ? sections : undefined
+  };
+  const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams, URL });
+  vm.runInContext(read('data/mock-test-categories.js'), context);
+  vm.runInContext(read('mock-test-data-renderer.js'), context);
+  assert.match(sections.innerHTML, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl\.html"/);
+  assert.doesNotMatch(sections.innerHTML, /href="\/mock-test\//);
+});
+
+test('the Rajasthan renderer does not overwrite the build-verified paper list', () => {
+  const mockList = { innerHTML: '<p>Only published papers</p>' };
+  const document = {
+    body: { getAttribute: key => key === 'data-rajasthan-exam' ? 'jail-prahari' : null },
+    getElementById: id => id === 'rajasthan-exam-mocks' ? mockList : undefined
+  };
+  const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams });
+  vm.runInContext(read('data/mock-test-categories.js'), context);
+  vm.runInContext(read('mock-test-data-renderer.js'), context);
+  assert.equal(mockList.innerHTML, '<p>Only published papers</p>');
+});

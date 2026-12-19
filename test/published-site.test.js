@@ -102,3 +102,38 @@ test('GitHub Pages build forwards old exam HTML URLs without listing them in the
   }
   assert.doesNotMatch(fs.readFileSync(path.join(output, 'sitemap.xml'), 'utf8'), /\/mock-test\/exams\//);
 });
+
+test('Pages project navigation stays in the project with production canonicals intact', t => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-project-'));
+  t.after(() => fs.rmSync(output, { recursive: true, force: true }));
+  build(output, { pages: true });
+  const base = 'https://example.github.io/Toolshala-/';
+  const read = file => fs.readFileSync(path.join(output, file), 'utf8');
+  const category = 'mock-test/central-govt-exams.html';
+  const exam = 'mock-test/central-govt-exams/ssc-cgl.html';
+  const href = read(category).match(/href="([^"]*ssc-cgl\.html)"/)[1];
+  assert.equal(new URL(href, base + category).href, base + exam);
+  const document = read(exam);
+  assert.match(document, /rel="canonical" href="https:\/\/toolshala\.in\/mock-test\/central-govt-exams\/ssc-cgl\.html"/);
+  assert.equal(new URL(document.match(/href="([^"]*mock-test\.html)"/)[1], base + exam).href, base + 'mock-test.html');
+  assert.doesNotMatch(document, /\s(?:href|src)="\/(?!\/|api\/)/);
+});
+
+test('exam hubs link only to published mock papers and Nursing does not list DSSSB PRT', t => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-exams-'));
+  t.after(() => fs.rmSync(output, { recursive: true, force: true }));
+  build(output);
+  const read = file => fs.readFileSync(path.join(output, file), 'utf8');
+  const nursing = read('mock-test/nursing-exams.html');
+  assert.doesNotMatch(nursing, /dsssb/i);
+  assert.match(read('mock-test/teaching-exams.html'), /href="\/mock-test\/teaching-exams\/dsssb\.html"/);
+  const warder = read('mock-test/rajasthan-govt-exams/jail-prahari.html');
+  assert.match(warder, /data-awaiting-mock-papers/);
+  assert.match(warder, /href="\.\/jail-prahari-syllabus\.html"/);
+  assert.doesNotMatch(warder, /href="[^"]*jail-prahari-mock-test-\d+\.html"/);
+  const inspector = read('mock-test/rajasthan-govt-exams/sub-inspector.html');
+  const links = [...inspector.matchAll(/href="([^"]*sub-inspector-mock-test-(\d+)\.html)"/g)];
+  assert.equal(links.length, 9);
+  assert.ok(links.every(([, href]) => fs.existsSync(path.join(output, href))));
+  assert.ok(!links.some(([, , number]) => number === '4'));
+});

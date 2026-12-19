@@ -3,6 +3,8 @@
   if (!data) return;
 
   const SITE_ORIGIN = 'https://toolshala.in';
+  const rootPath = document.currentScript?.src ? new URL('.', document.currentScript.src).pathname : '/';
+  const toSitePath = (sitePath) => rootPath + sitePath.replace(/^\//, '');
   const setSeoMetaContent = (selector, value) => {
     if (!value) return;
     const node = document.querySelector(selector);
@@ -78,7 +80,6 @@
     'norcet-11': 'NORCET 11 aspirants ke liye structured nursing aptitude and objective revision.',
     rrb: 'RRB Nursing recruitment pattern ke saath balanced speed and accuracy practice mocks.',
     'rajasthan-staff-nurse': 'Rajasthan Staff Nurse exam-specific syllabus coverage ke saath focused mocks.',
-    dsssb: 'DSSSB Nursing posts ke liye targeted section-wise and full-length objective preparation.',
     'aiims-cre': 'AIIMS-CRE ke liye clinical + general aptitude aligned mock test practice.',
     'ssc-nursing-officer': 'SSC Nursing Officer exam readiness ke liye practical and high-yield practice sets.'
   };
@@ -231,7 +232,7 @@
             const exam = data.exams[key];
             if (!exam || !contains([cat.title, key, exam.title, aliases[key] || ''].join(' '))) continue;
             const link = document.createElement('a');
-            link.href = exam.ctaLink;
+            link.href = toSitePath(exam.ctaLink);
             link.textContent = exam.title;
             link.className = 'btn-secondary';
             matches.append(link);
@@ -265,7 +266,7 @@
           : category.slug === 'civil-services-exams'
             ? 'Civil Services Exams ke liye exam-wise preparation hub. UPSC, BPSC, UPPCS, RAS, EO & RO, NCERT aur other tracks par structured mock practice start karo.'
             : category.slug === 'nursing-exams'
-              ? 'Nursing Exams ke liye exam-wise preparation hub. NORCET 11, NORCET 12, RRB Nursing, Rajasthan Staff Nurse, DSSSB, AIIMS-CRE aur SSC Nursing Officer tracks par focused practice start karo.'
+              ? 'Nursing Exams ke liye exam-wise preparation hub. NORCET 11, NORCET 12, RRB Nursing, Rajasthan Staff Nurse, AIIMS-CRE aur SSC Nursing Officer tracks par focused practice start karo.'
               : category.slug === 'school-test'
                 ? 'School Test ke liye class-wise preparation hub. Class 6th, 7th, 8th, 9th, 10th aur other streams par focused mock practice start karo.'
                 : category.slug === 'other-state-govt-exams'
@@ -297,7 +298,7 @@
         const exam = data.exams[key];
         if (!exam) return '';
 
-        const examLink = exam.ctaLink;
+        const examLink = toSitePath(exam.ctaLink);
 
         const examDescription = categorySlug === 'teaching-exams'
           ? (teachingExamHighlights[exam.slug] || exam.description)
@@ -682,113 +683,8 @@
     }
   }
 
-  const rajasthanExamSlug = document.body.getAttribute('data-rajasthan-exam');
-  if (rajasthanExamSlug) {
-    const exam = data.exams[rajasthanExamSlug];
-    if (!exam) return;
-
-    const rajasthanSeo = rajasthanExamSlug === 'ras'
-                  ? {
-                      title: 'RPSC RAS (Prelims) Mock Tests 1-10 | 150 Questions, 200 Marks | ToolShala',
-                      description: 'Practice RPSC RAS (Prelims) Mock Test 1 to 10 with 150 questions (200 Marks) and a 180-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'sub-inspector'
-                  ? {
-                      title: 'Rajasthan Police Sub Inspector (RPSC SI) Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
-                      description: 'Practice Rajasthan Police Sub Inspector (RPSC SI) Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'constable'
-                  ? {
-                      title: 'Rajasthan Police Constable Mock Tests 1-10 | 150 Questions, 150 Marks | ToolShala',
-                      description: 'Practice Rajasthan Police Constable Mock Test 1 to 10 with 150 questions (150 Marks) and a 120-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'cet-12th'
-                  ? {
-                      title: 'Rajasthan CET 12th Level Mock Tests | 10 Practice Sets | ToolShala',
-                      description: 'Practise for Rajasthan CET Senior Secondary Level with 10 online mock tests. Pick a timed 12th Level practice paper or open the topic-wise syllabus.'
-                    }
-                : rajasthanExamSlug === 'cet-graduation'
-                  ? {
-                      title: 'Rajasthan CET Graduation Mock Tests | 10 Online Sets | ToolShala',
-                      description: 'Try a Rajasthan CET Graduation Level mock test with 150 questions and a 180-minute timer. Choose from 10 practice sets or review the topic-wise syllabus.'
-                    }
-                : rajasthanExamSlug === 'vdo'
-                  ? {
-                      title: 'Rajasthan VDO (Gram Vikas Adhikari) Mock Tests 1-10 | 160 Questions, 200 Marks | ToolShala',
-                      description: 'Practice Rajasthan VDO (Gram Vikas Adhikari) Mock Test 1 to 10 with 160 questions (200 Marks) and a 180-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'patwar'
-                  ? {
-                      title: 'Rajasthan Patwari (RSSB Patwar) Mock Tests 1-10 | 150 Questions, 300 Marks | ToolShala',
-                      description: 'Practice Rajasthan Patwari (RSSB Patwar) Mock Test 1 to 10 with 150 questions (300 Marks) and a 180-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'jail-prahari'
-                  ? {
-                      title: 'Rajasthan Jail Prahari (Warden) Mock Tests 1-10 | 100 Questions, 400 Marks | ToolShala',
-                      description: 'Practice Rajasthan Jail Prahari (Warden) Mock Test 1 to 10 with 100 questions (400 Marks) and a 120-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'lab-assistant'
-                  ? {
-                      title: 'Rajasthan Lab Assistant (Science / Geography) Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
-                      description: 'Practice Rajasthan Lab Assistant (Science / Geography) Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'woman-supervisor'
-                  ? {
-                      title: 'Rajasthan Woman Supervisor (Mahila Paryavekshak) Mock Tests 1-10 | 200 Questions, 200 Marks | ToolShala',
-                      description: 'Practice Rajasthan Woman Supervisor (Mahila Paryavekshak) Mock Test 1 to 10 with 200 questions (200 Marks) and a 180-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'librarian'
-                  ? {
-                      title: 'Rajasthan Librarian Grade-III Mock Tests 1-10 | 100 Questions, 200 Marks (Each Paper) | ToolShala',
-                      description: 'Practice Rajasthan Librarian Grade-III Mock Test 1 to 10 with 100 questions (200 Marks (Each Paper)) and a 120-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'stenographer'
-                  ? {
-                      title: 'Rajasthan Stenographer (RSSB) Mock Tests 1-10 | 150 Questions, 100 Marks (Each Paper) | ToolShala',
-                      description: 'Practice Rajasthan Stenographer (RSSB) Mock Test 1 to 10 with 150 questions (100 Marks (Each Paper)) and a 180-minute timer on ToolShala.'
-                    }
-                : rajasthanExamSlug === 'ldc'
-                  ? {
-                      title: 'Rajasthan LDC (Junior Assistant / Clerk Grade-II) Mock Tests 1-10 | 150 Questions, 100 Marks (Each Paper) | ToolShala',
-                      description: 'Practice Rajasthan LDC (Junior Assistant / Clerk Grade-II) Mock Test 1 to 10 with 150 questions (100 Marks (Each Paper)) and a 180-minute timer on ToolShala.'
-                    }
-                : {
-          title: `${exam.title} Mock Tests | Rajasthan Govt Exams | ToolShala`,
-          description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
-        };
-
-    document.title = rajasthanSeo.title;
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', rajasthanSeo.description);
-    }
-    setSeoMetaContent('meta[property="og:title"]', rajasthanSeo.title);
-    setSeoMetaContent('meta[property="og:description"]', rajasthanSeo.description);
-    setCanonicalUrl(`${SITE_ORIGIN}/mock-test/rajasthan-govt-exams/${encodeURIComponent(rajasthanExamSlug)}.html`);
-
-    const examTitle = document.getElementById('rajasthan-exam-title') || document.getElementById('teaching-exam-title');
-    const examIntro = document.getElementById('rajasthan-exam-intro') || document.getElementById('teaching-exam-intro');
-    const examOverview = document.getElementById('rajasthan-exam-overview') || document.getElementById('teaching-exam-overview');
-    const mockList = document.getElementById('rajasthan-exam-mocks') || document.getElementById('teaching-exam-mocks');
-
-    if (examTitle) examTitle.textContent = `${exam.title} Mock Tests`;
-    if (examIntro) examIntro.textContent = exam.practiceIntro || `Prepare for ${exam.title} with structured practice. Attempt all 10 mock tests in sequence to improve speed, accuracy, and exam confidence.`;
-    if (examOverview) examOverview.textContent = `${exam.title} practice pack includes 10 mock tests with ${exam.questionsCount || 100} questions each and ${exam.duration || '120 min'} duration.`;
-
-    if (mockList) {
-      mockList.innerHTML = Array.from({ length: 10 }, (_, index) => {
-        const testNumber = index + 1;
-        const customCtaLink = `./${rajasthanExamSlug}-mock-test-${testNumber}.html`;
-        return cardForExam({
-          ...exam,
-          difficulty: `Mock Test ${testNumber}`,
-          ctaLink: customCtaLink,
-          title: `${exam.title} Mock Test ${testNumber}`,
-          description: `${exam.title} Mock Test ${testNumber} with ${exam.questionsCount || 100} questions (${exam.duration || '120 min'}) aligned to the latest RPSC/RSSB syllabus.`
-        }, 'Attempt Test');
-      }).join('');
-    }
-  }
+  // Rajasthan hubs render their actual published papers at build time.
+  // Do not synthesize numbered links or replace the page's authored SEO metadata.
 
   const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
   const staticExamSlug = document.body?.dataset?.mockExam;
