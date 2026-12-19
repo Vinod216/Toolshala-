@@ -44,9 +44,9 @@ test('generates raw, route-specific content and exactly one canonical for every 
   const run = () => execFileSync(process.execPath, [generator], { cwd, encoding: 'utf8' });
   run();
 
-  const check = (file, title) => {
+  const check = (file, title, preferred = file) => {
     const html = fs.readFileSync(path.join(cwd, file), 'utf8');
-    const url = 'https://toolshala.in/' + file;
+    const url = 'https://toolshala.in/' + preferred;
     assert.deepEqual(canonical(html).map(([tag]) => tag), [`<link rel="canonical" href="${url}" />`], file);
     assert.doesNotMatch(html, /createElement\(\s*['"]link['"]\s*\)|Section Placeholder|FAQ placeholder|Guide Title|Guide excerpt appears here|Guide conclusion appears here|This guide route is metadata-ready|This exam module is being prepared/, file);
     assert.match(html, /<script>window.keepPrerenderScript = true;<\/script>/, file);
@@ -81,7 +81,7 @@ test('generates raw, route-specific content and exactly one canonical for every 
     assert.match(html, /data-tool-how-to><li>.+<\/li><\/ul>/);
   }
   for (const [key, exam] of Object.entries(window.mockTestData.exams)) {
-    const { html } = check('mock-test/exams/' + key + '.html', exam.title);
+    const { html } = check('mock-test/exams/' + key + '.html', exam.title, key === 'reet' ? reetHub : undefined);
     assert.ok(html.includes(escaped(exam.description)));
     assert.ok(html.includes(escaped(exam.practiceIntro)));
     assert.ok(html.includes(escaped(`${exam.questionsCount} questions • ${exam.duration}`)));

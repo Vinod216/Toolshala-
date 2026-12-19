@@ -1,4 +1,10 @@
 window.mockTestData = (() => {
+  const dedicated = new Set(['cet-12th', 'cet-graduation', 'constable', 'patwar', 'ras', 'sub-inspector', 'vdo']);
+  const examPath = (slug, category) => {
+    const folder = category === 'Teaching Exams' ? 'teaching-exams'
+      : dedicated.has(slug) ? 'rajasthan-govt-exams' : 'exams';
+    return `/mock-test/${folder}/${slug}.html`;
+  };
   const createExam = (slug, title, category, difficulty = 'Intermediate', duration = 60, questions = 50) => ({
     slug,
     title,
@@ -9,7 +15,7 @@ window.mockTestData = (() => {
     questionsCount: questions,
     duration: `${duration} min`,
     ctaText: 'Start Mock Test',
-    ctaLink: `./exam.html?exam=${slug}`
+    ctaLink: examPath(slug, category)
   });
 
   const exams = {
@@ -18,8 +24,7 @@ window.mockTestData = (() => {
     reet: {
       ...createExam('reet', 'REET', 'Teaching Exams', 'Intermediate', 150, 150),
       description: 'REET Level 1 and Level 2 full-length mock tests with Child Development & Pedagogy, Language, Mathematics, EVS, Science and Social Studies practice.',
-      practiceIntro: 'Attempt REET full-length mock tests with 150 questions and a 150-minute timer to build exam speed, section balance, and confidence.',
-      ctaLink: './teaching-exams/reet.html'
+      practiceIntro: 'Attempt REET full-length mock tests with 150 questions and a 150-minute timer to build exam speed, section balance, and confidence.'
     },
     ctet: {
       ...createExam('ctet', 'CTET', 'Teaching Exams', 'Intermediate', 150, 150),

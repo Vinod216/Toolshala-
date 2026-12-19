@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { build } from '../scripts/prepare-site.mjs';
+
+test('published pages have one canonical and are reachable from home without JS', t => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-public-'));
+  t.after(() => fs.rmSync(output, { recursive: true, force: true }));
+  build(output);
+  const read = file => fs.readFileSync(path.join(output, file), 'utf8');
+  const origin = 'https://toolshala.in';
+  const urls = new Set([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
+  const reached = new Set([origin + '/']);
+  for (const url of reached) {
+    const page = read(new URL(url).pathname.slice(1) || 'index.html');
+    const head = page.split('</head>')[0];
+    assert.deepEqual([...head.matchAll(/rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [url]);
+    assert.doesNotMatch(head, /noindex|assets\/share-.*\.jpg/i);
+    for (const [, href] of page.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+      const link = new URL(href, url);
+      const target = link.origin + link.pathname;
+      if (urls.has(target)) reached.add(target);
+    }
+  }
+  assert.deepEqual([...urls].filter(url => !reached.has(url)), []);
+  const home = read('index.html');
+  assert.doesNotMatch(home, /search_term_string|data\/articles\.js/);
+  assert.match(home, /id="home-search"/);
+  assert.match(read('mock-test.html'), /href="\/mock-test\/teaching-exams.html"/);
+  assert.doesNotMatch(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
+  const search = JSON.parse(read('search-index.json'));
+  for (const [route, label] of search) {
+    assert.ok(label && urls.has(origin + route), route);
+  }
+
+  const rules = new Map();
+  for (const line of read('_redirects').trim().split('\n')) {
+    const parts = line.split(' ');
+    assert.equal(parts.pop(), '301!');
+    const destination = parts.pop();
+    const source = parts.join(' ');
+    assert.ok(!rules.has(source), source);
+    assert.ok(urls.has(origin + destination), destination);
+    assert.ok(!urls.has(origin + parts[0]), source);
+    rules.set(source, destination);
+  }
+  assert.equal(rules.get('/index.html'), '/');
+  assert.equal(rules.get('/mock-test'), '/mock-test.html');
+  assert.equal(rules.get('/guide.html slug=10th-ke-baad-kya-karein-complete-career-roadmap'), '/guides/10th-ke-baad-kya-karein.html');
+  assert.equal(rules.get('/tool tool=photo-to-text'), '/tools/photo-to-text.html');
+  assert.equal(rules.get('/mock-test/exam.html exam=bstc'), '/mock-test/teaching-exams/bstc.html');
+  assert.equal(rules.get('/mock-test/teaching-exams/3rd-grade-mock-test-10.html'), '/mock-test/teaching-exams/3rd-grade-mock-test-8.html');
+});

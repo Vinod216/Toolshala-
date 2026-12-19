@@ -6,10 +6,13 @@ import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 
-test('exam links and share previews are present before scripts run', () => {
+test('exam links remain available without featured papers or removed share images', () => {
   const hub = read('mock-test.html');
   const links = [...hub.matchAll(/href="\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
-  assert.equal(new Set(links).size, 9);
+  assert.equal(new Set(links).size, 6);
+  assert.doesNotMatch(hub, /featured-mock-tests|featured-test-grid|Try the full papers/i);
+  assert.match(hub, /href="#mock-test-library" id="quiz-papers"/);
+  links.push('mock-test/rajasthan-govt-exams/cet-graduation-mock-test-1.html');
   const titles = new Set();
   for (const exam of ['bstc', 'ptet']) {
     for (let i = 1; i <= 10; i++) links.push(`mock-test/teaching-exams/${exam}-mock-test-${i}.html`);
@@ -24,9 +27,8 @@ test('exam links and share previews are present before scripts run', () => {
     assert.deepEqual([...head.matchAll(/rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [url]);
     assert.ok(head.includes(`property="og:url" content="${url}"`));
     assert.ok(head.includes(`property="og:title" content="${title}"`));
-    const image = new URL(head.match(/property="og:image" content="([^"]+)"/)[1]);
-    assert.equal(image.origin, 'https://toolshala.in');
-    assert.ok(fs.existsSync(new URL(image.pathname.slice(1), root)));
+    assert.doesNotMatch(head, /assets\/share-[\w-]+\.jpg/);
+    assert.match(head, /name="twitter:card" content="summary"/);
   }
 });
 

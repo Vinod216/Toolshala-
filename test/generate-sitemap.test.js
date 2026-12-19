@@ -31,7 +31,7 @@ test('sitemap lists existing preferred HTML URLs, not shell, duplicate, or noind
     wanted.map((route) => origin + route).sort());
 });
 
-test('checked-in sitemap includes every generated detail page and no query URLs', () => {
+test('checked-in sitemap includes the canonical of every generated detail page and no query URLs', () => {
   const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   const urls = new Set(locs);
@@ -39,7 +39,14 @@ test('checked-in sitemap includes every generated detail page and no query URLs'
   assert.ok(locs.every((url) => !new URL(url).search));
   for (const dir of ['guides', 'tools', 'mock-test/exams']) {
     for (const file of fs.readdirSync(path.join(root, dir))) {
-      if (file.endsWith('.html')) assert.ok(urls.has(`${origin}/${dir}/${file}`), file);
+      if (!file.endsWith('.html')) continue;
+      const dedicated = dir === 'mock-test/exams' && ['teaching-exams', 'rajasthan-govt-exams']
+        .find(folder => fs.existsSync(path.join(root, 'mock-test', folder, file)));
+      const source = `${origin}/${dir}/${file}`;
+      const preferred = dedicated ? `${origin}/mock-test/${dedicated}/${file}` : source;
+      assert.ok(urls.has(preferred), file);
+      if (dedicated) assert.ok(!urls.has(source), file);
+      assert.ok(fs.readFileSync(path.join(root, dir, file), 'utf8').includes(`rel="canonical" href="${preferred}"`), file);
     }
   }
 });

@@ -32,21 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
     robotsNode.setAttribute('content', value);
   };
 
+  // Keep the static canonical, including on extensionless and tracking URLs.
+  const pagePath = (value) => {
+    const path = value.replace(/\/+$/, '');
+    if (!path || path === '/index.html' || path === '/index') return '/';
+    return /\.[^/]+$/.test(path) ? path : path + '.html';
+  };
   const setupCanonicalDefaults = () => {
-    const { pathname, search } = window.location;
-    const params = new URLSearchParams(search);
-    // The detail renderers validate legacy query IDs and set their canonical.
-    if (
-      document.body?.dataset?.guideSlug ||
-      document.body?.dataset?.toolId ||
-      document.body?.dataset?.mockExam ||
-      (pathname.endsWith('/guide.html') && params.has('slug')) ||
-      (pathname.endsWith('/tool.html') && params.has('tool')) ||
-      (pathname.endsWith('/mock-test/exam.html') && params.has('exam'))
-    ) {
-      return;
-    }
-    setCanonicalUrl(`${SITE_ORIGIN}${pathname.replace(/\/index\.html$/, '/') || '/'}`);
+    if (document.querySelector('link[rel="canonical"]')) return;
+    const path = pagePath(window.location.pathname);
+    // The legacy detail renderers validate their parameters separately.
+    if (['/guide.html', '/tool.html', '/mock-test/exam.html', '/404.html'].includes(path)) return;
+    setCanonicalUrl(SITE_ORIGIN + path);
   };
 
   setupCanonicalDefaults();
@@ -73,34 +70,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const topNav = document.querySelector('.top-nav');
 
-  const normalizePath = (value = '') => value.replace(/^\.\//, '').replace(/^\//, '');
   const getRelativeRootPath = () => {
-    const path = window.location.pathname || '';
-    if (
-      path.includes('/mock-test/teaching-exams/') ||
-      path.includes('/mock-test/rajasthan-govt-exams/') ||
-      path.includes('/mock-test/central-govt-exams/') ||
-      path.includes('/mock-test/civil-services-exams/') ||
-      path.includes('/mock-test/nursing-exams/') ||
-      path.includes('/mock-test/school-test/') ||
-      path.includes('/mock-test/other-state-govt-exams/') ||
-      path.includes('/mock-test/agriculture-exams/') ||
-      path.includes('/mock-test/college-entrance-exams/') ||
-      path.includes('/mock-test/miscellaneous-exams/')
-    ) {
-      return '../../';
-    }
-    if (path.includes('/mock-test/')) return '../';
-    return './';
+    const depth = window.location.pathname.split('/').length - 2;
+    return '../'.repeat(Math.max(depth, 0)) || './';
   };
 
-  const isMockTestSectionPage = () => {
-    const path = window.location.pathname || '';
-    return path.endsWith('/mock-test.html') || path.includes('/mock-test/');
-  };
+  const isMockTestSectionPage = () => /^\/mock-test(?:\.html$|\/)/.test(pagePath(window.location.pathname));
+  const linkPage = (link) => pagePath(link.pathname).split('/').pop() || 'index.html';
 
   const setupActiveNavigation = () => {
-    const currentPath = normalizePath(window.location.pathname.split('/').pop() || 'index.html') || 'index.html';
+    const currentPath = linkPage(window.location);
     const toolsRelatedPages = new Set([
       'tools.html',
       'tool.html',
@@ -126,7 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'license.html': 'index.html'
     };
 
-    const targetPath = toolsRelatedPages.has(currentPath) ? 'tools.html' : routeMap[currentPath] || currentPath;
+    const targetPath = isMockTestSectionPage() ? 'mock-test.html'
+      : window.location.pathname.startsWith('/guides/') ? 'career.html'
+      : window.location.pathname.startsWith('/tools/') || toolsRelatedPages.has(currentPath) ? 'tools.html'
+      : routeMap[currentPath] || currentPath;
 
     document.querySelectorAll('.nav-link.nav-active').forEach((node) => {
       node.classList.remove('nav-active');
@@ -134,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('.nav-link[href]').forEach((link) => {
-      const href = normalizePath(link.getAttribute('href') || '');
+      const href = linkPage(link);
       if (href === targetPath) {
         link.classList.add('nav-active');
         link.setAttribute('aria-current', 'page');
@@ -147,26 +129,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktopMenu = document.querySelector('header.top-nav [data-menu]');
     const mobilePanel = document.querySelector('header.top-nav [data-mobile-panel] .space-y-1');
 
-    if (desktopMenu && !desktopMenu.querySelector('a[href$="mock-test.html"]')) {
-      const mockTestLink = document.createElement('a');
-      mockTestLink.className = 'nav-link';
-      mockTestLink.href = `${base}mock-test.html`;
-      mockTestLink.textContent = 'Mock Test';
-
-      const aboutLink = desktopMenu.querySelector('a[href$="about.html"]');
-      const contactLink = desktopMenu.querySelector('a[href$="contact.html"]');
-      desktopMenu.insertBefore(mockTestLink, aboutLink || contactLink || null);
-    }
-
-    if (mobilePanel && !mobilePanel.querySelector('a[href$="mock-test.html"]')) {
-      const mobileMockTestLink = document.createElement('a');
-      mobileMockTestLink.className = 'nav-link mobile-nav-link';
-      mobileMockTestLink.href = `${base}mock-test.html`;
-      mobileMockTestLink.textContent = 'Mock Test';
-
-      const mobileAboutLink = mobilePanel.querySelector('a[href$="about.html"]');
-      const mobileContactLink = mobilePanel.querySelector('a[href$="contact.html"]');
-      mobilePanel.insertBefore(mobileMockTestLink, mobileAboutLink || mobileContactLink || null);
+    for (const menu of [desktopMenu, mobilePanel]) {
+      if (!menu) continue;
+      const links = [...menu.querySelectorAll('a.nav-link[href]')];
+      if (links.some(link => linkPage(link) === 'mock-test.html')) continue;
+      const link = document.createElement('a');
+      link.className = menu === mobilePanel ? 'nav-link mobile-nav-link' : 'nav-link';
+      link.href = base + 'mock-test.html';
+      link.textContent = 'Mock Test';
+      const before = links.find(item => item.parentElement === menu && ['about.html', 'contact.html'].includes(linkPage(item)));
+      menu.insertBefore(link, before || null);
     }
   };
 
@@ -260,7 +232,7 @@ window.ToolShalaTemplateFeedback = {
   };
 
   const setupMockTestHeader = () => {
-    if (!isMockTestSectionPage()) return;
+    if (!isMockTestSectionPage() || pagePath(window.location.pathname) === '/mock-test.html') return;
 
     const base = getRelativeRootPath();
     const body = document.body;
@@ -288,12 +260,12 @@ window.ToolShalaTemplateFeedback = {
 
     header.innerHTML = `
       <nav class="nav-shell" aria-label="Main navigation">
-        <a href="${base}index.html" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
+        <a href="/" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
         <button class="menu-toggle inline-flex items-center justify-center p-2 md:hidden" data-menu-toggle aria-label="Toggle menu"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
-        <div class="hidden items-center gap-2 md:flex" data-menu><a class="nav-link" href="${base}index.html">Home</a><a class="nav-link" href="${base}tools.html">Tools</a><a class="nav-link" href="${base}career.html">Career</a><a class="nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active" href="${base}mock-test.html">Mock Test</a><a class="nav-link" href="${base}about.html">About</a><a class="nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary ml-1">Browse Categories</a></div>
+        <div class="hidden items-center gap-2 md:flex" data-menu><a class="nav-link" href="/">Home</a><a class="nav-link" href="${base}tools.html">Tools</a><a class="nav-link" href="${base}career.html">Career</a><a class="nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active" href="${base}mock-test.html">Mock Test</a><a class="nav-link" href="${base}about.html">About</a><a class="nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary ml-1">Browse Categories</a></div>
       </nav>
       <div class="px-4 pb-3 text-xs font-medium text-slate-500 sm:px-6"><div class="mx-auto flex max-w-7xl items-center gap-2"><span>Mock Test</span>${categoryCrumb}${examCrumb}<span class="ml-auto hidden sm:inline">${currentContext}</span></div></div>
-      <div class="menu-panel md:hidden" data-mobile-panel><div class="space-y-1 px-4 py-4"><a class="nav-link mobile-nav-link" href="${base}index.html">Home</a><a class="nav-link mobile-nav-link" href="${base}tools.html">Tools</a><a class="nav-link mobile-nav-link" href="${base}career.html">Career</a><a class="nav-link mobile-nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active mobile-nav-link" href="${base}mock-test.html">Mock Test</a><a class="nav-link mobile-nav-link" href="${base}about.html">About</a><a class="nav-link mobile-nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary mt-2 w-full text-center">Browse Categories</a></div></div>
+      <div class="menu-panel md:hidden" data-mobile-panel><div class="space-y-1 px-4 py-4"><a class="nav-link mobile-nav-link" href="/">Home</a><a class="nav-link mobile-nav-link" href="${base}tools.html">Tools</a><a class="nav-link mobile-nav-link" href="${base}career.html">Career</a><a class="nav-link mobile-nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active mobile-nav-link" href="${base}mock-test.html">Mock Test</a><a class="nav-link mobile-nav-link" href="${base}about.html">About</a><a class="nav-link mobile-nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary mt-2 w-full text-center">Browse Categories</a></div></div>
     `;
   };
 
@@ -365,7 +337,7 @@ window.ToolShalaTemplateFeedback = {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         closeMenu();
       }
     });
@@ -373,7 +345,7 @@ window.ToolShalaTemplateFeedback = {
 
   const setupPremiumFooter = () => {
     const footerBasePath = getRelativeRootPath();
-    const currentPath = window.location.pathname || '';
+    const currentPath = pagePath(window.location.pathname);
     const currentMockCategory = document.body?.getAttribute('data-mock-category') || '';
     const currentExamSlug = document.body?.getAttribute('data-mock-exam') || document.body?.getAttribute('data-rajasthan-exam') || new URLSearchParams(window.location.search).get('exam') || '';
     const categories = window.mockTestData?.categories || [];
@@ -391,12 +363,12 @@ window.ToolShalaTemplateFeedback = {
     let examLinkHeading = isRajasthanPage ? 'Rajasthan Exam Links' : isCentralPage ? 'Central Exam Links' : isCivilPage ? 'Civil Services Links' : isNursingPage ? 'Nursing Exam Links' : isSchoolPage ? 'School Class Links' : isOtherStatePage ? 'Other State Exam Links' : isAgriculturePage ? 'Agriculture Exam Links' : isCollegeEntrancePage ? 'College Entrance Links' : isMiscPage ? 'Misc Exam Links' : 'Teaching Exam Links';
     let examLinks = isRajasthanPage
       ? [
-        { href: `/mock-test/exams/ras.html`, label: 'RAS' },
-        { href: `/mock-test/exams/sub-inspector.html`, label: 'Sub Inspector' },
-        { href: `/mock-test/exams/cet-12th.html`, label: 'CET 12th' },
-        { href: `/mock-test/exams/cet-graduation.html`, label: 'CET Graduation' },
-        { href: `/mock-test/exams/vdo.html`, label: 'VDO' },
-        { href: `/mock-test/exams/patwar.html`, label: 'Patwar' }
+        { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
+        { href: `/mock-test/rajasthan-govt-exams/sub-inspector.html`, label: 'Sub Inspector' },
+        { href: `/mock-test/rajasthan-govt-exams/cet-12th.html`, label: 'CET 12th' },
+        { href: `/mock-test/rajasthan-govt-exams/cet-graduation.html`, label: 'CET Graduation' },
+        { href: `/mock-test/rajasthan-govt-exams/vdo.html`, label: 'VDO' },
+        { href: `/mock-test/rajasthan-govt-exams/patwar.html`, label: 'Patwar' }
       ]
       : isCentralPage
         ? [
@@ -412,7 +384,7 @@ window.ToolShalaTemplateFeedback = {
           { href: `/mock-test/exams/upsc.html`, label: 'UPSC' },
           { href: `/mock-test/exams/bpsc.html`, label: 'BPSC' },
           { href: `/mock-test/exams/uppcs.html`, label: 'UPPCS' },
-          { href: `/mock-test/exams/ras.html`, label: 'RAS' },
+          { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
           { href: `/mock-test/exams/eo-ro.html`, label: 'EO & RO' },
           { href: `/mock-test/exams/ncert.html`, label: 'NCERT' }
         ]
@@ -496,7 +468,7 @@ window.ToolShalaTemplateFeedback = {
     const isMockTestPage = /(^|\/)mock-test\.html$/.test(currentPath) || currentPath.includes('/mock-test/');
 
     let quickLinks = [
-      { href: `${footerBasePath}index.html`, label: 'Home' },
+      { href: `/`, label: 'Home' },
       { href: `${footerBasePath}tools.html`, label: 'AI Tools' },
       { href: `${footerBasePath}opportunities.html`, label: 'Opportunities' },
       { href: `${footerBasePath}templates.html`, label: 'Templates' },
@@ -575,8 +547,7 @@ window.ToolShalaTemplateFeedback = {
       const relatedExamLinks = currentCategory.exams.slice(0, 6).map((examKey) => {
         const exam = examData[examKey];
         if (!exam) return null;
-        const href = ['teaching-exams', 'rajasthan-govt-exams'].includes(currentMockCategory)
-          ? `/mock-test/${currentMockCategory}/${exam.slug}.html` : `/mock-test/exams/${exam.slug}.html`;
+        const href = exam.ctaLink;
         return { href, label: exam.title };
       }).filter(Boolean);
 
@@ -590,7 +561,7 @@ window.ToolShalaTemplateFeedback = {
 
     if (isMockTestPage) {
       quickLinks = [
-        { href: `${footerBasePath}index.html`, label: 'Home' },
+        { href: `/`, label: 'Home' },
         { href: `${footerBasePath}mock-test.html`, label: 'Mock Test Home' },
         { href: `${footerBasePath}mock-test/teaching-exams.html`, label: 'Teaching Exams' },
         { href: `${footerBasePath}mock-test/rajasthan-govt-exams.html`, label: 'Rajasthan Govt Exams' },
@@ -617,7 +588,7 @@ window.ToolShalaTemplateFeedback = {
       <div class="footer-shell">
         <div class="footer-grid grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <a href="${footerBasePath}index.html" class="brand-logo" aria-label="ToolShala home">
+            <a href="/" class="brand-logo" aria-label="ToolShala home">
               <span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span>
             </a>
             <p class="footer-intro mt-3 max-w-xs text-sm text-slate-600">
@@ -680,7 +651,7 @@ window.ToolShalaTemplateFeedback = {
       </div>
     `;
 
-    document.querySelectorAll('footer').forEach((footer) => {
+    document.querySelectorAll('footer:not([data-compact])').forEach((footer) => {
       footer.innerHTML = footerTemplate;
     });
   };
@@ -1801,7 +1772,7 @@ window.ToolShalaTemplateFeedback = {
       }
 
       const replacement = exactReplacements.get(original);
-      if (replacement) {
+      if (replacement && !node.querySelector('svg')) {
         node.textContent = replacement;
       }
     });
@@ -1810,7 +1781,7 @@ window.ToolShalaTemplateFeedback = {
     document
       .querySelectorAll('form[data-newsletter-form] button[type="submit"], footer form button[type="submit"]')
       .forEach((button) => {
-        const inCompact = button.closest('.newsletter-compact');
+        const inCompact = button.closest('.newsletter-compact, [data-compact]');
         button.textContent = inCompact ? 'Get Updates' : 'Subscribe Free';
       });
 
@@ -2321,7 +2292,7 @@ window.ToolShalaTemplateFeedback = {
   };
 
   const ensureFooterNewsletterMeta = (form) => {
-    if (!form.closest('footer')) {
+    if (!form.closest('footer:not([data-compact])')) {
       return;
     }
 

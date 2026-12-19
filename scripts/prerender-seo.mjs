@@ -162,7 +162,7 @@ function getExamLink(exam, key, categories) {
   const base = new URL('/mock-test/exam.html', SITE_ORIGIN);
   if (exam.ctaLink) {
     const url = new URL(exam.ctaLink, base);
-    if (url.origin === SITE_ORIGIN && url.pathname !== base.pathname && readIfExists(url.pathname.slice(1))) {
+    if (url.origin === SITE_ORIGIN && url.pathname !== base.pathname && url.pathname !== `/mock-test/exams/${key}.html` && readIfExists(url.pathname.slice(1))) {
       return { href: url.pathname + url.search + url.hash, text: exam.ctaText || 'Start Mock Test' };
     }
   }
@@ -329,7 +329,10 @@ if (examShell && examKeys.length > 0) {
     if (!ex) continue;
     const title = escapeHtml(`${ex.title || key} Mock Test | ToolShala`);
     const desc = escapeHtml(ex.description || `Attempt free ${ex.title || key} mock tests on ToolShala.`);
-    const url = `${SITE_ORIGIN}/mock-test/exams/${key}.html`;
+    const hub = getExamLink(ex, key, list(mockData.categories))?.href;
+    const canonical = hub && /^\/mock-test\/[^/]+\/[^/]+\.html$/.test(hub)
+      ? hub : `/mock-test/exams/${key}.html`;
+    const url = SITE_ORIGIN + canonical;
     let out = stripDynamicCanonical(examShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../../');

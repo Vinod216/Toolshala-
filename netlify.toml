@@ -1,6 +1,11 @@
 [build]
   functions = "netlify/functions"
-  publish = "."
+  publish = "_site"
+  command = "node scripts/prepare-site.mjs"
+
+# Keep public links identical to the .html paths in the sitemap.
+[build.processing.html]
+  pretty_urls = false
 
 [[redirects]]
   from = "http://toolshala.in/*"
