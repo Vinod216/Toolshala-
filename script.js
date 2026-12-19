@@ -826,33 +826,38 @@ if (!toolShalaFooterOnly) {
       ? opportunity.applyLink
       : `./contact.html?opportunity=${encodeURIComponent(opportunity.slug || opportunity.id || 'opportunity')}`;
 
-  const resolveInternalPath = (path = '') => {
+  const resolveInternalPath = (input = '') => {
+    const link = String(input || '').trim();
+    if (!link || link.startsWith('#') || /^(?:https?:)?\/\//i.test(link)) return link;
+    if (/^[a-z][a-z\d+.-]*:/i.test(link)) return '';
+
+    const tool = link.match(/^(?:[.]?\/)?tool\.html\?tool=([a-z0-9-]+)(#.*)?$/);
+    if (tool) return siteHref(`/tools/${tool[1]}.html${tool[2] || ''}`);
+
+    const path = link.startsWith('.') ? link.replace(/^\.\//, '/') : link.startsWith('/') ? link : '/' + link;
+    const [, pathname, suffix] = path.match(/^([^?#]*)(.*)$/);
     const routeMap = {
-      '/': './index.html',
-      '/tools': './tools.html',
-      '/templates': './templates.html',
-      '/career': './career.html',
-      '/opportunities': './opportunities.html',
-      '/about': './about.html',
-      '/contact': './contact.html',
-      '/privacy': './privacy.html',
-      '/terms': './terms.html',
-      '/disclaimer': './disclaimer.html',
-      '/license': './license.html',
-      '/guides': './guides.html'
+      '/': '/index.html',
+      '/tools': '/tools.html',
+      '/templates': '/templates.html',
+      '/career': '/career.html',
+      '/opportunities': '/opportunities.html',
+      '/about': '/about.html',
+      '/contact': '/contact.html',
+      '/privacy': '/privacy.html',
+      '/terms': '/terms.html',
+      '/disclaimer': '/disclaimer.html',
+      '/license': '/license.html',
+      '/guides': '/guides.html',
+      '/professional-email-template.html': '/professional-email-format-template.html',
+      '/resume-summary-generator.html': '/tools/resume-summary-generator.html'
     };
 
-    if (path.startsWith('/guides/') && !path.endsWith('.html')) {
-      return resolveGuideLink(path);
-    }
-    const tool = path.match(/^(?:[.]?\/)?tool\.html\?tool=([a-z0-9-]+)(#.*)?$/);
-    if (tool) return `/tools/${tool[1]}.html${tool[2] || ''}`;
-    if (routeMap[path]) return routeMap[path].replace(/^\./, '');
-    // The guide registry's relative resource URLs are relative to the site root.
-    return path.startsWith('./') ? path.slice(1) : path;
+    if (/^\/guides\/.+/.test(pathname)) return resolveGuideHref(pathname) + suffix;
+    return siteHref((Object.hasOwn(routeMap, pathname) ? routeMap[pathname] : pathname) + suffix);
   };
 
-  const normalizeGuideSlug = (value = '') => String(value).replace(/^\/?guides\//, '').replace(/^\/+/, '');
+  const normalizeGuideSlug = (value = '') => String(value).replace(/^\/?guides\//, '').replace(/^\/+/, '').replace(/\.html$/i, '');
   const normalizeGuideCategory = (value = '') =>
     String(value || 'Guide')
       .trim()
@@ -907,7 +912,7 @@ if (!toolShalaFooterOnly) {
     'best-skills-to-learn-in-2026-for-students': 'best-skills-to-learn-in-2026',
     'business-analyst-roadmap-for-beginners': 'business-analyst-roadmap',
     'graphic-designer-roadmap-for-beginners': 'graphic-designer-roadmap',
-    'no-code-automation-specialist-roadmap-for-beginners': 'no-code-automation-specialist-roadmap',
+    'no-code-automation-specialist-roadmap-for-beginners': 'business-automation-specialist-roadmap',
     'how-to-find-internship': 'internship-kaise-dhoondein'
   };
   const guideSlugSet = new Set(seoGuides.map((guide) => normalizeGuideSlug(guide.slug)));
@@ -935,6 +940,8 @@ if (!toolShalaFooterOnly) {
     const slug = normalizeGuideSlug(canonicalPath || guide?.slug || guide || '');
     return `/guides/${encodeURIComponent(slug)}.html`;
   };
+
+  const resolveGuideHref = (guide) => siteHref(resolveGuideLink(guide));
 
   const getRelatedGuides = (currentGuide, limit = 3) => {
     if (!currentGuide || !seoGuides.length) {
@@ -1397,7 +1404,7 @@ if (!toolShalaFooterOnly) {
             categoryLabel: guide.category,
             publishedAt: guide.publishDate,
             featured: guide.featured,
-            url: resolveGuideLink(guide),
+            url: resolveGuideHref(guide),
             ctaText: guide.ctaText,
             readingTime: guide.readingTime
           }))
@@ -1455,7 +1462,7 @@ if (!toolShalaFooterOnly) {
         });
 
         const featureClass = index === 0 ? ' career-guide-featured' : '';
-        return `<article class="item-card career-guide-card${featureClass} reveal" role="listitem"${attrs}><div class="career-guide-top"><span class="career-guide-tag">${escapeHtml(tag)}</span><span class="career-guide-meta">${escapeHtml(guide.readingTime)}</span></div><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(guide.shortExcerpt)}</p><p class="career-guide-meta">By ${escapeHtml(guide.author)} </p><a href="${escapeHtml(resolveGuideLink(guide))}" class="btn-secondary mt-4">${escapeHtml(guide.ctaText || 'Read Guide')}</a></article>`;
+        return `<article class="item-card career-guide-card${featureClass} reveal" role="listitem"${attrs}><div class="career-guide-top"><span class="career-guide-tag">${escapeHtml(tag)}</span><span class="career-guide-meta">${escapeHtml(guide.readingTime)}</span></div><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(guide.shortExcerpt)}</p><p class="career-guide-meta">By ${escapeHtml(guide.author)} </p><a href="${escapeHtml(resolveGuideHref(guide))}" class="btn-secondary mt-4">${escapeHtml(guide.ctaText || 'Read Guide')}</a></article>`;
       }
     });
   };
@@ -1468,7 +1475,7 @@ if (!toolShalaFooterOnly) {
     }
 
     const featuredItems = seoGuides.filter((guide) => guide.featured).slice(0, 6);
-    const featuredIds = new Set(featuredItems.map((guide) => guide.id));
+    const featuredSlugs = new Set(featuredItems.map((guide) => normalizeGuideSlug(guide.slug)));
 
     if (featuredContainer) {
       renderCollection({
@@ -1479,7 +1486,7 @@ if (!toolShalaFooterOnly) {
             guide.title
           )}</h3><p>${escapeHtml(guide.shortExcerpt)}</p><p class="mt-2 text-xs text-slate-500">${escapeHtml(guide.readingTime)} • ${escapeHtml(
             formatPublishedDate(guide.publishDate)
-          )}</p><a href="${escapeHtml(resolveGuideLink(guide))}" class="mt-3 inline-flex font-semibold text-indigo-700" aria-label="Read guide: ${escapeHtml(
+          )}</p><a href="${escapeHtml(resolveGuideHref(guide))}" class="mt-3 inline-flex font-semibold text-indigo-700" aria-label="Read guide: ${escapeHtml(
             guide.title
           )}">${escapeHtml(
             guide.ctaText || 'Read Guide'
@@ -1488,7 +1495,7 @@ if (!toolShalaFooterOnly) {
     }
 
     if (listingContainer) {
-      const listItems = seoGuides.filter((guide) => !featuredIds.has(guide.id));
+      const listItems = seoGuides.filter((guide) => !featuredSlugs.has(normalizeGuideSlug(guide.slug)));
       if (!listItems.length) {
         listingContainer.innerHTML =
           '<div class="no-results no-results-inline"><p class="empty-title">No additional guides right now.</p><p class="empty-desc">Please check featured guides above.</p></div>';
@@ -1501,7 +1508,7 @@ if (!toolShalaFooterOnly) {
               guide.title
             )}</h3><p>${escapeHtml(guide.shortExcerpt)}</p><p class="mt-2 text-xs text-slate-500">${escapeHtml(guide.readingTime)} • ${escapeHtml(
               guide.searchIntent
-            )}</p><a href="${escapeHtml(resolveGuideLink(guide))}" class="btn-secondary mt-4" aria-label="Read guide: ${escapeHtml(
+            )}</p><a href="${escapeHtml(resolveGuideHref(guide))}" class="btn-secondary mt-4" aria-label="Read guide: ${escapeHtml(
               guide.title
             )}">${escapeHtml(guide.ctaText || 'Read Guide')}</a></article>`
         });
@@ -1713,7 +1720,7 @@ if (!toolShalaFooterOnly) {
           renderer: (entry) =>
             `<article class="item-card reveal"><p class="text-xs font-semibold uppercase tracking-wide text-indigo-600">${escapeHtml(entry.category)}</p><h3>${escapeHtml(
               entry.title
-            )}</h3><p>${escapeHtml(entry.shortExcerpt)}</p><a href="${escapeHtml(resolveGuideLink(entry))}" class="btn-secondary mt-4">Read Guide</a></article>`
+            )}</h3><p>${escapeHtml(entry.shortExcerpt)}</p><a href="${escapeHtml(resolveGuideHref(entry))}" class="btn-secondary mt-4">Read Guide</a></article>`
         });
       } else {
         relatedContainer.innerHTML = '<article class="item-card"><h3>No related guides available yet.</h3></article>';
@@ -2469,7 +2476,8 @@ if (!toolShalaFooterOnly) {
     const path = pagePath(window.location.pathname);
     const isToolSurface = path === '/tools.html' || path === '/tool.html' || path.startsWith('/tools/')
       || ['/transcription-tool.html', '/text-to-speech.html'].includes(path);
-    const useMainSiteNewsletter = isToolSurface && window.location.hostname.endsWith('.github.io');
+    const isGuideSurface = ['/career.html', '/guides.html', '/guide.html'].includes(path) || path.startsWith('/guides/');
+    const useMainSiteNewsletter = (isToolSurface || isGuideSurface) && window.location.hostname.endsWith('.github.io');
 
     newsletterForms.forEach((form) => {
       if (useMainSiteNewsletter && form.closest('footer')) {

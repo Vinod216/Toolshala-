@@ -43,8 +43,16 @@ test('checked-in sitemap includes the canonical of every generated detail page a
     for (const file of fs.readdirSync(path.join(root, dir))) {
       if (!file.endsWith('.html')) continue;
       const canonical = `${origin}/${dir}/${file}`;
+      const html = fs.readFileSync(path.join(root, dir, file), 'utf8');
+      if (dir === 'guides' && /<meta name="robots" content="noindex, follow"/i.test(html) &&
+          /<meta http-equiv="refresh" content="0; url=/i.test(html)) {
+        const destination = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+        assert.ok(destination && destination !== canonical && urls.has(destination), file);
+        assert.ok(!urls.has(canonical), file);
+        continue;
+      }
       assert.ok(urls.has(canonical), file);
-      assert.ok(fs.readFileSync(path.join(root, dir, file), 'utf8').includes(`rel="canonical" href="${canonical}"`), file);
+      assert.ok(html.includes(`rel="canonical" href="${canonical}"`), file);
     }
   }
   const window = {};

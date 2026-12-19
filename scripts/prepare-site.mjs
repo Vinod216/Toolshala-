@@ -124,7 +124,7 @@ function redirects(legacy) {
     'best-skills-to-learn-in-2026-for-students': 'best-skills-to-learn-in-2026',
     'business-analyst-roadmap-for-beginners': 'business-analyst-roadmap',
     'graphic-designer-roadmap-for-beginners': 'graphic-designer-roadmap',
-    'no-code-automation-specialist-roadmap-for-beginners': 'no-code-automation-specialist-roadmap',
+    'no-code-automation-specialist-roadmap-for-beginners': 'business-automation-specialist-roadmap',
     'how-to-find-internship': 'internship-kaise-dhoondein'
   };
   for (const [base, param, folder, fallback] of [
@@ -147,7 +147,17 @@ function redirects(legacy) {
     }
     if (base === 'guide') {
       for (const [alias, slug] of Object.entries(aliases)) {
-        if (targets.has(slug)) targets.set(alias, targets.get(slug));
+        const target = targets.get(slug);
+        const oldPath = '/guides/' + alias + '.html';
+        if (!target || !fs.existsSync(path.join(root, target))) {
+          throw new Error(`Missing canonical guide for ${oldPath}: ${slug}`);
+        }
+        if (routes.has(oldPath.slice(1))) throw new Error(`Legacy guide must stay out of the sitemap: ${oldPath}`);
+        // The static HTML forwards also cover raw-branch GitHub Pages. Serve a
+        // forced 301 on Netlify for both old direct URL forms instead.
+        redirect(oldPath, target);
+        redirect(withoutExtension(oldPath), target);
+        targets.set(alias, target);
       }
     }
     legacy['/' + base] = { param, targets: Object.fromEntries([...targets].map(([slug, file]) => [slug, sitePath(file)])) };
