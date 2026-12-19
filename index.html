@@ -4,143 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="X70YbSTAyrLZkfAT5lOSbHRi1s05_fuvhJ4vEyzenF8" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" type="image/svg+xml" sizes="16x16" href="./favicon-16x16.svg" />
     <link rel="icon" type="image/svg+xml" sizes="32x32" href="./favicon-32x32.svg" />
     <link rel="icon" type="image/svg+xml" sizes="48x48" href="./favicon-48x48.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.svg" />
     <link rel="manifest" href="./site.webmanifest" />
-    <meta name="theme-color" content="#5140cb" />
-    <title>ToolShala | Free Mock Tests, Study Tools &amp; Career Guides</title>
+    <meta name="theme-color" content="#0284c7" />
+    <title>ToolShala | Free Mock Tests, AI Tools &amp; Career Guides</title>
     <meta
       name="description"
-      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
-    />
-    <meta
-      name="keywords"
-      content="AI tools for students, internships for college students, templates for freshers, career guidance for students, free student tools, scholarships and opportunities"
+      content="Take free mock tests, use AI and study tools, read career guides, and find internships, scholarships, and templates for students in India."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://toolshala.in/" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ToolShala | Free Mock Tests, Study Tools &amp; Career Guides" />
+    <meta property="og:title" content="ToolShala | Free Mock Tests, AI Tools &amp; Career Guides" />
     <meta
       property="og:description"
-      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
+      content="Take free mock tests, use AI and study tools, read career guides, and find internships, scholarships, and templates for students in India."
     />
     <meta property="og:url" content="https://toolshala.in/" />
     <meta property="og:site_name" content="ToolShala" />
     <meta property="og:image" content="https://toolshala.in/og-cover.svg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ToolShala | Free Mock Tests, Study Tools &amp; Career Guides" />
+    <meta name="twitter:title" content="ToolShala | Free Mock Tests, AI Tools &amp; Career Guides" />
     <meta
       name="twitter:description"
-      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
+      content="Take free mock tests, use AI and study tools, read career guides, and find internships, scholarships, and templates for students in India."
     />
     <meta name="twitter:site" content="@ToolShala" />
     <meta name="twitter:image" content="https://toolshala.in/og-cover.svg" />
     <meta property="og:image:alt" content="ToolShala platform preview with tools, opportunities, templates, and career guidance" />
     <meta name="twitter:image:alt" content="ToolShala platform preview with tools, opportunities, templates, and career guidance" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                600: '#4f46e5',
+                700: '#4338ca'
+              }
+            }
+          }
+        }
+      };
+    </script>
     <link rel="stylesheet" href="./styles.css" />
-    <style>
-      /* The student homepage works without fetching a CSS runtime. */
-      * { box-sizing: border-box; }
-      body, h1, h2, p, ul { margin: 0; }
-      body { line-height: 1.5; color: #191d39; }
-      a { color: inherit; text-decoration: none; }
-      button, input { color: inherit; font: inherit; background: none; border: 0; }
-      button { cursor: pointer; }
-      [hidden], .hidden { display: none !important; }
-      svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.85; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-      :focus-visible { outline: 3px solid #5143e4; outline-offset: 3px; }
-      .home-wrap, .nav-shell { max-width: 68rem; margin-inline: auto; padding-inline: 24px; }
-      .nav-shell { min-height: 68px; padding-block: 12px; }
-      [data-menu] { align-items: center; background: transparent; box-shadow: none; border: 0; padding: 0; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .menu-panel:not(.is-open) { visibility: hidden; }
-      .menu-panel .space-y-1 { padding: 8px 18px 18px; }
-      .mobile-nav-link { display: block; }
-      .finder { text-align: center; background: radial-gradient(ellipse at 75% 15%, #edeaff 0%, transparent 55%), linear-gradient(135deg,#eff5ff,#fbfaff 68%,#f0eeff); border-bottom: 1px solid #e7e6fb; padding-block: clamp(30px,4vw,60px) 34px; }
-      h1 { font-size: clamp(30px,4vw,50px); letter-spacing: -.05em; line-height: 1.13; font-weight: 800; text-wrap: balance; }
-      h1 span, .section-title a, #newsletter a { color: #5041ce; }
-      .finder h1 + p { font-size: 18px; color: #535874; margin-top: 10px; }
-      .lookup { margin: 24px auto 0; max-width: 650px; position: relative; z-index: 3; text-align: left; }
-      .query, #home-results { border: 1px solid #cac9ef; background: white; border-radius: 18px; box-shadow: 0 7px 22px #48408d10; }
-      .query { display: flex; gap: 12px; align-items: center; padding: 0 10px 0 20px; color: #5650b0; }
-      .query:focus-within { border-color: #6555de; box-shadow: 0 0 0 3px #7462db25; }
-      .query input { flex: 1; height: 60px; font-size: 17px; color: var(--ink); outline: none; }
-      .query input::-webkit-search-cancel-button { display: none; }
-      .query button { font-size: 25px; width: 44px; height: 44px; }
-      #home-results { position: absolute; top: calc(100% + 8px); width: 100%; padding: 8px; max-height: min(46vh, 395px); overflow-y: auto; box-shadow: 0 16px 45px #30297724; }
-      #home-results p { padding: 8px 12px; color: var(--muted); font-size: 14px; }
-      #home-results ul { padding: 0; list-style: none; }
-      #home-results a { padding: 12px; display: block; border-radius: 10px; font-weight: 600; }
-      #home-results a:hover, #home-results a:focus { color: var(--brand-deep); background: #f1efff; }
-      .shortcuts { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-top: 32px; }
-      .shortcuts a, .exam-links a { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e1e2f1; border-radius: 16px; box-shadow: 0 2px 4px #2e2a6810; font-weight: 650; }
-      .shortcuts a { flex-direction: column; gap: 10px; padding: 20px 8px 16px; }
-      .shortcuts span { color: #513bd3; background: #eeebff; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; }
-      .shortcuts :nth-child(2) span { color: #027768; background: #ddf8f1; }
-      .shortcuts :nth-child(3) span { color: #bf5311; background: #fff0df; }
-      .shortcuts :nth-child(4) span { color: #145cc2; background: #e5f1ff; }
-      .shortcuts :nth-child(5) span { color: #a53168; background: #ffe8f4; }
-      .shortcuts a:hover, .exam-links a:hover { border-color: #8a7af1; box-shadow: 0 5px 18px #30297716; color: var(--brand-deep); }
-      .exams { padding-block: 34px 26px; }
-      .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-      h2 { font-size: 23px; line-height: 1.28; font-weight: 740; letter-spacing: -.032em; }
-      .section-title a { font-size: 15px; font-weight: 650; flex-shrink: 0; padding-block: 6px; }
-      .section-title a:hover, footer a:hover { text-decoration: underline; }
-      .exam-links { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-      .exam-links a { font-size: 15px; min-height: 52px; border-radius: 12px; color: #32335d; }
-      .resource-columns, footer .home-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
-      .resource-columns { border-top: 1px solid #e7e8f1; padding-block: 32px 60px; }
-      .resource-links { border: 1px solid #e1e4f0; border-radius: 16px; padding-inline: 20px; }
-      .resource-links a { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-block: 15px; font-weight: 550; }
-      .resource-links a + a { border-top: 1px solid #eff0f6; }
-      .resource-links a:hover { color: #4c38cd; }
-      .resource-links a::after { content: '›'; font-size: 24px; line-height: 1; color: #707091; }
-      footer .home-wrap { padding-block: 32px; align-items: center; font-size: 15px; gap: 24px; color: #4a4d64; }
-      footer h2 { font-size: 19px; margin-bottom: 6px; color: #191d39; }
-      footer form { display: flex; gap: 8px; }
-      footer input, footer button { border-radius: 11px; padding: 10px 14px; }
-      footer input { border: 1px solid #d4d6e8; background: #fff; flex: 1; }
-      footer button { color: white; background: #5345cb; font-weight: 600; }
-      footer nav { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 14px 20px; font-size: 14px; }
-      footer nav > span { margin-right: auto; }
-      @media (max-width: 850px) {
-        .exam-links { grid-template-columns: repeat(3,1fr); }
-        .resource-columns, footer .home-wrap { grid-template-columns: 1fr; gap: 24px; }
-      }
-      @media (max-width: 700px) {
-        .home-wrap, .nav-shell { padding-inline: 16px; }
-        .nav-shell { padding-block: 8px; min-height: 60px; }
-        .menu-toggle { min-width: 44px; min-height: 44px; }
-        .finder { padding: 26px 0 22px; }
-        .finder h1 + p { font-size: 16px; margin-top: 7px; }
-        .lookup { margin-top: 18px; }
-        .query { padding-inline: 14px 5px; gap: 8px; border-radius: 14px; }
-        .query input { height: 50px; font-size: 16px; }
-        .shortcuts { gap: 9px; margin-top: 20px; grid-template-columns: repeat(6,1fr); }
-        .shortcuts a { grid-column: span 2; font-size: 14px; gap: 7px; padding: 12px 2px; border-radius: 13px; }
-        .shortcuts a:nth-child(n+4) { grid-column: span 3; flex-direction: row; }
-        .shortcuts span { width: 35px; height: 35px; border-radius: 10px; }
-        .shortcuts svg { width: 21px; height: 21px; }
-        .exams, .resource-columns { padding-block: 20px; }
-        h2 { font-size: 19px; }
-        .section-title { margin-bottom: 10px; }
-        .section-title a { font-size: 14px; }
-        .exam-links { gap: 9px; grid-template-columns: repeat(2,1fr); }
-        .exam-links a { min-height: 46px; font-size: 14px; }
-        .resource-links { padding-inline: 14px; }
-        footer nav > span { width: 100%; }
-      }
-      @media (max-width: 370px) {
-        .shortcuts a:nth-child(n+4) { flex-direction: column; }
-        .section-title { flex-wrap: wrap; }
-        .query input { font-size: 16px; }
-      }
-    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -149,7 +62,7 @@
         "name": "ToolShala",
         "url": "https://toolshala.in/",
         "logo": "https://toolshala.in/android-chrome-512x512.svg",
-        "description": "Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students.",
+        "description": "A platform for students, freshers, and creators offering tools, opportunities, templates, and career guidance.",
         "email": "support@toolshala.in",
         "contactPoint": {
           "@type": "ContactPoint",
@@ -168,240 +81,1028 @@
         "@type": "WebSite",
         "@id": "https://toolshala.in/#website",
         "name": "ToolShala",
-        "description": "Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students.",
+        "description": "A platform for students, freshers, and creators offering tools, opportunities, templates, and career guidance.",
         "url": "https://toolshala.in/",
         "publisher": {
           "@id": "https://toolshala.in/#organization"
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can I do on ToolShala?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take free mock tests, use AI and study tools, read career guides, explore openings and scholarships, or start with a ready-to-edit template."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I start a free mock test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Mock Tests, choose a category and exam, then select a published paper. Available papers differ by exam."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find the syllabus for my exam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the exam page from Mock Tests and look for a syllabus link. Use the latest notice from the exam authority to confirm the syllabus, pattern, marking rules, and dates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to take a mock test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No ToolShala account is required to open and attempt the published mock papers. An external site may have its own sign-in requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What tools and templates are available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browse AI and study tools for tasks such as drafting resume headlines or extracting text. The Templates section has formats for resumes, emails, and more. Review AI-generated drafts before using them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find career guides and opportunities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Career Guides for study and career roadmaps. Browse Opportunities for internships, scholarships, and other listings. Confirm eligibility and deadlines with the original provider before applying."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I take CTET mocks without buying a book?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The practice papers on the CTET mock-test page are free to attempt. The recommended books are optional and may include affiliate links."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I report an incorrect answer or broken link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Contact page. Send the page link and, for a mock-test correction, the test number, question number, and the source you used to check it."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="student-home">
-    <header class="top-nav">
+  <body class="home-page bg-white text-slate-800 antialiased">
+    <header class="top-nav sticky top-0 z-50 home-nav">
       <nav class="nav-shell" aria-label="Main navigation">
-        <a href="./" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
-        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <a href="./index.html" class="brand-logo" aria-label="ToolShala home">
+          <span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-sub hidden xl:inline">AI Tools, Career Help, Opportunities &amp; Templates</span>
+        </a>
+        <button class="menu-toggle inline-flex items-center justify-center p-2 md:hidden" data-menu-toggle aria-label="Toggle menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <div data-menu>
-          <a class="nav-link" href="./">Home</a>
-          <a class="nav-link" href="mock-test.html">Mock Tests</a>
-          <a class="nav-link" href="tools.html">Tools</a>
-          <a class="nav-link" href="templates.html">Templates</a>
-          <a class="nav-link" href="opportunities.html">Opportunities</a>
-          <a class="nav-link" href="career.html">Career</a>
+        <div class="hidden items-center gap-2 md:flex" data-menu>
+          <a class="nav-link nav-active" href="./index.html">Home</a>
+          <div class="nav-dropdown">
+            <a class="nav-link" href="./tools.html">Tools</a>
+            <div class="nav-dropdown-menu">
+              <a href="./tools.html">All AI Tools</a>
+              <a href="./tools.html#writing">Writing Tools</a>
+              <a href="./tools.html#career">Career Tools</a>
+              <a href="./tools.html#study">Study Tools</a>
+            </div>
+          </div>
+          <a class="nav-link" href="./opportunities.html">Opportunities</a>
+          <a class="nav-link" href="./career.html">Career</a>
+          <a class="nav-link" href="./templates.html">Templates</a>
+          <a class="nav-link" href="./mock-test.html">Mock Test</a>
+          <a class="nav-link" href="./about.html">About</a>
+          <a class="nav-link" href="./contact.html">Contact</a>
+          <a href="./tools.html" class="btn-primary ml-1">Explore Tools</a>
         </div>
       </nav>
-      <div class="menu-panel" data-mobile-panel>
-        <div class="space-y-1">
-          <a class="nav-link mobile-nav-link" href="./">Home</a>
-          <a class="nav-link mobile-nav-link" href="mock-test.html">Mock Tests</a>
-          <a class="nav-link mobile-nav-link" href="tools.html">Tools</a>
-          <a class="nav-link mobile-nav-link" href="templates.html">Templates</a>
-          <a class="nav-link mobile-nav-link" href="opportunities.html">Opportunities</a>
-          <a class="nav-link mobile-nav-link" href="career.html">Career</a>
+      <div class="menu-panel md:hidden" data-mobile-panel>
+        <div class="space-y-1 px-4 py-4">
+          <p class="mb-2 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700">Daily internships, scholarships, templates, and AI tools.</p>
+          <a class="nav-link nav-active mobile-nav-link" href="./index.html">Home</a>
+          <a class="nav-link mobile-nav-link" href="./tools.html">Tools</a>
+          <a class="nav-link mobile-nav-link" href="./opportunities.html">Opportunities</a>
+          <a class="nav-link mobile-nav-link" href="./career.html">Career</a>
+          <a class="nav-link mobile-nav-link" href="./templates.html">Templates</a>
+          <a class="nav-link mobile-nav-link" href="./mock-test.html">Mock Test</a>
+          <a class="nav-link mobile-nav-link" href="./about.html">About</a>
+          <a class="nav-link mobile-nav-link" href="./contact.html">Contact</a>
+          <div class="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+            <p class="font-semibold text-slate-700">Tool Categories</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <a href="./tools.html#writing" class="filter-btn">Writing</a>
+              <a href="./tools.html#career" class="filter-btn">Career</a>
+              <a href="./tools.html#study" class="filter-btn">Study</a>
+            </div>
+          </div>
+          <a href="./tools.html" class="btn-primary mt-2 w-full text-center">Explore Tools</a>
         </div>
       </div>
     </header>
+
     <main id="main-content">
-      <section class="finder" aria-labelledby="finder-title">
-        <div class="home-wrap">
-          <h1 id="finder-title">What do you need <span>today?</span></h1>
-          <p lang="hi">अपनी परीक्षा, स्टडी टूल या करियर गाइड खोजें</p>
-          <div class="lookup" role="search" hidden>
-            <div class="query">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
-              <input type="search" id="home-search" aria-label="Search exams, tools, templates and guides" aria-controls="home-results" placeholder="Try CET, photo to text, resume…" autocomplete="off" enterkeyhint="search" />
-              <button type="button" id="clear-search" aria-label="Clear search" hidden>×</button>
-            </div>
-            <div id="home-results" hidden>
-              <p role="status"></p>
-              <ul></ul>
-            </div>
+      <section class="hero-bg relative overflow-hidden">
+        <div class="home-hero-inner mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
+          <div class="reveal">
+            <p class="hero-kicker">Mock Tests, AI Tools &amp; Student Resources</p>
+            <h1>Everything Students Need, All in One Place</h1>
+            <p class="hero-copy">Practice for exams, use free tools, read career guides, and find internships and scholarships for students in India.</p>
+            <nav class="hero-cta-row" aria-label="Explore ToolShala resources">
+              <a href="./mock-test.html" class="btn-primary">Free Mock Tests</a>
+              <a href="./tools.html" class="btn-secondary">Explore AI Tools</a>
+              <a href="./guides.html" class="btn-secondary">Read Career Guides</a>
+              <a href="./opportunities.html" class="btn-secondary">Browse Opportunities</a>
+            </nav>
           </div>
-          <nav class="shortcuts" aria-label="Student resources">
-            <a href="mock-test.html" data-keywords="मॉक टेस्ट परीक्षा practice exams">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4m8 0h4v16H4V5m4-2h8v4H8z M8 12l2 2 5-5M8 17h8"/></svg></span>
-              Mock Tests
-            </a>
-            <a href="tools.html" data-keywords="टूल्स स्टडी study tools">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM17.5 3v7M14 6.5h7"/></svg></span>
-              AI Tools
-            </a>
-            <a href="templates.html" data-keywords="टेम्पलेट format">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4"/></svg></span>
-              Templates
-            </a>
-            <a href="opportunities.html" data-keywords="इंटर्नशिप छात्रवृत्ति internship jobs courses scholarships">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v14H3zM8 7V3h8v4M3 11q9 5 18 0M12 12v3"/></svg></span>
-              Opportunities
-            </a>
-            <a href="guides.html" data-keywords="करियर गाइड roadmap career path">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-4 10 4-10 5zM6 10v6q6 5 12 0v-6M22 7v8"/></svg></span>
-              Career Guides
-            </a>
-          </nav>
+          <div class="reveal">
+            <aside class="hero-showcase" aria-label="ToolShala dashboard preview">
+              <div class="hero-showcase-head">
+                <h2>Why Students Choose ToolShala</h2>
+                <span>Live Highlights</span>
+              </div>
+              <div class="hero-showcase-main">
+                <p>100+ Useful Resources</p>
+                <p>Tools, templates, and guides built for real students who want practical support without information overload.</p>
+              </div>
+              <div class="hero-stat-grid">
+                <article>
+                  <strong>Daily Opportunities</strong>
+                  <span>Internships, scholarships, and free learning resources</span>
+                </article>
+                <article>
+                  <strong>Career Support</strong>
+                  <span>Practical roadmaps for students, freshers, and creators</span>
+                </article>
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
-      <div class="home-wrap">
-        <section class="exams" aria-labelledby="exam-heading">
-          <div class="section-title">
-            <h2 id="exam-heading">Choose your exam</h2>
-            <a href="mock-test.html#mock-test-library">All exams <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="exam-links">
-            <a href="./mock-test/rajasthan-govt-exams/cet-graduation.html" data-keywords="mock test सीईटी स्नातक graduate Rajasthan">CET Graduation</a>
-            <a href="./mock-test/rajasthan-govt-exams/cet-12th.html" data-keywords="mock test सीईटी 12वीं senior secondary Rajasthan">CET 12th</a>
-            <a href="./mock-test/teaching-exams/bstc.html" data-keywords="mock test बीएसटीसी pre deled pre d el ed">BSTC</a>
-            <a href="./mock-test/teaching-exams/ptet.html" data-keywords="mock test पीटीईटी">PTET</a>
-            <a href="./mock-test/teaching-exams/reet.html" data-keywords="mock test रीट">REET</a>
-            <a href="./mock-test/teaching-exams/ctet.html" data-keywords="mock test सीटेट सीटीईटी">CTET</a>
-          </div>
-        </section>
-        <div class="resource-columns">
-          <section>
-            <div class="section-title">
-              <h2>Study tools</h2>
-              <a href="tools.html">All tools <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="resource-links">
-              <a href="tools/photo-to-text.html" data-keywords="फोटो से टेक्स्ट image OCR">Photo to Text</a>
-              <a href="tools/study-timetable-generator.html" data-keywords="टाइम टेबल पढ़ाई schedule planner">Study Timetable</a>
-              <a href="tools/quiz-mcq-generator.html" data-keywords="प्रश्न बनाएं questions quiz maker">Quiz &amp; MCQ Generator</a>
-              <a href="tools/lecture-notes-summarizer.html" data-keywords="नोट्स सार lecture summary">Summarize Notes</a>
-            </div>
-          </section>
-          <section>
-            <div class="section-title">
-              <h2>Career &amp; applications</h2>
-              <a href="career.html">Explore career <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="resource-links">
-              <a href="guides/10th-ke-baad-kya-karein.html" data-keywords="10वीं 10th ke baad kya karein">10th के बाद क्या करें?</a>
-              <a href="guides/12th-ke-baad-best-career-options.html" data-keywords="12वीं 12th ke baad career options">12th के बाद करियर विकल्प</a>
-              <a href="ats-friendly-resume-template.html" data-keywords="रिज्यूमे सीवी fresher CV ATS">Resume Template</a>
-              <a href="tools/scholarship-finder.html" data-keywords="छात्रवृत्ति स्कॉलरशिप">Scholarship Finder</a>
-            </div>
-          </section>
+
+      <section class="section-wrap featured-category-section" id="featured-categories" aria-labelledby="featured-categories-title">
+        <div class="section-head featured-category-head reveal">
+          <span class="section-kicker">Browse resources</span>
+          <h2 id="featured-categories-title">Featured Categories</h2>
         </div>
-      </div>
-    </main>
-    <footer data-compact>
-      <div class="home-wrap">
-        <div id="newsletter">
-          <h2>Student updates</h2>
-          <p>Get internships and scholarships by email or <a href="https://t.me/toolshala" rel="noopener noreferrer" target="_blank">join us on Telegram</a>.</p>
+        <div class="category-grid">
+          <article class="feature-card category-card reveal">
+            <div class="category-card-head">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10"/><path d="M7 9h10"/><path d="M7 14h6"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m14 16 2 2 4-4"/></svg>
+              </div>
+              <h3>Free Mock Tests</h3>
+            </div>
+            <p>Practice SSC, banking, railway, teaching, and Rajasthan government exams.</p>
+            <a href="./mock-test.html" class="category-cta">Explore Mock Tests</a>
+          </article>
+          <article class="feature-card category-card reveal">
+            <div class="category-card-head">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9V5a4 4 0 0 1 8 0v4"/><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M9 13h6"/><path d="M12 11v4"/></svg>
+              </div>
+              <h3>AI Tools & Prompts</h3>
+            </div>
+            <p>Generate resume headlines, captions, bios, and writing drafts.</p>
+            <a href="./tools.html" class="category-cta">Explore AI Tools</a>
+          </article>
+          <article class="feature-card category-card reveal">
+            <div class="category-card-head">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19h12"/><path d="M9 15h6"/><path d="M12 4v11"/><path d="m8 8 4-4 4 4"/></svg>
+              </div>
+              <h3>Career Guides</h3>
+            </div>
+            <p>Explore study options, skill roadmaps, and career paths.</p>
+            <a href="./guides.html" class="category-cta">Explore Career Guides</a>
+          </article>
+          <article class="feature-card category-card reveal">
+            <div class="category-card-head">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16"/><path d="M8 4v4"/><path d="M16 4v4"/><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 12h8"/></svg>
+              </div>
+              <h3>Opportunities</h3>
+            </div>
+            <p>Find internships, scholarships, competitions, and free courses.</p>
+            <a href="./opportunities.html" class="category-cta">Explore Opportunities</a>
+          </article>
+          <article class="feature-card category-card reveal">
+            <div class="category-card-head">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6"/><path d="M10 16h6"/></svg>
+              </div>
+              <h3>Ready Templates</h3>
+            </div>
+            <p>Browse editable resume, SOP, email, and LinkedIn templates.</p>
+            <a href="./templates.html" class="category-cta">Explore Templates</a>
+          </article>
         </div>
-        <div>
-          <form data-newsletter-form data-loading-label="Subscribing..." data-success-message="You are subscribed to ToolShala updates.">
-            <input type="email" required aria-label="Email address" autocomplete="email" placeholder="Your email address" />
-            <button type="submit">Subscribe</button>
+      </section>
+
+      <section class="section-wrap" id="quick-actions" aria-labelledby="quick-actions-title">
+        <div class="section-head reveal">
+          <p class="section-kicker">Quick Actions</p>
+          <h2 id="quick-actions-title">Get Started</h2>
+        </div>
+        <div class="quick-action-grid" role="list">
+          <article class="item-card quick-action-card reveal" role="listitem">
+            <div class="quick-action-top">
+              <div class="quick-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M10 12h8"/><path d="M10 16h8"/></svg>
+              </div>
+              <span class="quick-action-tag">Fresher Essential</span>
+            </div>
+            <h3>Build Resume</h3>
+            <p>Create a stronger first impression with professional resume headline ideas and profile-ready copy.</p>
+            <a href="./tools/resume-headline-generator.html" class="quick-action-cta">Start Resume</a>
+          </article>
+          <article class="item-card quick-action-card reveal" role="listitem">
+            <div class="quick-action-top">
+              <div class="quick-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16"/><path d="M8 4v4"/><path d="M16 4v4"/><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 12h8"/></svg>
+              </div>
+              <span class="quick-action-tag">Daily Updated</span>
+            </div>
+            <h3>Find Internship</h3>
+            <p>Browse internships, scholarships, and free courses with deadlines so you can apply on time.</p>
+            <a href="./opportunities.html" class="quick-action-cta">View Opportunities</a>
+          </article>
+          <article class="item-card quick-action-card reveal" role="listitem">
+            <div class="quick-action-top">
+              <div class="quick-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 12h6"/></svg>
+              </div>
+              <span class="quick-action-tag">AI Powered</span>
+            </div>
+            <h3>Use AI Tool</h3>
+            <p>Generate captions, bios, and practical writing drafts for student projects and creator workflows.</p>
+            <a href="./tools/instagram-caption-generator.html" class="quick-action-cta">Try AI Tool</a>
+          </article>
+          <article class="item-card quick-action-card reveal" role="listitem">
+            <div class="quick-action-top">
+              <div class="quick-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+              </div>
+              <span class="quick-action-tag">Ready to Use</span>
+            </div>
+            <h3>Download Template</h3>
+            <p>Pick resume, SOP, email, and LinkedIn templates that are simple to edit and send immediately.</p>
+            <a href="./templates.html" class="quick-action-cta">Open Templates</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="trust-signals" aria-labelledby="trust-signals-title">
+        <div class="section-head reveal">
+          <h2 id="trust-signals-title">Why Students Trust ToolShala</h2>
+          <p>Useful resources, clear action steps, and daily updates built for real student and fresher workflows.</p>
+        </div>
+        <div class="trust-stats-grid">
+          <article class="trust-stat reveal">
+            <div class="trust-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M10 12h8"/><path d="M10 16h8"/></svg>
+            </div>
+            <strong>100+ Useful Resources</strong>
+            <span>Tools, templates, and practical career guides students can use immediately.</span>
+          </article>
+          <article class="trust-stat reveal">
+            <div class="trust-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16"/><path d="M8 4v4"/><path d="M16 4v4"/><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 12h8"/></svg>
+            </div>
+            <strong>Daily Opportunity Updates</strong>
+            <span>Fresh internships, scholarships, and free course alerts with deadline-first visibility.</span>
+          </article>
+          <article class="trust-stat reveal">
+            <div class="trust-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h6"/></svg>
+            </div>
+            <strong>Templates for Freshers</strong>
+            <span>Ready resume, SOP, and email formats designed for college and early-career use cases.</span>
+          </article>
+          <article class="trust-stat reveal">
+            <div class="trust-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/><path d="M12 3v6"/></svg>
+            </div>
+            <strong>Student-Friendly Tools</strong>
+            <span>Simple interfaces and practical generators that help you move from idea to action quickly.</span>
+          </article>
+        </div>
+        <div class="trust-badges-row reveal" aria-label="ToolShala trust badges">
+          <span class="trust-badge"><span aria-hidden="true">✓</span> Free Resources</span>
+          <span class="trust-badge"><span aria-hidden="true">✓</span> Beginner Friendly</span>
+          <span class="trust-badge"><span aria-hidden="true">✓</span> Updated Regularly</span>
+          <span class="trust-badge"><span aria-hidden="true">✓</span> Career Focused</span>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="who-for" aria-labelledby="who-for-heading">
+        <div class="section-head reveal">
+          <h2 id="who-for-heading">Who is ToolShala For?</h2>
+          <p>ToolShala is built for students, freshers, and creators at every stage of their journey.</p>
+        </div>
+        <div class="who-grid" role="list">
+          <article class="who-card reveal" role="listitem">
+            <div class="who-card-head">
+              <span class="who-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18h16"/><path d="M6 18v-7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/></svg>
+              </span>
+              <div class="who-title-block">
+                <h3>School Students</h3>
+                <span class="who-audience-tag">Career Awareness</span>
+              </div>
+            </div>
+            <p>Explore career paths, discover your interests, and start building skills early.</p>
+            <ul class="who-benefits">
+              <li>Career awareness guides for different streams</li>
+              <li>Free study tools and productivity helpers</li>
+              <li>Early skill discovery resources</li>
+            </ul>
+            <a href="./career.html" class="who-link">Explore Resources</a>
+          </article>
+
+          <article class="who-card reveal" role="listitem">
+            <div class="who-card-head">
+              <span class="who-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18"/><path d="M7 3v4"/><path d="M17 3v4"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 12h8"/></svg>
+              </span>
+              <div class="who-title-block">
+                <h3>College Students</h3>
+                <span class="who-audience-tag">Internship & Placement Prep</span>
+              </div>
+            </div>
+            <p>Get practical internships, build your resume, and prepare for placements or further studies.</p>
+            <ul class="who-benefits">
+              <li>Daily internship and scholarship alerts</li>
+              <li>Resume and cover letter templates</li>
+              <li>Career roadmaps and skill-building guides</li>
+            </ul>
+            <a href="./opportunities.html" class="who-link">Find Opportunities</a>
+          </article>
+
+          <article class="who-card reveal" role="listitem">
+            <div class="who-card-head">
+              <span class="who-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M9 13h8"/><path d="M9 17h8"/></svg>
+              </span>
+              <div class="who-title-block">
+                <h3>Freshers & Job Seekers</h3>
+                <span class="who-audience-tag">First Job Focus</span>
+              </div>
+            </div>
+            <p>Land your first job with practical tools, interview prep, and personalized career guidance.</p>
+            <ul class="who-benefits">
+              <li>Resume headline and cover letter generators</li>
+              <li>Free interview preparation guides</li>
+              <li>Job search strategy and networking tips</li>
+            </ul>
+            <a href="./tools.html" class="who-link">Start Job Hunt</a>
+          </article>
+
+          <article class="who-card reveal" role="listitem">
+            <div class="who-card-head">
+              <span class="who-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M7 13h10"/></svg>
+              </span>
+              <div class="who-title-block">
+                <h3>Creators & Freelancers</h3>
+                <span class="who-audience-tag">Portfolio & Growth</span>
+              </div>
+            </div>
+            <p>Grow your brand, improve productivity, and find projects with AI tools and templates.</p>
+            <ul class="who-benefits">
+              <li>AI-powered caption and content generators</li>
+              <li>Portfolio and branding templates</li>
+              <li>Freelance project tips and growth strategies</li>
+            </ul>
+            <a href="./tools.html" class="who-link">Access Tools</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-wrap bg-slate-50/60" id="popular-tools" aria-labelledby="popular-tools-title">
+        <div class="section-head reveal">
+          <p class="section-kicker">Popular Tools</p>
+          <h2 id="popular-tools-title">Popular Tools</h2>
+          <p>Explore practical free tools for students and freshers, including resume generators, writing helpers, LinkedIn profile tools, and productivity resources.</p>
+        </div>
+        <div class="popular-tools-grid">
+          <article class="item-card popular-tool-card popular-tool-featured reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M10 12h8"/><path d="M10 16h8"/></svg>
+              </div>
+              <span class="popular-tool-badge">Career Tool · Featured</span>
+            </div>
+            <h3>Resume Headline Generator</h3>
+            <p>Generate strong, professional resume headlines for internships, jobs, and fresher profiles in seconds.</p>
+            <a href="./tools/resume-headline-generator.html" class="quick-action-cta">Use Tool</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h5"/><path d="M8 13h8"/><path d="M8 17h6"/><circle cx="17" cy="9" r="1"/></svg>
+              </div>
+              <span class="popular-tool-badge">AI / OCR Tool</span>
+            </div>
+            <h3>Photo to Text</h3>
+            <p>Upload a screenshot, document photo, or camera image and extract visible text quickly.</p>
+            <a href="./tools/photo-to-text.html" class="quick-action-cta">Extract Text</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16"/><path d="M8 4v4"/><path d="M16 4v4"/><rect x="4" y="6" width="16" height="14" rx="2"/></svg>
+              </div>
+              <span class="popular-tool-badge">Writing Tool</span>
+            </div>
+            <h3>Leave Application Generator</h3>
+            <p>Create clean and properly formatted leave applications for school, college, or office use.</p>
+            <a href="./tools/leave-application-generator.html" class="quick-action-cta">Generate Now</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="1"/><path d="M12 12h5"/></svg>
+              </div>
+              <span class="popular-tool-badge">Social Tool</span>
+            </div>
+            <h3>Instagram Caption Generator</h3>
+            <p>Get ready-to-use captions for personal posts, brands, and content pages with the right tone.</p>
+            <a href="./tools/instagram-caption-generator.html" class="quick-action-cta">Try Now</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h6"/></svg>
+              </div>
+              <span class="popular-tool-badge">Career Tool</span>
+            </div>
+            <h3>LinkedIn Bio Generator</h3>
+            <p>Write a stronger LinkedIn summary that sounds professional, clear, and relevant to your goals.</p>
+            <a href="./tools/linkedin-bio-generator.html" class="quick-action-cta">Build Bio</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16"/><path d="M8 3v6"/><path d="M16 3v6"/><rect x="4" y="6" width="16" height="14" rx="2"/></svg>
+              </div>
+              <span class="popular-tool-badge">Student Tool</span>
+            </div>
+            <h3>Study Timetable Generator</h3>
+            <p>Create a structured weekly study plan based on subjects, goals, and available study hours.</p>
+            <a href="./tools/study-timetable-generator.html" class="quick-action-cta">Plan My Week</a>
+          </article>
+
+          <article class="item-card popular-tool-card reveal">
+            <div class="popular-tool-top">
+              <div class="popular-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M9 13h8"/><path d="M9 17h8"/></svg>
+              </div>
+              <span class="popular-tool-badge">Career Tool</span>
+            </div>
+            <h3>Cover Letter Generator</h3>
+            <p>Build a better first impression with clear, simple cover letters for internships and job applications.</p>
+            <a href="./tools/cover-letter-generator.html" class="quick-action-cta">Create Letter</a>
+          </article>
+        </div>
+        <div class="popular-tools-footer reveal">
+          <a href="./tools.html" class="btn-primary">Explore All Tools -&gt;</a>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="latest-opportunities" aria-labelledby="latest-opportunities-heading">
+        <div class="section-head latest-op-head reveal">
+          <div>
+            <p class="section-kicker">Latest Opportunities</p>
+            <h2 id="latest-opportunities-heading">Latest Opportunities</h2>
+            <p>Find India-focused internships, student programs, freelance gigs, creator collaborations, and fresher tracks for students, freelancers, and creators.</p>
+          </div>
+        </div>
+
+        <div class="latest-op-grid">
+          <article class="latest-op-card latest-op-featured reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Internship</span>
+              <span class="latest-op-status latest-op-status-new">New</span>
+            </div>
+            <h3>Remote Internship Track for Indian Students</h3>
+            <p class="latest-op-desc">Find remote, paid, part-time, and domain-focused internship tracks across tech, marketing, design, operations, and content.</p>
+            <div class="latest-op-meta" aria-label="Opportunity details">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16"/><path d="M7 19V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12"/><path d="M9 10h6"/></svg>
+                <strong>Eligibility:</strong> College Students / Freshers
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Rolling openings
+              </p>
+            </div>
+            <a class="btn-primary latest-op-cta" href="./opportunities.html">View Details</a>
+          </article>
+
+          <article class="latest-op-card reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Scholarship</span>
+              <span class="latest-op-status latest-op-status-popular">Popular</span>
+            </div>
+            <h3>Scholarship & Fellowship Watchlist</h3>
+            <p class="latest-op-desc">Track India-focused merit-based, need-based, women-in-STEM, research, and social-impact funding windows.</p>
+            <div class="latest-op-meta">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m6 10v4.5c0 2.1 2.7 3.8 6 3.8s6-1.7 6-3.8V10"/></svg>
+                <strong>Eligibility:</strong> 12th Pass / UG Students
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Monthly cycles
+              </p>
+            </div>
+            <a class="latest-op-link" href="./opportunities.html">Apply Now</a>
+          </article>
+
+          <article class="latest-op-card reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Freelance Gig</span>
+              <span class="latest-op-status latest-op-status-new">New</span>
+            </div>
+            <h3>Content Writing Freelance Gigs</h3>
+            <p class="latest-op-desc">Project-based writing work for blogs, SEO pages, LinkedIn posts, newsletters, scripts, and educational content.</p>
+            <div class="latest-op-meta">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6v12"/><path d="M6 12h12"/><circle cx="12" cy="12" r="9"/></svg>
+                <strong>Eligibility:</strong> Students / Freelancers
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Open weekly
+              </p>
+            </div>
+            <a class="latest-op-link" href="./opportunities.html">Find Gigs</a>
+          </article>
+
+          <article class="latest-op-card reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Creator Collab</span>
+              <span class="latest-op-status latest-op-status-soon">Closing Soon</span>
+            </div>
+            <h3>UGC & Creator Collaboration Projects</h3>
+            <p class="latest-op-desc">Create product demos, testimonials, short videos, app walkthroughs, campus stories, and authentic user-generated content.</p>
+            <div class="latest-op-meta">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 5h10l-1 8H8L7 5Z"/><path d="M9 5V3h6v2"/></svg>
+                <strong>Eligibility:</strong> Micro-creators / Students
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Rolling campaigns
+              </p>
+            </div>
+            <a class="latest-op-link" href="./opportunities.html">View Collabs</a>
+          </article>
+
+          <article class="latest-op-card reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Freelance Gig</span>
+              <span class="latest-op-status latest-op-status-popular">Popular</span>
+            </div>
+            <h3>Web, No-Code & AI Automation Tasks</h3>
+            <p class="latest-op-desc">Explore project-based website, Notion, automation, chatbot, dashboard, and AI workflow tasks for freelancers.</p>
+            <div class="latest-op-meta">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16"/><path d="M7 19V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12"/><path d="M9 10h6"/></svg>
+                <strong>Eligibility:</strong> Web / No-code Freelancers
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Open weekly
+              </p>
+            </div>
+            <a class="latest-op-link" href="./opportunities.html">View Details</a>
+          </article>
+
+          <article class="latest-op-card reveal">
+            <div class="latest-op-top">
+              <span class="latest-op-category">Career Job</span>
+              <span class="latest-op-status latest-op-status-new">New</span>
+            </div>
+            <h3>Fresher & Entry-Level Job Openings</h3>
+            <p class="latest-op-desc">Shortlist entry-level tracks across support, sales, operations, analytics, marketing, engineering, HR, and customer success.</p>
+            <div class="latest-op-meta">
+              <p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6v12"/><path d="M6 12h12"/><circle cx="12" cy="12" r="9"/></svg>
+                <strong>Eligibility:</strong> Freshers / Recent graduates
+              </p>
+              <p class="latest-op-deadline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+                Deadline: Rolling hiring cycles
+              </p>
+            </div>
+            <a class="latest-op-link" href="./opportunities.html">View Job Track</a>
+          </article>
+        </div>
+
+        <div class="latest-op-footer reveal">
+          <a href="./opportunities.html" class="btn-primary">See All Opportunities -&gt;</a>
+        </div>
+      </section>
+
+      <section class="section-wrap bg-slate-50/60" id="why-toolshala" aria-labelledby="why-toolshala-title">
+        <div class="section-head reveal">
+          <h2 id="why-toolshala-title">Why Choose ToolShala?</h2>
+          <p>We're different. Here's why thousands of students trust us.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7h8"/><path d="M8 11h6"/><path d="M8 15h8"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </span>
+            <h3>All-in-One Student Utility Hub</h3>
+            <p>Stop jumping between 10 websites. Find AI tools, opportunities, templates, and career guidance all in one place. Everything a student needs, carefully curated.</p>
+            <p class="why-proof">1 Platform, Infinite Possibilities</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12"/><path d="M6 12h9"/><path d="M6 16h7"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            </span>
+            <h3>Beginner-Friendly &amp; Practical</h3>
+            <p>No confusing jargon, no overwhelming information. Everything is explained simply, with actionable steps you can follow immediately. Built for real students, not marketing professionals.</p>
+            <p class="why-proof">Clear. Simple. Useful.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l5-5 4 3 7-7"/><path d="M14 7h6v6"/></svg>
+            </span>
+            <h3>Regularly Updated Opportunities and Resources</h3>
+            <p>Fresh internships, scholarships, and tools added daily. Not a stale website. We update constantly because opportunities change constantly.</p>
+            <p class="why-proof">New Every Day</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8 11h8"/></svg>
+            </span>
+            <h3>Free, Useful &amp; Growth-Focused</h3>
+            <p>Every tool, template, and guide is free. No hidden charges, no spam emails. We believe useful resources should be accessible to everyone.</p>
+            <p class="why-proof">100% Free. Always.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="career-preview" aria-labelledby="career-preview-title">
+        <div class="section-head career-preview-head reveal">
+          <div>
+            <h2 id="career-preview-title">Career Guidance &amp; Roadmaps</h2>
+          <p>Get simple career roadmaps, stream guidance, skill recommendations, and beginner-friendly job preparation content.</p>
+          </div>
+        </div>
+        <div id="homeCareerGuidesGrid" class="career-preview-grid" role="list">
+          <article class="item-card career-guide-card career-guide-featured reveal" role="listitem">
+            <div class="career-guide-top">
+              <span class="career-guide-tag">Roadmap</span>
+              <span class="career-guide-badge">Featured</span>
+            </div>
+            <h3>10th के बाद क्या करें? Complete Roadmap</h3>
+            <p class="career-guide-summary">Confused about streams? Stream selection guide, board vs competitive exams, and skill-building tips for school students.</p>
+            <div class="career-guide-meta-row">
+              <p class="career-guide-meta">8 min read</p>
+              <p class="career-guide-byline">By ToolShala</p>
+            </div>
+            <a href="./guides/10th-ke-baad-kya-karein.html" class="career-guide-link">Read Full Guide</a>
+          </article>
+          <article class="item-card career-guide-card reveal" role="listitem">
+            <div class="career-guide-top">
+              <span class="career-guide-tag">Career Guide</span>
+              <span class="career-guide-badge">Trending</span>
+            </div>
+            <h3>12th के बाद Best Career Options (2026-27)</h3>
+            <p class="career-guide-summary">Explore top career paths after 12th including engineering, commerce, humanities, and skill-based careers with salary insights.</p>
+            <div class="career-guide-meta-row">
+              <p class="career-guide-meta">12 min read</p>
+              <p class="career-guide-byline">By ToolShala</p>
+            </div>
+            <a href="./guides/12th-ke-baad-best-career-options.html" class="career-guide-link">Explore Options</a>
+          </article>
+          <article class="item-card career-guide-card reveal" role="listitem">
+            <div class="career-guide-top">
+              <span class="career-guide-tag">Skills</span>
+              <span class="career-guide-badge">High Demand</span>
+            </div>
+            <h3>2026 में सबसे ज्यादा Demand वाली Skills</h3>
+            <p class="career-guide-summary">AI, data analysis, digital marketing, web development, and content creation. Learn which skills will make you hireable in 2026.</p>
+            <div class="career-guide-meta-row">
+              <p class="career-guide-meta">10 min read</p>
+              <p class="career-guide-byline">By ToolShala</p>
+            </div>
+            <a href="./guides/best-skills-to-learn-in-2026.html" class="career-guide-link">View Skills List</a>
+          </article>
+          <article class="item-card career-guide-card reveal" role="listitem">
+            <div class="career-guide-top">
+              <span class="career-guide-tag">Beginner Guide</span>
+              <span class="career-guide-badge">Creator Pick</span>
+            </div>
+            <h3>Freelancing for Beginners: Complete Guide</h3>
+            <p class="career-guide-summary">Zero experience? Learn how to start freelancing, find first clients, set rates, and build a sustainable income from home or side hustle.</p>
+            <div class="career-guide-meta-row">
+              <p class="career-guide-meta">14 min read</p>
+              <p class="career-guide-byline">By ToolShala</p>
+            </div>
+            <a href="./guides/best-freelancing-skills-for-beginners.html" class="career-guide-link">Start Freelancing</a>
+          </article>
+        </div>
+        <div class="career-preview-footer reveal">
+          <a href="./guides.html" class="btn-primary career-preview-all">View All Guides &rarr;</a>
+        </div>
+      </section>
+
+      <section class="section-wrap bg-slate-50/60" id="templates-preview" aria-labelledby="templates-preview-title">
+        <div class="section-head template-preview-head reveal">
+          <div>
+            <p class="section-kicker">Templates Preview</p>
+            <h2 id="templates-preview-title">Ready-to-Use Templates</h2>
+            <p>Use ready-made resume templates, email templates, cover letters, SOP formats, and study planners designed to save time and improve quality.</p>
+          </div>
+        </div>
+        <div class="template-preview-grid">
+          <article class="item-card template-preview-card template-preview-featured reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">Resume</span>
+              <span class="template-preview-label">Popular</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M10 12h8"/><path d="M10 16h8"/></svg>
+              </span>
+              <h3>Resume Template</h3>
+            </div>
+            <p>A clean, recruiter-friendly format for students and freshers to present projects, skills, and internships clearly.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#resume" class="btn-secondary">View Template</a>
+            </div>
+          </article>
+          <article class="item-card template-preview-card reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">Email</span>
+              <span class="template-preview-label">Recommended</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="m5 7 7 6 7-6"/></svg>
+              </span>
+              <h3>Professional Email Template</h3>
+            </div>
+            <p>Use this polished format for internship outreach, job applications, follow-ups, and formal student communication.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#email" class="btn-secondary">View Template</a>
+            </div>
+          </article>
+          <article class="item-card template-preview-card reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">Cover Letter</span>
+              <span class="template-preview-label">Freshers Pick</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4"/><path d="M10 12h8"/><path d="M10 16h6"/></svg>
+              </span>
+              <h3>Internship Cover Letter</h3>
+            </div>
+            <p>Write a focused internship application using a simple, professional structure with easy personalization tips.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#cover-letter" class="btn-secondary">Download Now</a>
+            </div>
+          </article>
+          <article class="item-card template-preview-card reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">SOP</span>
+              <span class="template-preview-label">Useful</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v16H6z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+              </span>
+              <h3>SOP Template</h3>
+            </div>
+            <p>A structured SOP format for university admissions and scholarship applications with a clear storytelling flow.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#sop" class="btn-secondary">View Template</a>
+            </div>
+          </article>
+          <article class="item-card template-preview-card reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">Study Planner</span>
+              <span class="template-preview-label">Student Favorite</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              </span>
+              <h3>Study Planner</h3>
+            </div>
+            <p>Plan weekly subjects, revision targets, and focused sessions with a student-first layout you can print or edit.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#study-planner" class="btn-secondary">Use Planner</a>
+            </div>
+          </article>
+          <article class="item-card template-preview-card reveal">
+            <div class="template-preview-top">
+              <span class="template-badge">LinkedIn</span>
+              <span class="template-preview-label">Career Boost</span>
+            </div>
+            <div class="template-preview-title-wrap">
+              <span class="template-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 9h4v11H7z"/><path d="M13 13c0-1.66 1.34-3 3-3s3 1.34 3 3v7h-4v-7"/><circle cx="9" cy="6" r="2"/></svg>
+              </span>
+              <h3>LinkedIn Summary Template</h3>
+            </div>
+            <p>Build a stronger LinkedIn profile with a summary format designed for students, freshers, and freelancers.</p>
+            <div class="template-preview-actions">
+              <a href="./templates.html#linkedin" class="btn-secondary">View Template</a>
+            </div>
+          </article>
+        </div>
+        <div class="template-preview-footer reveal">
+          <a href="./templates.html" class="btn-primary">Explore Templates &rarr;</a>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="testimonials" aria-labelledby="home-testimonials-title">
+        <div class="section-head reveal">
+          <h2 id="home-testimonials-title">What Students Are Saying</h2>
+          <p>Real feedback from students, freshers, and creators using ToolShala to grow faster.</p>
+        </div>
+        <div id="homeTestimonialsGrid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-head">
+              <span class="testimonial-avatar" aria-hidden="true">AS</span>
+              <div>
+                <p class="testimonial-name">Aditi Sharma</p>
+                <p class="testimonial-role">B.Com Student</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">"ToolShala made things much simpler for me. I found internship leads, improved my resume, and finally understood what skills I should focus on. Everything feels practical, not confusing."</p>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="testimonial-head">
+              <span class="testimonial-avatar" aria-hidden="true">RV</span>
+              <div>
+                <p class="testimonial-name">Rohan Verma</p>
+                <p class="testimonial-role">Fresher &amp; Job Seeker</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">"The resume tools and career guides were genuinely useful. Most websites just give generic advice, but ToolShala felt like it was actually built for students like me."</p>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="testimonial-head">
+              <span class="testimonial-avatar" aria-hidden="true">MK</span>
+              <div>
+                <p class="testimonial-name">Muskan Khan</p>
+                <p class="testimonial-role">College Student</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">"I used the templates and opportunity updates regularly. It saved me a lot of time, especially when I had to apply for internships and send formal emails."</p>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="testimonial-head">
+              <span class="testimonial-avatar" aria-hidden="true">AM</span>
+              <div>
+                <p class="testimonial-name">Arjun Mehta</p>
+                <p class="testimonial-role">Content Creator</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">"I started using ToolShala for AI tools and content templates, but ended up exploring career resources too. The platform feels clean, focused, and actually helpful."</p>
+          </article>
+        </div>
+        <p class="testimonial-support reveal">Helping students move from confusion to clarity, one useful resource at a time.</p>
+      </section>
+
+      <section class="section-wrap" id="telegram-updates">
+        <div class="telegram-cta telegram-cta-block reveal" role="region" aria-label="Join ToolShala Telegram updates">
+          <div>
+            <p class="telegram-kicker">Community Updates</p>
+            <h2>Join the ToolShala Telegram Channel</h2>
+            <p>Get instant updates on internships, scholarships, free courses, templates, and useful tools directly on Telegram.</p>
+            <ul class="telegram-benefits mt-4">
+              <li>Daily opportunity alerts</li>
+              <li>Free student resources</li>
+              <li>Quick updates without email clutter</li>
+              <li>Useful links in one place</li>
+            </ul>
+            <p class="telegram-support-line">Perfect for students who want fast updates and zero noise.</p>
+          </div>
+          <div class="telegram-actions">
+            <a href="https://t.me/toolshala" target="_blank" rel="noopener noreferrer" class="btn-primary">Join Telegram Now</a>
+            <p class="newsletter-microcopy">No spam. Only useful updates for students and freshers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="newsletter">
+        <div class="newsletter lead-capture newsletter-block reveal">
+          <h2>Get Useful Updates in Your Inbox</h2>
+          <p>Receive curated internships, scholarships, templates, career tips, and useful student resources without the noise.</p>
+          <ul class="lead-points">
+            <li>Opportunity alerts</li>
+            <li>Free templates</li>
+            <li>Career guidance</li>
+            <li>Tool updates</li>
+          </ul>
+          <form class="newsletter-form mt-6" data-newsletter-form data-loading-label="Subscribing..." data-success-message="You are subscribed to ToolShala updates.">
+            <label for="newsletter-home" class="sr-only">Email address</label>
+            <input id="newsletter-home" type="email" required placeholder="Enter your email address" class="newsletter-input focus:border-indigo-500 focus:outline-none" />
+            <button type="submit" class="btn-primary">Subscribe Free</button>
           </form>
+          <p class="newsletter-microcopy">No spam. Only practical updates for students, freshers, and creators.</p>
+          <p class="mt-2 text-sm font-medium text-indigo-700">Join thousands of learners building smarter careers with ToolShala.</p>
           <p class="newsletter-status hidden" aria-live="polite"></p>
         </div>
-        <nav aria-label="Company and policies">
-          <span>© <span data-year></span> ToolShala</span>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="disclaimer.html">Disclaimer</a>
-          <a href="license.html">License</a>
+      </section>
+
+      <section class="section-wrap" id="home-faq" aria-labelledby="home-faq-title">
+        <div class="section-head reveal">
+          <h2 id="home-faq-title">Frequently Asked Questions</h2>
+          <p>Everything you need to know about using ToolShala, its resources, and who it's built for.</p>
+        </div>
+        <div class="faq-list" data-accordion="single">
+          <details class="faq-item reveal" open>
+            <summary>What can I do on ToolShala?</summary>
+            <p>Take free mock tests, use AI and study tools, read career guides, explore openings and scholarships, or start with a ready-to-edit template.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I start a free mock test?</summary>
+            <p>Open <a href="./mock-test.html">Mock Tests</a>, choose a category and exam, then select a published paper. Available papers differ by exam.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Where can I find the syllabus for my exam?</summary>
+            <p>Open the exam page from <a href="./mock-test.html">Mock Tests</a> and look for a syllabus link. Use the latest notice from the exam authority to confirm the syllabus, pattern, marking rules, and dates.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do I need an account to take a mock test?</summary>
+            <p>No ToolShala account is required to open and attempt the published mock papers. An external site may have its own sign-in requirements.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What tools and templates are available?</summary>
+            <p>Browse <a href="./tools.html">AI and study tools</a> for tasks such as drafting resume headlines or extracting text. The <a href="./templates.html">Templates</a> section has formats for resumes, emails, and more. Review AI-generated drafts before using them.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Where can I find career guides and opportunities?</summary>
+            <p>Use <a href="./guides.html">Career Guides</a> for study and career roadmaps. Browse <a href="./opportunities.html">Opportunities</a> for internships, scholarships, and other listings. Confirm eligibility and deadlines with the original provider before applying.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can I take CTET mocks without buying a book?</summary>
+            <p>Yes. The practice papers on the <a href="./mock-test/teaching-exams/ctet.html">CTET mock-test page</a> are free to attempt. The recommended books are optional and may include affiliate links.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How can I report an incorrect answer or broken link?</summary>
+            <p>Use the <a href="./contact.html">Contact page</a>. Send the page link and, for a mock-test correction, the test number, question number, and the source you used to check it.</p>
+          </details>
+        </div>
+        <p class="faq-support reveal">Still have questions? <a href="./contact.html">Contact us</a> and we'll be happy to help.</p>
+      </section>
+
+      <section class="section-wrap home-final-section">
+        <div class="home-final-cta reveal rounded-3xl border border-indigo-100 bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-10 text-center text-white shadow-xl shadow-indigo-200 sm:px-10">
+          <h2 class="text-3xl font-extrabold tracking-tight">Ready to Level Up Your Student Journey?</h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-indigo-100 sm:text-base">Explore AI tools, discover fresh opportunities, and download templates that help you move faster.</p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="./tools.html" class="btn-secondary border-white/30 bg-white/10 text-white hover:bg-white/20">Explore Tools</a>
+            <a href="./templates.html" class="btn-secondary border-white/30 bg-white/10 text-white hover:bg-white/20">Browse Templates</a>
+            <a href="./opportunities.html" class="btn-secondary border-white/30 bg-white/10 text-white hover:bg-white/20">Discover Opportunities</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-shell">
+        <nav class="legal-links" aria-label="Legal">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Conditions</a>
+          <a href="./disclaimer.html">Disclaimer</a>
+          <a href="./license.html">License</a>
         </nav>
       </div>
     </footer>
-    <script type="module" src="./script.js"></script>
-    <script type="module">
-      const siteRoot = new URL('./', import.meta.url);
-      const resolveSitePath = path => new URL(path.replace(/^\/+/, ''), siteRoot);
-      const box = document.querySelector('.lookup');
-      const input = document.querySelector('#home-search');
-      const clear = document.querySelector('#clear-search');
-      const panel = document.querySelector('#home-results');
-      const list = panel.querySelector('ul');
-      const status = panel.querySelector('p');
 
-      const normalize = value => value.normalize('NFC').toLowerCase()
-        .replace(/[^\p{Letter}\p{Number}\p{Mark}]+/gu, ' ').trim();
-      const entries = new Map();
-      function add(path, title, keywords = '') {
-        if (!entries.has(path)) {
-          entries.set(path, { path, title, terms: normalize(title + ' ' + keywords + ' ' + path.slice(1, -5)) });
-        }
-      }
-
-      // Immediately usable, even if the larger directory is still loading.
-      for (const link of document.querySelectorAll('main a[data-keywords]')) {
-        add('/' + link.pathname.slice(siteRoot.pathname.length) + link.hash, link.textContent.trim().replace(/\s*→$/, ''), link.dataset.keywords);
-      }
-      box.hidden = false;
-      let directory;
-      function loadDirectory() {
-        if (directory) return;
-        directory = fetch(resolveSitePath('search-index.json'))
-          .then(response => {
-            if (!response.ok) throw new Error(`Search index unavailable (${response.status})`);
-            return response.json();
-          })
-          .then(items => {
-            for (const [path, title] of items) add(path, title);
-            if (document.activeElement === input && !panel.hidden) showMatches();
-          })
-          .catch(() => { directory = null; });
-      }
-
-      function showMatches() {
-        const query = normalize(input.value);
-        clear.hidden = !input.value;
-        panel.hidden = !query;
-        list.replaceChildren();
-        if (!query) return;
-        const words = query.split(' ');
-        const matches = [...entries.values()].filter(({ terms }) => {
-          const tokens = terms.split(' ');
-          return words.every(word => tokens.some(token => token.startsWith(word)));
-        });
-        const rank = item => item.terms.startsWith(query) ? 0 : item.terms.includes(query) ? 1 : 2;
-        matches.sort((a, b) => rank(a) - rank(b));
-        status.textContent = matches.length ? 'Matching resources' : 'No match. Try CET, resume or photo.';
-        for (const item of matches.slice(0, 8)) {
-          const row = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = resolveSitePath(item.path).href;
-          link.textContent = item.title;
-          row.append(link);
-          list.append(row);
-        }
-      }
-
-      function reset() {
-        input.value = '';
-        showMatches();
-        input.focus();
-      }
-      clear.addEventListener('click', reset);
-      input.addEventListener('input', showMatches);
-      input.addEventListener('focus', () => { loadDirectory(); showMatches(); });
-      box.addEventListener('keydown', event => {
-        if (event.isComposing) return;
-        if (event.key === 'Escape') return reset();
-        if (panel.hidden) return;
-        const links = [...list.querySelectorAll('a')];
-        if (!links.length) return;
-        if (event.key === 'Enter' && event.target === input) links[0].click();
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          const at = links.indexOf(event.target);
-          const next = at + (event.key === 'ArrowDown' ? 1 : -1);
-          (links[next] || input).focus();
-        }
-      });
-      document.addEventListener('pointerdown', event => {
-        if (!box.contains(event.target)) panel.hidden = true;
-      });
-      box.addEventListener('focusout', event => {
-        if (!box.contains(event.relatedTarget)) panel.hidden = true;
-      });
-    </script>
+    <script type="module" src="./data/content.js"></script>
+    <script type="module" src="./data/articles.js"></script>
+    <script defer src="./script.js"></script>
   </body>
 </html>
