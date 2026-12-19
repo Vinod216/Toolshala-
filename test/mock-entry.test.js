@@ -121,3 +121,16 @@ test('homepage restores the original hero, full sections and FAQs without standa
   assert.ok(!fs.existsSync(new URL('home.js', root)));
   assert.ok(!fs.existsSync(new URL('home.css', root)));
 });
+
+test('homepage puts the main resources first as crawlable links', () => {
+  const html = read('index.html');
+  const hero = html.match(/<nav class="hero-cta-row"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const paths = links => [...links.matchAll(/href="\.\/([^"]+)"/g)].map(([, file]) => file);
+  const primary = ['mock-test.html', 'tools.html', 'guides.html', 'opportunities.html'];
+  assert.deepEqual(paths(hero), primary);
+  for (const file of primary) assert.ok(fs.existsSync(new URL(file, root)), file);
+  const featured = html.match(/<section\b[^>]*id="featured-categories"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.deepEqual(paths(featured), [...primary, 'templates.html']);
+  assert.ok(html.indexOf('id="featured-categories"') < html.indexOf('id="quick-actions"'));
+  assert.match(html, /<title>[^<]*Free Mock Tests/);
+});
