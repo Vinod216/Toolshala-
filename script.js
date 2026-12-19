@@ -1,7 +1,8 @@
 // Capture the root from this classic script before the ready event, so Pages
 // project sites and a root-domain deployment use the same navigation code.
 const toolShalaRoot = document.currentScript?.src ? new URL('.', document.currentScript.src).pathname : '/';
-document.addEventListener('DOMContentLoaded', () => {
+const toolShalaFooterOnly = !!document.currentScript?.hasAttribute('data-toolshala-footer-only');
+const initializeToolShala = () => {
 
   const SITE_ORIGIN = 'https://toolshala.in';
 
@@ -52,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setCanonicalUrl(SITE_ORIGIN + path);
   };
 
-  setupCanonicalDefaults();
+  if (!toolShalaFooterOnly) setupCanonicalDefaults();
 
   const FEEDBACK_MESSAGES = {
     newsletterSuccess: "You're subscribed successfully. Useful updates will reach your inbox soon.",
@@ -224,11 +225,11 @@ const setTemplateFeedback = (feedbackNode, message, isError = false, timeoutMs =
   window.setTimeout(() => feedbackNode.classList.add('hidden'), timeoutMs);
 };
 
-window.ToolShalaTemplateFeedback = {
-  setFeedback: setTemplateFeedback
-};
+if (!toolShalaFooterOnly) {
+  window.ToolShalaTemplateFeedback = { setFeedback: setTemplateFeedback };
+}
 
-  const showToast = setupToastSystem();
+  const showToast = toolShalaFooterOnly ? () => {} : setupToastSystem();
 
   const setupTelegramFeedback = () => {
     document.querySelectorAll('a[href*="t.me/toolshala"]').forEach((link) => {
@@ -276,17 +277,19 @@ window.ToolShalaTemplateFeedback = {
     `;
   };
 
-  setupMockTestHeader();
-  setupPrimaryHeaderNavigation();
-  setupActiveNavigation();
-  setupStickyNavShadow();
-  setupTelegramFeedback();
+  if (!toolShalaFooterOnly) {
+    setupMockTestHeader();
+    setupPrimaryHeaderNavigation();
+    setupActiveNavigation();
+    setupStickyNavShadow();
+    setupTelegramFeedback();
+  }
 
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const mobilePanel = document.querySelector('[data-mobile-panel]');
   const mobileLinks = document.querySelectorAll('[data-mobile-panel] a');
 
-  if (menuToggle && mobilePanel) {
+  if (!toolShalaFooterOnly && menuToggle && mobilePanel) {
     const iconPath = menuToggle.querySelector('path');
     const hamburgerPath = 'M4 7h16M4 12h16M4 17h16';
     const closePath = 'M6 6l12 12M18 6L6 18';
@@ -352,12 +355,19 @@ window.ToolShalaTemplateFeedback = {
 
   const setupPremiumFooter = () => {
     const footerBasePath = getRelativeRootPath();
+    // Some footer URLs already start at the Pages project root.
+    const footerHref = (href) => href.startsWith(toolShalaRoot) ? href : siteHref(href);
     const currentPath = pagePath(window.location.pathname);
+    const isMockTestPage = isMockTestSectionPage();
+    if (isMockTestPage && !document.querySelector('footer')) {
+      document.body.appendChild(document.createElement('footer'));
+    }
     const currentExamSlug = document.body?.getAttribute('data-mock-exam') || document.body?.getAttribute('data-rajasthan-exam') || new URLSearchParams(window.location.search).get('exam') || '';
     const categories = window.mockTestData?.categories || [];
     const categoryBySlug = Object.fromEntries(categories.map((category) => [category.slug, category]));
     const examData = window.mockTestData?.exams || {};
-    const currentMockCategory = document.body?.getAttribute('data-mock-category') || examData[currentExamSlug]?.categorySlug || '';
+    const routeCategory = currentPath.match(/^\/mock-test\/([^/]+)\//)?.[1] || '';
+    const currentMockCategory = document.body?.getAttribute('data-mock-category') || examData[currentExamSlug]?.categorySlug || routeCategory;
     const isRajasthanPage = currentMockCategory === 'rajasthan-govt-exams';
     const isCentralPage = currentMockCategory === 'central-govt-exams';
     const isCivilPage = currentMockCategory === 'civil-services-exams';
@@ -372,10 +382,10 @@ window.ToolShalaTemplateFeedback = {
       ? [
         { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
         { href: `/mock-test/rajasthan-govt-exams/sub-inspector.html`, label: 'Sub Inspector' },
+        { href: `/mock-test/rajasthan-govt-exams/constable.html`, label: 'Constable' },
         { href: `/mock-test/rajasthan-govt-exams/cet-12th.html`, label: 'CET 12th' },
         { href: `/mock-test/rajasthan-govt-exams/cet-graduation.html`, label: 'CET Graduation' },
-        { href: `/mock-test/rajasthan-govt-exams/vdo.html`, label: 'VDO' },
-        { href: `/mock-test/rajasthan-govt-exams/patwar.html`, label: 'Patwar' }
+        { href: `/mock-test/rajasthan-govt-exams/vdo.html`, label: 'VDO' }
       ]
       : isCentralPage
         ? [
@@ -472,7 +482,6 @@ window.ToolShalaTemplateFeedback = {
     const isOpportunitiesPage = /(^|\/)opportunities\.html$/.test(currentPath) || /(^|\/)opportunity-details\.html$/.test(currentPath);
     const isTemplatesPage = /(^|\/)templates\.html$/.test(currentPath) || /-template\.html$/.test(currentPath);
     const isCareerGuidePage = /(^|\/)career\.html$/.test(currentPath) || /(^|\/)guides\.html$/.test(currentPath) || /(^|\/)guide\.html$/.test(currentPath);
-    const isMockTestPage = /(^|\/)mock-test\.html$/.test(currentPath) || currentPath.includes('/mock-test/');
 
     let quickLinks = [
       { href: `/`, label: 'Home' },
@@ -591,6 +600,8 @@ window.ToolShalaTemplateFeedback = {
       return true;
     });
 
+    // GitHub Pages cannot receive the Netlify newsletter form POST.
+    const newsletterOnMainSite = isMockTestPage && window.location.hostname.endsWith('.github.io');
     const footerTemplate = `
       <div class="footer-shell">
         <div class="footer-grid grid gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -607,25 +618,25 @@ window.ToolShalaTemplateFeedback = {
           <div>
             <h3 class="foot-title">Quick Links</h3>
             <ul class="foot-list">
-              ${quickLinks.map((item) => `<li><a href="${siteHref(item.href)}">${item.label}</a></li>`).join('')}
+              ${quickLinks.map((item) => `<li><a href="${footerHref(item.href)}">${item.label}</a></li>`).join('')}
             </ul>
           </div>
 
           <div>
             <h3 class="foot-title">${examLinkHeading}</h3>
             <ul class="foot-list">
-              ${examLinks.map((item) => `<li><a href="${siteHref(item.href)}">${item.label}</a></li>`).join('')}
+              ${examLinks.map((item) => `<li><a href="${footerHref(item.href)}">${item.label}</a></li>`).join('')}
             </ul>
           </div>
 
           <div>
             <h3 class="foot-title">Newsletter</h3>
             <p class="mt-2 text-sm text-slate-600">Get internships, scholarships, and free templates directly in your inbox.</p>
-            <form class="newsletter-form mt-3" data-newsletter-form data-loading-label="Subscribing..." data-success-message="You are subscribed to ToolShala newsletter.">
+            ${newsletterOnMainSite ? `<a class="btn-primary mt-3" href="${SITE_ORIGIN}/#footer-newsletter-email">Subscribe on ToolShala.in</a>` : `<form class="newsletter-form mt-3" data-newsletter-form data-loading-label="Subscribing..." data-success-message="You are subscribed to ToolShala newsletter.">
               <label class="sr-only" for="footer-newsletter-email">Email address</label>
               <input id="footer-newsletter-email" type="email" required placeholder="Enter your email address" class="newsletter-input focus:border-indigo-500 focus:outline-none" />
               <button type="submit" class="btn-primary">Subscribe Free</button>
-            </form>
+            </form>`}
             <ul class="footer-news-points">
               <li>Get daily internships</li>
               <li>Scholarships and templates in your inbox</li>
@@ -668,6 +679,12 @@ window.ToolShalaTemplateFeedback = {
   document.querySelectorAll('[data-year]').forEach((yearNode) => {
     yearNode.textContent = String(new Date().getFullYear());
   });
+
+  // Numbered papers reuse the footer but keep their own navigation and runners.
+  if (toolShalaFooterOnly) {
+    setupNewsletterLeadCapture();
+    return;
+  }
 
   const setupGlobalLinkDefaults = () => {
     const legalMap = {
@@ -2232,7 +2249,7 @@ window.ToolShalaTemplateFeedback = {
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const postJson = async (url, payload) => {
+  async function postJson(url, payload) {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -2245,9 +2262,11 @@ window.ToolShalaTemplateFeedback = {
     }
 
     return data;
-  };
+  }
 
-  const getCurrentPagePath = () => `${window.location.pathname || '/'}${window.location.search || ''}`;
+  function getCurrentPagePath() {
+    return `${window.location.pathname || '/'}${window.location.search || ''}`;
+  }
 
   const copyText = async (text) => {
     if (!text) {
@@ -2286,7 +2305,7 @@ window.ToolShalaTemplateFeedback = {
     element.classList.remove('hidden');
   };
 
-  const setNewsletterStatus = (statusNode, type, message) => {
+  function setNewsletterStatus(statusNode, type, message) {
     if (!statusNode) {
       return;
     }
@@ -2296,9 +2315,9 @@ window.ToolShalaTemplateFeedback = {
     statusNode.classList.remove('hidden', 'is-success', 'is-error');
     statusNode.textContent = finalMessage;
     statusNode.classList.add(type === 'success' ? 'is-success' : 'is-error');
-  };
+  }
 
-  const ensureFooterNewsletterMeta = (form) => {
+  function ensureFooterNewsletterMeta(form) {
     if (!form.closest('footer:not([data-compact])')) {
       return;
     }
@@ -2321,7 +2340,7 @@ window.ToolShalaTemplateFeedback = {
       microcopy.textContent = 'Get practical updates, not unnecessary emails.';
       form.insertAdjacentElement('afterend', microcopy);
     }
-  };
+  }
 
   const setupMicrocopyPolish = () => {
     const newsletterHelperText = 'No spam. Only useful updates for students, freshers, and creators.';
@@ -2434,7 +2453,7 @@ window.ToolShalaTemplateFeedback = {
     });
   };
 
-  const setupNewsletterLeadCapture = () => {
+  function setupNewsletterLeadCapture() {
     const newsletterForms = Array.from(document.querySelectorAll('form[data-newsletter-form], footer form[data-demo-submit]'));
     if (!newsletterForms.length) {
       return;
@@ -2496,7 +2515,7 @@ window.ToolShalaTemplateFeedback = {
         }
       });
     });
-  };
+  }
 
   const setupDemoForms = () => {
     const forms = document.querySelectorAll('form[data-demo-submit]:not([data-newsletter-form])');
@@ -2935,4 +2954,10 @@ window.ToolShalaTemplateFeedback = {
   setupNewsletterLeadCapture();
   setupMicrocopyPolish();
   setupDemoForms();
-});
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeToolShala);
+} else {
+  initializeToolShala();
+}
