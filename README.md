@@ -155,7 +155,7 @@ ToolShala now includes a scalable SEO guide architecture without full article bo
 - An exam can appear in several category listings, but its primary category in `data/mock-test-categories.js` determines its one canonical URL. Keep the existing Teaching Exams and Rajasthan Govt Exams URLs stable.
 - The old shared `/mock-test/exams/<slug>.html` URLs redirect to the primary category page: Netlify serves 301s and the GitHub Pages build supplies static forwarding pages outside the sitemap. Do not add content under the old path.
 
-After updating the registries, run `node scripts/prerender-seo.mjs` (or use `--exams-only` for just exam hubs) followed by `npm run sitemap` and commit the generated files. Hand-edited category hubs without the generated-file marker are preserved.
+After updating the registries, run `node scripts/prerender-seo.mjs` (or use `--exams-only` for just exam hubs) followed by `npm run sitemap` and commit the generated files. Hand-edited category hubs without the generated-file marker are preserved. For Rajasthan hubs with marked mock-card grids, run `node scripts/prepare-site.mjs --sync-rajasthan-cards` after adding or removing a numbered mock page so branch previews show the current availability. Deploy builds also refresh these grids automatically.
 
 ### Listing and Related Logic
 

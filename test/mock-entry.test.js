@@ -140,3 +140,43 @@ test('the Rajasthan renderer does not overwrite the build-verified paper list', 
   vm.runInContext(read('mock-test-data-renderer.js'), context);
   assert.equal(mockList.innerHTML, '<p>Only published papers</p>');
 });
+
+test('homepage uses its previous layout without standalone home assets', () => {
+  const html = read('index.html');
+  assert.match(html, /<h1[^>]*>What do you need <span>today\?<\/span><\/h1>/);
+  assert.match(html, /<style>\s*[\s\S]+<\/style>/);
+  assert.match(html, /<script type="module">\s*const siteRoot = new URL/);
+  assert.doesNotMatch(html, /(?:href|src)="[^"]*home\.(?:css|js)"|id="home-faq-heading"/);
+  assert.ok(!fs.existsSync(new URL('home.js', root)));
+  assert.ok(!fs.existsSync(new URL('home.css', root)));
+});
+
+for (const base of ['https://toolshala.in/', 'https://example.github.io/Toolshala-/']) {
+  test(`inline homepage search preserves routes at ${base}`, async t => {
+    const element = () => ({ events: {}, hidden: true, children: [], append(n) { this.children.push(n); }, replaceChildren() { this.children = []; }, addEventListener(k, fn) { this.events[k] = fn; } });
+    const input = element(), box = element(), button = element(), panel = element(), list = element(), status = element();
+    panel.querySelector = s => s === 'ul' ? list : status;
+    const nodes = { '.lookup': box, '#home-search': input, '#clear-search': button, '#home-results': panel };
+    const ctet = new URL('mock-test/teaching-exams/ctet.html', base);
+    t.mock.method(globalThis, 'fetch', async url => {
+      assert.equal(url.href, new URL('search-index.json', base).href);
+      return { ok: true, json: async () => [['/mock-test/central-govt-exams/ssc-cgl.html', 'SSC CGL']] };
+    });
+    globalThis.document = {
+      activeElement: input, ...element(), querySelector: q => nodes[q], createElement: element,
+      querySelectorAll: () => [{ pathname: ctet.pathname, hash: '', textContent: 'CTET', dataset: { keywords: 'सीटेट' } }]
+    };
+    t.after(() => { delete globalThis.document; });
+    const moduleSource = read('index.html').match(/<script type="module">([\s\S]+?)<\/script>/)[1]
+      .replace('import.meta.url', JSON.stringify(base));
+    await import('data:text/javascript,' + encodeURIComponent(moduleSource));
+    input.value = 'CTET';
+    input.events.input();
+    assert.equal(list.children[0].children[0].href, ctet.href);
+    input.value = 'SSC CGL';
+    input.events.focus();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(list.children[0].children[0].href, new URL('mock-test/central-govt-exams/ssc-cgl.html', base).href);
+    assert.equal(fetch.mock.callCount(), 1);
+  });
+}
