@@ -230,13 +230,250 @@ window.mockTestData = (() => {
     9: 'Near-exam 3rd Grade simulation with 150 questions and a 150-minute timer to refine final strategy and accuracy.'
   };
 
+  // Official recruitment schemes are separate from the settings of a ToolShala mock.
+  const rajasthanExamFormats = {
+    "ras": {
+      "cycle": "RPSC RAS Prelims 2026",
+      "source": "https://rpsc.rajasthan.gov.in/Static/Syllabus/7D943B35-2D9E-4E50-BC3E-3726268AE18B.pdf",
+      "papers": [
+        [
+          "Prelims GK and General Science",
+          150,
+          200,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks for a wrong answer.",
+      "topics": "Rajasthan and Indian history, geography, polity, economy, general science, and reasoning."
+    },
+    "sub-inspector": {
+      "cycle": "RPSC SI / Platoon Commander 2025",
+      "source": "https://rpsc.rajasthan.gov.in/Static/Syllabus/B1186D1E-D4A8-4699-8D06-608E930CEECE.pdf",
+      "papers": [
+        [
+          "Paper I: General Hindi",
+          100,
+          200,
+          120
+        ]
+      ],
+      "penalty": "The scheme specifies one-third negative marking.",
+      "topics": "General Hindi Paper I: Sandhi, Samas, word formation, vocabulary, sentence correction, idioms, and official terminology."
+    },
+    "constable": {
+      "cycle": "Rajasthan Police Constable General/Driver 2025",
+      "source": "https://police.rajasthan.gov.in/uploads/1360_01c57d32ab.pdf#page=7",
+      "papers": [
+        [
+          "General/Driver written exam",
+          150,
+          150,
+          120
+        ]
+      ],
+      "penalty": "0.25 mark deducted per wrong answer.",
+      "topics": "Reasoning, basic mathematics and computing, general science, current affairs, and Rajasthan GK."
+    },
+    "cet-12th": {
+      "cycle": "RSSB CET Senior Secondary 2024",
+      "source": "https://rsmssb.rajasthan.gov.in/Static/files/Full_Adv_of_CET%28Sr._Sec%29_2024.pdf#page=14",
+      "papers": [
+        [
+          "Senior Secondary",
+          150,
+          300,
+          180
+        ]
+      ],
+      "penalty": "No deduction for a wrong answer under this scheme; separate OMR instructions apply.",
+      "topics": "Rajasthan GK, general science, reasoning, Hindi, English, and basic computer knowledge.",
+      "note": "ToolShala’s published CET 12th mocks are shorter practice sets (120 questions, 240 marks, 150 min) with their own scoring. They do not simulate the official duration or scoring."
+    },
+    "cet-graduation": {
+      "cycle": "RSSB CET Graduation 2024 (as amended)",
+      "source": "https://rsmssb.rajasthan.gov.in/Static/files/Adv_CET_Graduation_2024_06082024.pdf#page=13",
+      "amendment": "https://rsmssb.rajasthan.gov.in/Static/files/CET%28Grad%29_ammend_Adv.pdf",
+      "papers": [
+        [
+          "Graduation",
+          150,
+          300,
+          180
+        ]
+      ],
+      "penalty": "The amendment removed the wrong-answer deduction; separate OMR instructions apply.",
+      "topics": "Rajasthan and Indian GK, science, reasoning, languages, and computer knowledge.",
+      "note": "ToolShala’s published Graduation mocks use their own wrong-answer deduction. See the mock scoring on each card."
+    },
+    "vdo": {
+      "cycle": "RSSB VDO 2025",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1750148799.pdf#page=20",
+      "papers": [
+        [
+          "Village Development Officer written exam",
+          160,
+          200,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer.",
+      "topics": "Hindi and English, mathematics, Rajasthan history and culture, geography, agriculture, and computing."
+    },
+    "patwar": {
+      "cycle": "RSSB Patwar 2025",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1740055908.pdf#page=18",
+      "papers": [
+        [
+          "Patwar written exam",
+          150,
+          300,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer.",
+      "topics": "Rajasthan and Indian GK, reasoning, basic numerical ability, languages, and computing."
+    },
+    "jail-prahari": {
+      "cycle": "RSSB Jail Prahari 2024 recruitment",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1734001071.pdf#page=19",
+      "papers": [
+        [
+          "Jail Prahari written exam",
+          100,
+          400,
+          120
+        ]
+      ],
+      "penalty": "One mark deducted per wrong answer.",
+      "topics": "Reasoning and logical ability, general science and current affairs, and Rajasthan GK."
+    },
+    "lab-assistant": {
+      "cycle": "RSSB Lab Assistant / Junior Lab Assistant 2026",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1769335007.pdf#page=29",
+      "extraSource": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1769335007.pdf#page=37",
+      "papers": [
+        [
+          "Science Papers I and II (each)",
+          100,
+          200,
+          120
+        ],
+        [
+          "College Education Geography",
+          150,
+          300,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer.",
+      "topics": "Science: GK and educational psychology in Paper I, subject science in Paper II. Geography: Rajasthan GK and subject geography.",
+      "paperSource": "https://rssb.rajasthan.gov.in/storage/questionpaper_item/1781521709.pdf#page=1"
+    },
+    "woman-supervisor": {
+      "cycle": "RSSB Woman Supervisor 2026 (open market)",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1767701401.pdf#page=20",
+      "papers": [
+        [
+          "Open-market recruitment",
+          150,
+          200,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer.",
+      "topics": "Languages, reasoning, general knowledge, managerial ability, nutrition, health, and early childhood care."
+    },
+    "librarian": {
+      "cycle": "RSSB Librarian Grade III 2024 recruitment (exam held 2025)",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1733998356.pdf#page=18",
+      "papers": [
+        [
+          "Papers I and II (each)",
+          100,
+          200,
+          120
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer.",
+      "topics": "Paper I covers general knowledge and educational psychology; Paper II covers library science."
+    },
+    "stenographer": {
+      "cycle": "RSSB Stenographer / Personal Assistant Grade II 2024",
+      "source": "https://rsmssb.rajasthan.gov.in/Static/files/FullAdv._Steno_PersnlAssitGrade_II%20_2024_26022024.pdf#page=16",
+      "papers": [
+        [
+          "Phase I Papers I and II (each)",
+          150,
+          100,
+          180
+        ]
+      ],
+      "penalty": "No negative marking in Phase I. The Phase II shorthand and typing skill tests are separate.",
+      "topics": "Paper I covers general knowledge and everyday science; Paper II covers Hindi and English."
+    },
+    "ldc": {
+      "cycle": "RSSB Clerk Grade II / Junior Assistant 2026",
+      "source": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1768228435.pdf#page=24",
+      "papers": [
+        [
+          "Phase I Papers I and II (each)",
+          150,
+          100,
+          180
+        ]
+      ],
+      "penalty": "One-third of the question’s marks per wrong answer. Phase II typing tests are separate.",
+      "topics": "Paper I covers GK, everyday science and mathematics; Paper II covers Hindi and English."
+    }
+  };
+
+  function formatRajasthanScheme(scheme) {
+    return scheme.papers.map(([name, count, marks, minutes]) =>
+      `${name}: ${count} questions • ${minutes} min • ${marks} marks`
+    ).join(' | ');
+  }
+
+  function renderRajasthanScheme(exam) {
+    const scheme = rajasthanExamFormats[exam.slug];
+    if (!scheme) return '';
+    const refs = [[scheme.source, 'Official syllabus / scheme'], [scheme.amendment, 'Official amendment'],
+      [scheme.extraSource, 'Geography scheme'], [scheme.paperSource, 'Official Geography question paper']];
+    const links = refs.filter(([url]) => url).map(([url, title]) =>
+      `<a href="${escapeCardText(url)}" class="font-semibold text-indigo-700 underline">${title}</a>`
+    ).join(' · ');
+    return `          <div class="feature-card col-span-full" data-rajasthan-scheme>
+            <h3>Official exam format: ${escapeCardText(scheme.cycle)}</h3>
+            <p class="template-meta">${escapeCardText(formatRajasthanScheme(scheme))}</p>
+            <p>${escapeCardText(scheme.penalty)}</p>
+            ${scheme.note ? `<p>${escapeCardText(scheme.note)}</p>\n            ` : ''}<p>${links}</p>
+          </div>`;
+  }
+
+  function renderRajasthanPaperCard(exam, { number }, href, { actual, discoverable = false } = {}) {
+    const scheme = rajasthanExamFormats[exam.slug];
+    const title = escapeCardText(`${exam.title} Mock Test ${number}`);
+    const description = escapeCardText(scheme.topics);
+    const fields = actual && `${actual.questions} questions • ${actual.minutes} min • ${actual.marks} marks`;
+    const scoring = actual && Number.isFinite(actual.deduction)
+      ? (actual.deduction === 0 ? 'No deduction for a wrong answer' : `−${actual.deduction} mark${actual.deduction === 1 ? '' : 's'} per wrong answer`) : '';
+    return `          <article class="feature-card" data-paper-number="${number}">
+            <p class="template-badge">Mock Test ${number}</p>
+            <h3 class="mt-3">${title}</h3>
+            <p class="mock-paper-description">${description}</p>
+            <p class="template-meta">${fields ? `Mock format: ${fields}${scoring ? ` • ${scoring}` : ''}` : `Official reference: ${escapeCardText(formatRajasthanScheme(scheme))}`}</p>
+            <div class="template-actions mt-4"><a href="${escapeCardText(href)}"${discoverable ? '' : ' rel="nofollow"'} class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a></div>
+          </article>`;
+  }
+
   function examHubSeo(exam) {
     const heading = `${exam.title} Mock Tests`;
-    const profile = overviewByExam[exam.slug] ?? exam.description;
+    const profile = rajasthanExamFormats[exam.slug]?.topics ?? overviewByExam[exam.slug] ?? exam.description;
     return {
       heading,
       title: `${heading} | ToolShala`,
-      description: `${profile} See question counts and time limits, then choose a published mock test.`
+      description: rajasthanExamFormats[exam.slug]
+        ? `${exam.title} mock tests, syllabus, and official paper format. ${profile}`
+        : `${profile} See question counts and time limits, then choose a published mock test.`
     };
   }
 
@@ -279,5 +516,5 @@ window.mockTestData = (() => {
           </article>`;
   }
 
-  return { exams, categories, numberedPapers, renderNumberedPaperCard, examHubSeo };
+  return { exams, categories, numberedPapers, renderNumberedPaperCard, examHubSeo, rajasthanExamFormats, renderRajasthanScheme, renderRajasthanPaperCard };
 })();

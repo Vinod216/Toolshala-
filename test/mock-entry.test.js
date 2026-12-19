@@ -96,7 +96,7 @@ test('dynamic category links stay under the GitHub Pages project folder', () => 
 });
 
 test('the Rajasthan renderer does not overwrite the build-verified paper list', () => {
-  const mockList = { innerHTML: '<p>Only published papers</p>' };
+  const mockList = { innerHTML: '<p>Verified published details</p>', querySelector: selector => selector === '[data-rajasthan-scheme]' ? {} : null };
   const document = {
     body: { getAttribute: key => key === 'data-rajasthan-exam' ? 'jail-prahari' : null },
     getElementById: id => id === 'rajasthan-exam-mocks' ? mockList : undefined
@@ -104,7 +104,7 @@ test('the Rajasthan renderer does not overwrite the build-verified paper list', 
   const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams });
   vm.runInContext(read('data/mock-test-categories.js'), context);
   vm.runInContext(read('mock-test-data-renderer.js'), context);
-  assert.equal(mockList.innerHTML, '<p>Only published papers</p>');
+  assert.equal(mockList.innerHTML, '<p>Verified published details</p>');
 });
 
 test('homepage restores the original hero, full sections and FAQs without standalone home assets', () => {
@@ -156,4 +156,20 @@ test('branch-based GitHub Pages renders ten future links on a generated exam hub
   assert.match(cards, /SSC CGL Mock Test 10/);
 
   assert.match(cards, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl-mock-test-10\.html"/);
+});
+
+test('stale Rajasthan HTML receives descriptions, source and ten links without rewriting the heading', () => {
+  const grid = { innerHTML: '<article><h3>SI Mock Test 1</h3></article>', querySelector: () => null };
+  const document = {
+    body: { getAttribute: key => key === 'data-rajasthan-exam' ? 'sub-inspector' : null },
+    currentScript: { src: 'https://example.github.io/Toolshala-/mock-test-data-renderer.js' },
+    getElementById: id => id === 'rajasthan-exam-mocks' ? grid : null
+  };
+  const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams, URL });
+  vm.runInContext(read('data/mock-test-categories.js'), context);
+  vm.runInContext(read('mock-test-data-renderer.js'), context);
+  assert.equal([...grid.innerHTML.matchAll(/class="mock-paper-description"/g)].length, 10);
+  assert.match(grid.innerHTML, /100 questions • 120 min • 200 marks/);
+  assert.match(grid.innerHTML, /https:\/\/rpsc\.rajasthan\.gov\.in/);
+  assert.match(grid.innerHTML, /href="\/Toolshala-\/mock-test\/rajasthan-govt-exams\/sub-inspector-mock-test-4\.html"/);
 });

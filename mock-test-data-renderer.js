@@ -359,23 +359,45 @@
     }
   }
 
-  // Authored Rajasthan pages already include their own static paper cards.
+  // Recovery for an older Pages HTML artifact paired with the current scripts.
+  // New deployments already include the official reference and actual mock rows.
+  function restoreRajasthanGrid(exam, grid) {
+    if (!grid || grid.querySelector?.('[data-rajasthan-scheme]')) return;
+    const cards = data.numberedPapers(exam).map(paper =>
+      data.renderRajasthanPaperCard(exam, paper, toSitePath(paper.path))
+    ).join('');
+    grid.innerHTML = data.renderRajasthanScheme(exam) + cards;
+  }
+  const authoredRajasthan = data.exams[document.body.getAttribute('data-rajasthan-exam')];
+  if (authoredRajasthan && data.rajasthanExamFormats?.[authoredRajasthan.slug]) {
+    restoreRajasthanGrid(authoredRajasthan, document.getElementById('rajasthan-exam-mocks'));
+  }
 
   const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
   const staticExamSlug = document.body?.dataset?.mockExam;
   const examSlug = staticExamSlug || queryExamSlug;
   // A branch-based GitHub Pages deployment serves the source HTML without
   // running the build. Populate its generated hubs with the same fixed slots.
-  if (examPage && examSlug && data.exams[examSlug] && !document.getElementById('numbered-exam-mocks')) {
+  const generatedGrid = document.getElementById('numbered-exam-mocks');
+  if (examPage && examSlug && data.exams[examSlug]) {
     const exam = data.exams[examSlug];
-    const cards = data.numberedPapers(exam).map(paper =>
-      data.renderNumberedPaperCard(exam, paper, toSitePath(paper.path), { configuredFormat: true })
-    ).join('');
+    const isRajasthan = data.rajasthanExamFormats?.[exam.slug];
+    if (generatedGrid) {
+      if (isRajasthan && !generatedGrid.querySelector?.('[data-rajasthan-scheme]')) {
+        restoreRajasthanGrid(exam, generatedGrid.querySelector?.('.grid'));
+      }
+    } else {
+      const cards = isRajasthan
+        ? data.renderRajasthanScheme(exam) + data.numberedPapers(exam).map(paper =>
+          data.renderRajasthanPaperCard(exam, paper, toSitePath(paper.path))).join('')
+        : data.numberedPapers(exam).map(paper =>
+          data.renderNumberedPaperCard(exam, paper, toSitePath(paper.path), { configuredFormat: true })).join('');
     examPage.insertAdjacentHTML('afterend', `
       <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
         <div class="section-head"><h2 id="numbered-exam-mocks-title">Mock tests and practice sets</h2><p>Choose a test from 1 to 10. Papers that are not yet published may not open.</p></div>
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
       </section>`);
+    }
   }
   if (examPage && examSlug && !staticExamSlug) {
     const exam = data.exams[examSlug];

@@ -14,7 +14,7 @@ const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname.slice(1) || 'index.html'));
 const { window } = vm.createContext({ window: {} });
 vm.runInNewContext(read('data/mock-test-categories.js'), { window });
-const { categories, exams, numberedPapers, renderNumberedPaperCard, examHubSeo } = window.mockTestData;
+const { categories, exams, numberedPapers, renderNumberedPaperCard, examHubSeo, rajasthanExamFormats, renderRajasthanScheme, renderRajasthanPaperCard } = window.mockTestData;
 
 function link(file, title) {
   if (!routes.has(file)) throw new Error(`Missing directory target: ${file}`);
@@ -27,24 +27,59 @@ function fill(html, id, content) {
   return html.replace(pattern, (_, open) => open + content);
 }
 
-// Regenerate only the marked Rajasthan grids. Checked-in cards also work on
-// Pages when the repository is published directly, without this build step.
+// Treat the published mock runner configuration as the source of mock counts,
+// timing and scoring. Do not execute the paper script or use stale SEO copy.
+function loadRajasthanMockFormat(paperPath) {
+  const file = path.join(root, paperPath.slice(1));
+  if (!fs.existsSync(file)) return undefined;
+  const json = fs.readFileSync(file, 'utf8').match(/^[ \t]*const testConfig\s*=\s*(\{[^\r\n]+\});[ \t]*$/m)?.[1];
+  if (!json) return undefined;
+  try {
+    const config = JSON.parse(json);
+    if (!Array.isArray(config.sections)) return undefined;
+    const questions = config.sections.reduce((n, section) => n + (section.questions?.length ?? 0), 0);
+    const minutes = config.durationMinutes;
+    const marks = config.totalMarks;
+    if (![questions, minutes, marks].every(value => Number.isFinite(value) && value > 0)) return undefined;
+    return { questions, minutes, marks, deduction: config.negativeMarksPerWrong };
+  } catch {
+    return undefined;
+  }
+}
+
 const rajasthanCardBlock = /(<!-- rajasthan-cards:start -->)[\s\S]*?(<!-- rajasthan-cards:end -->)/;
+const rajasthanAuthoredGrid = /(<div id="rajasthan-exam-mocks"[^>]*>)[\s\S]*?(\n        <\/div>\s*\n      <\/section>)/;
+const rajasthanGeneratedGrid = /(<article id="mock-exam-page"[^>]*>[\s\S]*?<\/article>)/;
 
 function renderRajasthanCards(html, exam) {
-  const cards = numberedPapers(exam).map(paper =>
-    renderNumberedPaperCard(exam, paper, './' + paper.path.split('/').at(-1), { discoverable: routes.has(paper.path.slice(1)) })
-  ).join('\n');
-  return html.replace(rajasthanCardBlock, (_, start, end) => `${start}\n${cards}\n          ${end}`);
+  const cards = [renderRajasthanScheme(exam), ...numberedPapers(exam).map(paper =>
+    renderRajasthanPaperCard(exam, paper, './' + paper.path.split('/').at(-1), {
+      discoverable: routes.has(paper.path.slice(1)),
+      actual: loadRajasthanMockFormat(paper.path)
+    })
+  )].join('\n');
+  if (rajasthanCardBlock.test(html)) {
+    return html.replace(rajasthanCardBlock, (_, start, end) => `${start}\n${cards}\n          ${end}`);
+  }
+  const block = `          <!-- rajasthan-cards:start -->\n${cards}\n          <!-- rajasthan-cards:end -->`;
+  if (rajasthanAuthoredGrid.test(html)) {
+    return html.replace(rajasthanAuthoredGrid, (_, open, close) => `${open}\n${block}${close}`);
+  }
+  return html.replace(rajasthanGeneratedGrid, (_, article) => `${article}
+      <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
+        <div class="section-head"><h2 id="numbered-exam-mocks-title">Mock tests and practice sets</h2><p>Choose a test from 1 to 10. Papers that are not yet published may not open.</p></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+${block}
+        </div>
+      </section>`);
 }
 
 function syncRajasthanCards() {
   for (const exam of Object.values(exams)) {
-    if (exam.categorySlug !== 'rajasthan-govt-exams') continue;
+    if (!rajasthanExamFormats[exam.slug]) continue;
     const file = exam.ctaLink.slice(1);
     const html = read(file);
-    if (!rajasthanCardBlock.test(html)) continue;
-    const updated = renderRajasthanCards(html, exam);
+    const updated = renderHub(html, file);
     if (updated !== html) fs.writeFileSync(path.join(root, file), updated);
   }
 }
@@ -66,7 +101,7 @@ function renderHub(html, file) {
   const [, kind, key] = match;
   const exam = exams[key];
   if (!exam || exam.ctaLink !== '/' + file) return html;
-  if (kind === 'rajasthan' && rajasthanCardBlock.test(html)) return renderRajasthanCards(html, exam);
+  if (kind === 'rajasthan' && rajasthanExamFormats[key]) return renderRajasthanCards(html, exam);
   const generated = html.includes('id="mock-exam-page"');
   const cards = numberedPapers(exam).map(paper =>
     renderNumberedPaperCard(exam, paper, paper.path, {
@@ -82,6 +117,13 @@ function renderHub(html, file) {
     html = html.replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*/gi,
       (_, open) => open + escape(title));
     html = html.replace(/(<h1 id="exam-title"[^>]*>)[^<]*/i, (_, open) => open + escape(heading));
+    if (rajasthanExamFormats[key]) {
+      const scheme = rajasthanExamFormats[key];
+      html = html.replace(/(<p id="exam-meta"[^>]*>)[^<]*/i, (_, open) => open + escape(scheme.cycle));
+      html = html.replace(/(<p id="exam-description"[^>]*>)[^<]*/i, (_, open) => open + escape(scheme.topics));
+      html = html.replace(/^[ \t]*<p class="mt-4 text-slate-600">[^<]*<\/p>\r?\n/im, '');
+      return renderRajasthanCards(html, exam);
+    }
     if (html.includes('id="numbered-exam-mocks"')) return html;
     return html.replace(/(<article id="mock-exam-page"[^>]*>[\s\S]*?<\/article>)/, (_, article) => `${article}
       <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">

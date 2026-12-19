@@ -189,3 +189,46 @@ test('every exam hub links its ten slots; only real papers appear in the sitemap
     assert.deepEqual([...new Set(references)].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], slug);
   }
 });
+
+test('all Rajasthan cards carry sourced formats in source HTML and match every published runner', t => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-rajasthan-formats-'));
+  t.after(() => fs.rmSync(output, { recursive: true, force: true }));
+  build(output, { pages: true });
+  const src = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const context = vm.createContext({ window: {} });
+  vm.runInContext(src('data/mock-test-categories.js'), context);
+  const { exams, categories, numberedPapers, rajasthanExamFormats } = context.window.mockTestData;
+  const raj = categories.find(category => category.slug === 'rajasthan-govt-exams').exams;
+  assert.equal(raj.length, 13);
+  let matchedRunners = 0;
+  for (const slug of raj) {
+    const exam = exams[slug];
+    const official = rajasthanExamFormats[slug];
+    const file = exam.ctaLink.slice(1);
+    for (const html of [src(file), fs.readFileSync(path.join(output, file), 'utf8')]) {
+      assert.match(html, /data-rajasthan-scheme/);
+      assert.ok(html.includes(official.source), slug);
+      assert.equal([...html.matchAll(/data-paper-number=/g)].length, 10, slug);
+      for (const paper of numberedPapers(exam)) {
+        const pattern = new RegExp(`<article[^>]*data-paper-number="${paper.number}">([\\s\\S]*?)<\\/article>`);
+        const card = html.match(pattern)?.[1];
+        assert.ok(card && card.includes(paper.path.split('/').at(-1)), paper.path);
+        assert.match(card, /mock-paper-description/);
+        const runnerUrl = new URL('../' + paper.path.slice(1), import.meta.url);
+        if (fs.existsSync(runnerUrl)) {
+          const config = JSON.parse(fs.readFileSync(runnerUrl, 'utf8').match(/^\s*const testConfig = (.*);$/m)[1]);
+          const actual = config.sections.reduce((total, section) => total + section.questions.length, 0);
+          assert.ok(card.includes(`Mock format: ${actual} questions • ${config.durationMinutes} min • ${config.totalMarks} marks`), paper.path);
+          if (slug === 'jail-prahari') assert.match(card, /−1 mark per wrong answer/);
+          matchedRunners++;
+        } else assert.match(card, /Official reference:/, paper.path);
+      }
+    }
+  }
+  assert.ok(matchedRunners >= 140);
+  const cet = src('mock-test/rajasthan-govt-exams/cet-12th.html');
+  assert.match(cet, /Senior Secondary: 150 questions • 180 min • 300 marks/);
+  assert.match(cet, /Mock format: 120 questions • 150 min • 240 marks/);
+  assert.match(src('mock-test/rajasthan-govt-exams/lab-assistant.html'), /College Education Geography: 150 questions • 180 min • 300 marks/);
+  assert.match(src('mock-test/rajasthan-govt-exams/woman-supervisor.html'), /150 questions • 180 min • 200 marks/);
+});
