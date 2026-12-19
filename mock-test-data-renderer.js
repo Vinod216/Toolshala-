@@ -338,8 +338,8 @@
     const exam = data.exams[teachingExamSlug];
     if (!exam) return;
 
-    // The old 3rd Grade set 10 was a second copy of set 8.
-    const testCount = teachingExamSlug === '3rd-grade' ? 9 : 10;
+    const papers = data.numberedPapers(exam);
+    const testCount = papers.length;
     const teachingSeo = ['bstc', 'ptet'].includes(teachingExamSlug)
       ? { title: document.title, description: document.querySelector('meta[name="description"]').content }
       : teachingExamSlug === 'reet'
@@ -404,248 +404,8 @@
       : `${exam.title} practice pack includes ${testCount} mock tests with ${exam.questionsCount || 50} questions each and ${exam.duration || '60 min'} duration.`;
 
     if (mockList) {
-      mockList.innerHTML = Array.from({ length: testCount }, (_, index) => {
-        const testNumber = index + 1;
-        const customCtaLink = teachingExamSlug === '3rd-grade' && testNumber === 1
-          ? './3rd-grade-mock-test-1.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 1
-          ? './1st-grade-mock-test-1.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 2
-          ? './1st-grade-mock-test-2.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 3
-          ? './1st-grade-mock-test-3.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 4
-          ? './1st-grade-mock-test-4.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 5
-          ? './1st-grade-mock-test-5.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 6
-          ? './1st-grade-mock-test-6.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 7
-          ? './1st-grade-mock-test-7.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 8
-          ? './1st-grade-mock-test-8.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 9
-          ? './1st-grade-mock-test-9.html'
-          : teachingExamSlug === '1st-grade' && testNumber === 10
-          ? './1st-grade-mock-test-10.html'
-          : teachingExamSlug === 'kvs' && testNumber === 1
-          ? './kvs-prt-mock-test-1.html'
-          : teachingExamSlug === 'kvs' && testNumber === 2
-          ? './kvs-prt-mock-test-2.html'
-          : teachingExamSlug === 'kvs' && testNumber === 3
-          ? './kvs-prt-mock-test-3.html'
-          : teachingExamSlug === 'kvs' && testNumber === 4
-          ? './kvs-prt-mock-test-4.html'
-          : teachingExamSlug === 'kvs' && testNumber === 5
-          ? './kvs-prt-mock-test-5.html'
-          : teachingExamSlug === 'kvs' && testNumber === 6
-          ? './kvs-prt-mock-test-6.html'
-          : teachingExamSlug === 'kvs' && testNumber === 7
-          ? './kvs-prt-mock-test-7.html'
-          : teachingExamSlug === 'kvs' && testNumber === 8
-          ? './kvs-prt-mock-test-8.html'
-          : teachingExamSlug === 'kvs' && testNumber === 9
-          ? './kvs-prt-mock-test-9.html'
-          : teachingExamSlug === 'kvs' && testNumber === 10
-          ? './kvs-prt-mock-test-10.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 1
-          ? './ugc-net-mock-test-1.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 2
-          ? './ugc-net-mock-test-2.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 3
-          ? './ugc-net-mock-test-3.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 4
-          ? './ugc-net-mock-test-4.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 5
-          ? './ugc-net-mock-test-5.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 6
-          ? './ugc-net-mock-test-6.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 7
-          ? './ugc-net-mock-test-7.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 8
-          ? './ugc-net-mock-test-8.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 9
-          ? './ugc-net-mock-test-9.html'
-          : teachingExamSlug === 'ugc-net' && testNumber === 10
-          ? './ugc-net-mock-test-10.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 1
-          ? './dsssb-prt-mock-test-1.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 2
-          ? './dsssb-prt-mock-test-2.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 3
-          ? './dsssb-prt-mock-test-3.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 4
-          ? './dsssb-prt-mock-test-4.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 5
-          ? './dsssb-prt-mock-test-5.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 6
-          ? './dsssb-prt-mock-test-6.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 7
-          ? './dsssb-prt-mock-test-7.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 8
-          ? './dsssb-prt-mock-test-8.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 9
-          ? './dsssb-prt-mock-test-9.html'
-          : teachingExamSlug === 'dsssb' && testNumber === 10
-          ? './dsssb-prt-mock-test-10.html'
-          : teachingExamSlug === 'pti' && testNumber === 1
-          ? './pti-mock-test-1.html'
-          : teachingExamSlug === 'pti' && testNumber === 2
-          ? './pti-mock-test-2.html'
-          : teachingExamSlug === 'pti' && testNumber === 3
-          ? './pti-mock-test-3.html'
-          : teachingExamSlug === 'pti' && testNumber === 4
-          ? './pti-mock-test-4.html'
-          : teachingExamSlug === 'pti' && testNumber === 5
-          ? './pti-mock-test-5.html'
-          : teachingExamSlug === 'pti' && testNumber === 6
-          ? './pti-mock-test-6.html'
-          : teachingExamSlug === 'pti' && testNumber === 7
-          ? './pti-mock-test-7.html'
-          : teachingExamSlug === 'pti' && testNumber === 8
-          ? './pti-mock-test-8.html'
-          : teachingExamSlug === 'pti' && testNumber === 9
-          ? './pti-mock-test-9.html'
-          : teachingExamSlug === 'pti' && testNumber === 10
-          ? './pti-mock-test-10.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 1
-          ? './assistant-professor-mock-test-1.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 2
-          ? './assistant-professor-mock-test-2.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 3
-          ? './assistant-professor-mock-test-3.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 4
-          ? './assistant-professor-mock-test-4.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 5
-          ? './assistant-professor-mock-test-5.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 6
-          ? './assistant-professor-mock-test-6.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 7
-          ? './assistant-professor-mock-test-7.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 8
-          ? './assistant-professor-mock-test-8.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 9
-          ? './assistant-professor-mock-test-9.html'
-          : teachingExamSlug === 'assistant-professor' && testNumber === 10
-          ? './assistant-professor-mock-test-10.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 1
-          ? './2nd-grade-mock-test-1.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 2
-          ? './2nd-grade-mock-test-2.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 3
-          ? './2nd-grade-mock-test-3.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 4
-          ? './2nd-grade-mock-test-4.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 5
-          ? './2nd-grade-mock-test-5.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 6
-          ? './2nd-grade-mock-test-6.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 7
-          ? './2nd-grade-mock-test-7.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 8
-          ? './2nd-grade-mock-test-8.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 9
-          ? './2nd-grade-mock-test-9.html'
-          : teachingExamSlug === '2nd-grade' && testNumber === 10
-          ? './2nd-grade-mock-test-10.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 2
-          ? './3rd-grade-mock-test-2.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 3
-          ? './3rd-grade-mock-test-3.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 4
-          ? './3rd-grade-mock-test-4.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 5
-          ? './3rd-grade-mock-test-5.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 6
-          ? './3rd-grade-mock-test-6.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 7
-          ? './3rd-grade-mock-test-7.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 8
-          ? './3rd-grade-mock-test-8.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 9
-          ? './3rd-grade-mock-test-9.html'
-          : teachingExamSlug === 'ptet' && testNumber === 1
-          ? './ptet-mock-test-1.html'
-          : teachingExamSlug === 'ptet' && testNumber === 2
-          ? './ptet-mock-test-2.html'
-          : teachingExamSlug === 'ptet' && testNumber === 3
-          ? './ptet-mock-test-3.html'
-          : teachingExamSlug === 'ptet' && testNumber === 4
-          ? './ptet-mock-test-4.html'
-          : teachingExamSlug === 'ptet' && testNumber === 5
-          ? './ptet-mock-test-5.html'
-          : teachingExamSlug === 'ptet' && testNumber === 6
-          ? './ptet-mock-test-6.html'
-          : teachingExamSlug === 'ptet' && testNumber === 7
-          ? './ptet-mock-test-7.html'
-          : teachingExamSlug === 'ptet' && testNumber === 8
-          ? './ptet-mock-test-8.html'
-          : teachingExamSlug === 'ptet' && testNumber === 9
-          ? './ptet-mock-test-9.html'
-          : teachingExamSlug === 'ptet' && testNumber === 10
-          ? './ptet-mock-test-10.html'
-          : teachingExamSlug === 'ctet' && testNumber === 1
-          ? './ctet-mock-test-1.html'
-          : teachingExamSlug === 'ctet' && testNumber === 2
-          ? './ctet-mock-test-2.html'
-          : teachingExamSlug === 'ctet' && testNumber === 3
-          ? './ctet-mock-test-3.html'
-          : teachingExamSlug === 'ctet' && testNumber === 4
-          ? './ctet-mock-test-4.html'
-          : teachingExamSlug === 'ctet' && testNumber === 5
-          ? './ctet-mock-test-5.html'
-          : teachingExamSlug === 'ctet' && testNumber === 7
-          ? './ctet-mock-test-7.html'
-          : teachingExamSlug === 'ctet' && testNumber === 8
-          ? './ctet-mock-test-8.html'
-          : teachingExamSlug === 'ctet' && testNumber === 9
-          ? './ctet-mock-test-9.html'
-          : teachingExamSlug === 'ctet' && testNumber === 10
-          ? './ctet-mock-test-10.html'
-          : teachingExamSlug === 'ctet' && testNumber === 6
-          ? './ctet-mock-test-6.html'
-          : teachingExamSlug === 'reet' && testNumber === 1
-          ? './reet-mock-test-1.html'
-          : teachingExamSlug === 'reet' && testNumber === 2
-          ? './reet-mock-test-2.html'
-          : teachingExamSlug === 'reet' && testNumber === 3
-          ? './reet-mock-test-3.html'
-          : teachingExamSlug === 'reet' && testNumber === 4
-          ? './reet-mock-test-4.html'
-          : teachingExamSlug === 'reet' && testNumber === 5
-          ? './reet-mock-test-5.html'
-          : teachingExamSlug === 'reet' && testNumber === 6
-          ? './reet-mock-test-6.html'
-          : teachingExamSlug === 'reet' && testNumber === 7
-          ? './reet-mock-test-7.html'
-          : teachingExamSlug === 'reet' && testNumber === 8
-          ? './reet-mock-test-8.html'
-          : teachingExamSlug === 'reet' && testNumber === 9
-          ? './reet-mock-test-9.html'
-          : teachingExamSlug === 'reet' && testNumber === 10
-          ? './reet-mock-test-10.html'
-          : teachingExamSlug === 'bstc' && testNumber === 1
-          ? './bstc-mock-test-1.html'
-          : teachingExamSlug === 'bstc' && testNumber === 2
-            ? './bstc-mock-test-2.html'
-            : teachingExamSlug === 'bstc' && testNumber === 3
-              ? './bstc-mock-test-3.html'
-              : teachingExamSlug === 'bstc' && testNumber === 4
-                ? './bstc-mock-test-4.html'
-                : teachingExamSlug === 'bstc' && testNumber === 5
-                   ? './bstc-mock-test-5.html'
-                   : teachingExamSlug === 'bstc' && testNumber === 6
-                      ? './bstc-mock-test-6.html'
-                      : teachingExamSlug === 'bstc' && testNumber === 7
-                          ? './bstc-mock-test-7.html'
-                      : teachingExamSlug === 'bstc' && testNumber === 8
-                            ? './bstc-mock-test-8.html'
-                            : teachingExamSlug === 'bstc' && testNumber === 9
-                              ? './bstc-mock-test-9.html'
-                                : teachingExamSlug === 'bstc' && testNumber === 10
-                                 ? './bstc-mock-test-10.html'
-              : null;
-        if (!customCtaLink) return '';
+      mockList.innerHTML = papers.map(({ number: testNumber, path }) => {
+        const customCtaLink = toSitePath(path);
         return cardForExam({
           ...exam,
           ...(teachingExamSlug === '3rd-grade' || teachingExamSlug === 'ctet'
@@ -668,7 +428,7 @@
                     : teachingExamSlug === '2nd-grade'
                       ? `2nd Grade Paper-I Mock Test ${testNumber} with 100 questions and a 120-minute timer for Rajasthan GK, current affairs, India/world GK, and educational psychology practice.`
                       : teachingExamSlug === '3rd-grade'
-                      ? thirdGradeMockDescriptions[testNumber]
+                      ? (thirdGradeMockDescriptions[testNumber] || `Practice set ${testNumber} for ${exam.title}.`)
                       : teachingExamSlug === 'kvs'
                         ? `KVS PRT Tier-1 Mock Test ${testNumber} with 100 questions (300 marks) and a 120-minute timer covering General Reasoning, Numeric Ability, Computer Literacy, GK, English, and Hindi.`
                         : teachingExamSlug === 'ugc-net'
@@ -678,17 +438,29 @@
                             : teachingExamSlug === 'assistant-professor'
                               ? `RPSC Assistant Professor Paper-III Mock Test ${testNumber} with 100 questions (50 marks) and a 120-minute timer covering General Studies of Rajasthan (History, Art & Culture, Geography, Polity, Economy & Current Affairs).`
                         : `Mock Test ${testNumber} for ${exam.title} with exam-pattern questions and balanced difficulty coverage.`
-        });
+        }, 'Attempt Test');
       }).join('');
     }
   }
 
-  // Rajasthan hubs render their actual published papers at build time.
-  // Do not synthesize numbered links or replace the page's authored SEO metadata.
+  // Authored Rajasthan pages already include their own static paper cards.
 
   const queryExamSlug = new URLSearchParams(window.location.search).get('exam');
   const staticExamSlug = document.body?.dataset?.mockExam;
   const examSlug = staticExamSlug || queryExamSlug;
+  // A branch-based GitHub Pages deployment serves the source HTML without
+  // running the build. Populate its generated hubs with the same fixed slots.
+  if (examPage && examSlug && data.exams[examSlug] && !document.getElementById('numbered-exam-mocks')) {
+    const exam = data.exams[examSlug];
+    const cards = data.numberedPapers(exam).map(({ number, path }) =>
+      `<article class="feature-card" data-paper-number="${number}"><h3>Mock Test ${number}</h3><div class="template-actions mt-4"><a href="${toSitePath(path)}" class="btn-primary" aria-label="Attempt Mock Test ${number}">Attempt Test</a></div></article>`
+    ).join('');
+    examPage.insertAdjacentHTML('afterend', `
+      <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
+        <div class="section-head"><h2 id="numbered-exam-mocks-title">Mock tests and practice sets</h2><p>Choose a test from 1 to 10. Papers that are not yet published may not open.</p></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
+      </section>`);
+  }
   if (examPage && examSlug && !staticExamSlug) {
     const exam = data.exams[examSlug];
     if (!exam) return;

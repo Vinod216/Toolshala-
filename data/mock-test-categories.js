@@ -170,5 +170,14 @@ window.mockTestData = (() => {
     exam.ctaLink = `/mock-test/${category.slug}/${exam.slug}.html`;
   }
 
-  return { exams, categories };
+  // Existing KVS and DSSSB PRT files include the role in their filenames.
+  function numberedPapers(exam) {
+    const stem = exam.ctaLink.replace(/\.html$/, '') + (['kvs', 'dsssb'].includes(exam.slug) ? '-prt' : '');
+    return Array.from({ length: 10 }, (_, i) => ({
+      number: i + 1,
+      path: stem + '-mock-test-' + (i + 1) + '.html'
+    }));
+  }
+
+  return { exams, categories, numberedPapers };
 })();
