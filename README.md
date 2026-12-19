@@ -149,10 +149,13 @@ ToolShala now includes a scalable SEO guide architecture without full article bo
 ### Routing Strategy
 
 - Listing page: `guides.html`
-- Preferred detail URLs: `/guides/<slug>.html`, `/tools/<id>.html`, and `/mock-test/exams/<slug>.html`.
+- Preferred detail URLs: `/guides/<slug>.html`, `/tools/<id>.html`, and `/mock-test/<category-slug>/<exam-slug>.html`.
 - Legacy query links still render and point to their matching static canonical. The sitemap lists actual static HTML files, not the legacy query routes.
 
-After updating the registries, run `node scripts/prerender-seo.mjs` followed by `npm run sitemap` and commit the generated files.
+- An exam can appear in several category listings, but its primary category in `data/mock-test-categories.js` determines its one canonical URL. Keep the existing Teaching Exams and Rajasthan Govt Exams URLs stable.
+- The old shared `/mock-test/exams/<slug>.html` URLs redirect to the primary category page: Netlify serves 301s and the GitHub Pages build supplies static forwarding pages outside the sitemap. Do not add content under the old path.
+
+After updating the registries, run `node scripts/prerender-seo.mjs` (or use `--exams-only` for just exam hubs) followed by `npm run sitemap` and commit the generated files. Hand-edited category hubs without the generated-file marker are preserved.
 
 ### Listing and Related Logic
 

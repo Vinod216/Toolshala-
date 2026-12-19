@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://toolshala.in';
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
-const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\"', '&quot;');
 const withoutExtension = file => file.replace(/\.html$/, '');
 const sitePath = file => file === 'index.html' ? '/' : '/' + file;
 const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
@@ -40,7 +40,7 @@ function renderHub(html, file) {
     return fill(html, 'category-exam-sections', links.join('\n'));
   }
   const match = html.match(/<body [^>]*data-(mock|rajasthan)-exam="([^"]+)"/);
-  if (!match || file.startsWith('mock-test/exams/')) return html;
+  if (!match || html.includes('id="mock-exam-page"')) return html;
   const [, kind, key] = match;
   const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
   const stem = withoutExtension(file) + (['kvs', 'dsssb'].includes(key) ? '-prt' : '') + '-mock-test-';
@@ -81,21 +81,19 @@ function redirects(legacy) {
   for (const [base, param, folder, fallback] of [
     ['guide', 'slug', 'guides/', 'guides.html'],
     ['tool', 'tool', 'tools/', 'tools.html'],
-    ['mock-test/exam', 'exam', 'mock-test/exams/', 'mock-test.html']
+    ['mock-test/exam', 'exam', null, 'mock-test.html']
   ]) {
     const targets = new Map();
     for (const file of routes) {
-      if (file.startsWith(folder)) targets.set(withoutExtension(file.slice(folder.length)), file);
+      if (folder && file.startsWith(folder)) targets.set(withoutExtension(file.slice(folder.length)), file);
     }
     if (param === 'exam') {
       for (const { slug, ctaLink } of Object.values(exams)) {
         const file = ctaLink.slice(1);
         const oldPath = '/mock-test/exams/' + slug + '.html';
         targets.set(slug, file);
-        if (oldPath !== ctaLink) {
-          redirect(oldPath, file);
-          redirect(withoutExtension(oldPath), file);
-        }
+        redirect(oldPath, file);
+        redirect(withoutExtension(oldPath), file);
       }
     }
     if (base === 'guide') {
@@ -125,7 +123,27 @@ function redirects(legacy) {
   return rules.join('\n') + '\n';
 }
 
-export function build(output) {
+// GitHub Pages does not process Netlify's _redirects file. Generate lightweight
+// forwards in its artifact only; they are not source pages or sitemap entries.
+function writePagesExamForwards(output) {
+  const folder = 'mock-test/exams';
+  fs.mkdirSync(path.join(output, folder), { recursive: true });
+  for (const { slug, ctaLink } of Object.values(exams)) {
+    const canonical = escape(origin + ctaLink);
+    const target = escape(path.posix.relative(folder, ctaLink.slice(1)));
+    fs.writeFileSync(path.join(output, folder, slug + '.html'),
+      `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <title>Exam page moved | ToolShala</title>
+  <link rel="canonical" href="${canonical}">
+  <meta http-equiv="refresh" content="0; url=${target}">
+</head><body><p>This exam page moved. <a href="${target}">Continue to the new page</a>.</p></body></html>
+`);
+  }
+}
+
+export function build(output, { pages = false } = {}) {
   fs.mkdirSync(output, { recursive: true });
   for (const file of fs.readdirSync(root)) {
     if (['data', 'guides', 'mock-test', 'tools', 'assets', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest'].includes(file)
@@ -140,8 +158,8 @@ export function build(output) {
   const search = [...tools, ...[...routes].filter(file => file.endsWith('-template.html')).map(file => [file, pageTitle(file)])];
   for (const category of categories) {
     search.push([`mock-test/${category.slug}.html`, category.title]);
-    for (const key of category.exams) search.push([exams[key].ctaLink.slice(1), exams[key].title + ' Mock Tests']);
   }
+  for (const exam of Object.values(exams)) search.push([exam.ctaLink.slice(1), exam.title + ' Mock Tests']);
   search.push(...guides);
   save('search-index.json', JSON.stringify(search.map(([file, title]) => [sitePath(file), title])));
   const legacy = {};
@@ -167,13 +185,14 @@ export function build(output) {
     }
     save(file, html);
   }
+  if (pages) writePagesExamForwards(output);
   return legacy;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const output = path.join(root, '_site');
   fs.rmSync(output, { recursive: true, force: true });
-  const legacy = build(output);
+  const legacy = build(output, { pages: process.argv.includes('--pages') || (process.env.GITHUB_ACTIONS === 'true' && !process.env.NETLIFY) });
   // Bundle only public ID lookups with the six legacy URL handlers.
   fs.writeFileSync(path.join(root, 'netlify/legacy-targets.js'), 'export default ' + JSON.stringify(legacy) + ';\n');
   console.log(`Prepared ${routes.size} canonical pages.`);

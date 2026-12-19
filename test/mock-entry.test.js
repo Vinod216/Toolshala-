@@ -59,7 +59,8 @@ test('exam search returns direct links and recovers from a miss', () => {
   assert.deepEqual(results('सीईटी'), results('cet'));
   assert.deepEqual(results('BSTC'), ['/mock-test/teaching-exams/bstc.html']);
   assert.deepEqual(results('Pre D.El.Ed'), results('BSTC'));
-  assert.deepEqual(results('librarian'), ['/mock-test/exams/librarian.html']);
+  assert.deepEqual(results('librarian'), ['/mock-test/rajasthan-govt-exams/librarian.html']);
+  assert.deepEqual(results('SSC CGL'), ['/mock-test/central-govt-exams/ssc-cgl.html']);
   assert.equal(filter('missing exam name').length, 0);
   assert.equal(grid.children.at(-1).hidden, false);
   assert.deepEqual(filter(''), original);

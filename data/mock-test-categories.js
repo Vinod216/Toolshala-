@@ -1,10 +1,4 @@
 window.mockTestData = (() => {
-  const dedicated = new Set(['cet-12th', 'cet-graduation', 'constable', 'patwar', 'ras', 'sub-inspector', 'vdo']);
-  const examPath = (slug, category) => {
-    const folder = category === 'Teaching Exams' ? 'teaching-exams'
-      : dedicated.has(slug) ? 'rajasthan-govt-exams' : 'exams';
-    return `/mock-test/${folder}/${slug}.html`;
-  };
   const createExam = (slug, title, category, difficulty = 'Intermediate', duration = 60, questions = 50) => ({
     slug,
     title,
@@ -14,8 +8,7 @@ window.mockTestData = (() => {
     difficulty,
     questionsCount: questions,
     duration: `${duration} min`,
-    ctaText: 'Start Mock Test',
-    ctaLink: examPath(slug, category)
+    ctaText: 'Explore Exam'
   });
 
   const exams = {
@@ -167,6 +160,15 @@ window.mockTestData = (() => {
     { slug: 'college-entrance-exams', title: 'College Entrance Exams', description: 'Exam practice for engineering and medical entrance pathways.', exams: ['jee-11','jee-12','neet-11','neet-12'] },
     { slug: 'miscellaneous-exams', title: 'Miscellaneous Exams', description: 'Additional topic-based and specialized exam practice tracks.', exams: ['state-judicial-services','ssc-je','rssb-je','rpsc-ae','reasoning','mathematics','general-hindi','general-english','computer-knowledge','history','geography','psychology','pedagogy','teaching-methods'] }
   ].map((category) => ({ ...category, featuredCount: category.exams.length, ctaText: 'Explore Category', ctaLink: `./mock-test/${category.slug}.html` }));
+
+  // Cross-listed tracks (e.g. RAS and DSSSB) keep their primary category URL.
+  const categoryByTitle = new Map(categories.map(category => [category.title, category]));
+  for (const exam of Object.values(exams)) {
+    const category = categoryByTitle.get(exam.category);
+    if (!category?.exams.includes(exam.slug)) throw new Error(`Missing primary category for ${exam.slug}`);
+    exam.categorySlug = category.slug;
+    exam.ctaLink = `/mock-test/${category.slug}/${exam.slug}.html`;
+  }
 
   return { exams, categories };
 })();

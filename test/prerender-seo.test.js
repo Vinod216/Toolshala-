@@ -41,12 +41,18 @@ test('generates raw, route-specific content and exactly one canonical for every 
   const reetHub = 'mock-test/teaching-exams/reet.html';
   fs.mkdirSync(path.dirname(path.join(cwd, reetHub)), { recursive: true });
   fs.copyFileSync(path.join(project, reetHub), path.join(cwd, reetHub));
+  const originalReetHub = fs.readFileSync(path.join(cwd, reetHub), 'utf8');
+  const example = 'mock-test/central-govt-exams/ssc-cgl';
+  fs.mkdirSync(path.dirname(path.join(cwd, example)), { recursive: true });
+  for (const suffix of ['-syllabus', '-mock-test-2', '-mock-test-10', '-extra']) {
+    fs.writeFileSync(path.join(cwd, example + suffix + '.html'), '<!doctype html>');
+  }
   const run = () => execFileSync(process.execPath, [generator], { cwd, encoding: 'utf8' });
   run();
 
-  const check = (file, title, preferred = file) => {
+  const check = (file, title) => {
     const html = fs.readFileSync(path.join(cwd, file), 'utf8');
-    const url = 'https://toolshala.in/' + preferred;
+    const url = 'https://toolshala.in/' + file;
     assert.deepEqual(canonical(html).map(([tag]) => tag), [`<link rel="canonical" href="${url}" />`], file);
     assert.doesNotMatch(html, /createElement\(\s*['"]link['"]\s*\)|Section Placeholder|FAQ placeholder|Guide Title|Guide excerpt appears here|Guide conclusion appears here|This guide route is metadata-ready|This exam module is being prepared/, file);
     assert.match(html, /<script>window.keepPrerenderScript = true;<\/script>/, file);
@@ -81,14 +87,22 @@ test('generates raw, route-specific content and exactly one canonical for every 
     assert.match(html, /data-tool-how-to><li>.+<\/li><\/ul>/);
   }
   for (const [key, exam] of Object.entries(window.mockTestData.exams)) {
-    const { html } = check('mock-test/exams/' + key + '.html', exam.title, key === 'reet' ? reetHub : undefined);
+    if (key === 'reet') continue;
+    const { html } = check(exam.ctaLink.slice(1), exam.title);
+    assert.ok(html.includes(`href="../${exam.categorySlug}.html"`));
     assert.ok(html.includes(escaped(exam.description)));
     assert.ok(html.includes(escaped(exam.practiceIntro)));
     assert.ok(html.includes(escaped(`${exam.questionsCount} questions • ${exam.duration}`)));
-    if (key === 'reet') assert.ok(html.includes(`href="/${reetHub}"`));
+    assert.ok(!html.includes(`href="${exam.ctaLink}"`), 'no self-link');
   }
 
-  const checkPaths = [...shells, 'guides/food-technologist-roadmap.html', 'tools/photo-to-text.html', 'mock-test/exams/reet.html'];
+  const ssc = fs.readFileSync(path.join(cwd, example + '.html'), 'utf8');
+  assert.match(ssc, /href="\.\/ssc-cgl-syllabus\.html"/);
+  assert.match(ssc, /href="\.\/ssc-cgl-mock-test-2\.html"[\s\S]+href="\.\/ssc-cgl-mock-test-10\.html"/);
+  assert.doesNotMatch(ssc, /ssc-cgl-extra|ssc-cgl-mock-test-1\.html/);
+  assert.equal(fs.readFileSync(path.join(cwd, reetHub), 'utf8'), originalReetHub);
+  assert.ok(!fs.existsSync(path.join(cwd, 'mock-test/exams')));
+  const checkPaths = [...shells, 'guides/food-technologist-roadmap.html', 'tools/photo-to-text.html', reetHub, example + '.html'];
   const before = checkPaths.map((file) => fs.readFileSync(path.join(cwd, file), 'utf8'));
   run();
   for (const [i, file] of checkPaths.entries()) {
