@@ -144,12 +144,37 @@ test('every exam hub links its ten slots; only real papers appear in the sitemap
   const context = vm.createContext({ window: {} });
   vm.runInContext(fs.readFileSync(new URL('../data/mock-test-categories.js', import.meta.url), 'utf8'), context);
   const { exams, numberedPapers } = context.window.mockTestData;
+  const examTitles = new Set();
+  const examDescriptions = new Set();
+  let checkedCards = 0;
   for (const exam of Object.values(exams)) {
     const file = exam.ctaLink.slice(1);
     const hub = read(file);
-    const hrefs = [...hub.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].map(([, href]) => new URL(href, 'https://toolshala.in/' + file).pathname);
-    for (const paper of numberedPapers(exam)) assert.ok(hrefs.includes(paper.path), paper.path);
+    const seoTitle = hub.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+    const description = hub.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
+    assert.ok(seoTitle && !examTitles.has(seoTitle), file + ' title');
+    assert.ok(description && !examDescriptions.has(description), file + ' description');
+    examTitles.add(seoTitle);
+    examDescriptions.add(description);
+    const articles = [...hub.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(([article]) => article);
+    for (const paper of numberedPapers(exam)) {
+      const card = articles.find(article => [...article.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].some(([, href]) =>
+        new URL(href, 'https://toolshala.in/' + file).pathname === paper.path));
+      assert.ok(card, paper.path);
+      assert.match(card, /<h3[^>]*>[^<]*Mock Test /i, paper.path);
+      assert.match(card, /<p(?:\s[^>]*)?>[^<]{8,}<\/p>/i, paper.path);
+      assert.match(card, /class="template-meta[^"]*"[^>]*>[^<]*\d+\s*(?:questions|qs)[^<]*\d+\s*min/i, paper.path);
+      checkedCards++;
+    }
   }
+  assert.equal(checkedCards, Object.keys(exams).length * 10);
+  const ssc = read('mock-test/central-govt-exams/ssc-cgl.html');
+  assert.match(ssc, /<title>SSC CGL Mock Tests \| ToolShala<\/title>/);
+  assert.match(ssc, /<h1 id="exam-title"[^>]*>SSC CGL Mock Tests<\/h1>/);
+  assert.match(ssc, /ssc-cgl-mock-test-10\.html" rel="nofollow"/);
+  const jail = read(folder + '/jail-prahari.html');
+  assert.match(jail, /100 questions • 120 min/);
+  assert.doesNotMatch(jail, /jail-prahari-mock-test-1\.html" rel="nofollow"/);
   const sitemap = read('sitemap.xml');
   for (const paper of ['sub-inspector-mock-test-4.html', 'jail-prahari-mock-test-1.html']) {
     assert.ok(fs.existsSync(path.join(output, folder, paper)));

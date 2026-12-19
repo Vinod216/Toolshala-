@@ -151,5 +151,9 @@ test('branch-based GitHub Pages renders ten future links on a generated exam hub
   vm.runInContext(read('data/mock-test-categories.js'), context);
   vm.runInContext(read('mock-test-data-renderer.js'), context);
   assert.equal([...cards.matchAll(/data-paper-number=/g)].length, 10);
+  assert.equal([...cards.matchAll(/class="mock-paper-description"/g)].length, 10);
+  assert.equal([...cards.matchAll(/Practice format: 50 questions • 60 min/g)].length, 10);
+  assert.match(cards, /SSC CGL Mock Test 10/);
+
   assert.match(cards, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl-mock-test-10\.html"/);
 });

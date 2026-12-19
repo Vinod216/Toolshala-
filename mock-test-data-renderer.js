@@ -140,57 +140,6 @@
 
 
 
-  const reetMockDescriptions = {
-    1: 'REET Level 1/2 full-length mock with 150 questions covering CDP, Language I-II, Mathematics, EVS, Science and Social Studies for exam-pattern practice.',
-    2: 'REET mock test for improving speed and accuracy with balanced pedagogy, language, maths and environmental studies question coverage.',
-    3: 'Section-balanced REET practice paper designed to strengthen Child Development, teaching methods, language skills and subject knowledge.',
-    4: 'REET full paper simulation with 150 MCQs and 150-minute timing to practise attempt order, accuracy and syllabus-based revision.',
-    5: 'REET preparation mock focused on exam endurance, topic recall and mixed-difficulty questions across all major teacher eligibility sections.',
-    6: 'REET revision test for identifying weak areas in pedagogy, language, maths, EVS, science and social studies before final practice.',
-    7: 'REET exam-style mock test to build confidence with full-length timing, section-wise coverage and answer review support.',
-    8: 'Advanced REET practice set for consistent scoring, better time management and focused revision across the complete syllabus.',
-    9: 'Near-exam REET mock simulation for refining final strategy, reducing guesswork and checking readiness with 150 questions.',
-    10: 'Final REET full-length mock test for complete self-assessment with exam-pattern questions, timer discipline and detailed review.'
-  };
-
-  const ptetMockDescriptions = {
-    1: 'PTET exam-pattern full-length mock to balance reasoning, teaching aptitude, language skills, and Rajasthan awareness in one attempt.',
-    2: 'Focused PTET practice set for improving speed and accuracy with mixed-difficulty questions across all key sections.',
-    3: 'Section-balanced PTET mock designed for better time allocation and cleaner question selection under exam pressure.',
-    4: 'Concept-reinforcement PTET test to strengthen reasoning flow, pedagogy judgment, and language usage accuracy.',
-    5: 'Mid-preparation PTET mock for tracking consistency and building confidence in full-paper timed attempts.',
-    6: 'PTET revision mock aimed at sharper accuracy, faster solving rhythm, and reduced guesswork in mixed questions.',
-    7: 'Readiness-driven PTET set for identifying weak areas before final exam-phase practice and correction.',
-    8: 'Advanced PTET full-length practice for maintaining focus and stable performance through all sections.',
-    9: 'Near-exam PTET simulation to refine final strategy, attempt order, and time control across the complete paper.',
-    10: 'Final PTET mock for comprehensive self-evaluation before exam day with end-to-end pattern practice.'
-  };
-
-  const bstcMockDescriptions = {
-    1: 'Full BSTC pattern simulation with mixed pedagogy, reasoning, language, and Rajasthan GK practice in one timed set.',
-    2: 'Balanced BSTC revision test to strengthen accuracy across all major sections with steady difficulty progression.',
-    3: 'Exam-paced BSTC mock focused on question selection, time control, and consistent scoring across topics.',
-    4: 'Comprehensive BSTC practice set for concept recall, elimination skills, and section-wise performance tuning.',
-    5: 'Structured BSTC mock for mid-phase preparation with practical coverage of frequently tested objective formats.',
-    6: 'High-utility BSTC test designed to improve speed while maintaining accuracy in mixed-topic MCQ attempts.',
-    7: 'Readiness-focused BSTC mock that helps identify weak areas before final revision and full-length practice.',
-    8: 'Advanced BSTC revision set for improving consistency under timed conditions and tighter attempt strategy.',
-    9: 'Near-exam BSTC mock to practice endurance, maintain focus, and refine your final attempt plan.',
-    10: 'Final BSTC full-length practice set for complete self-check before exam day with overall readiness review.'
-  };
-
-  const thirdGradeMockDescriptions = {
-    1: '3rd Grade full-length starter mock with 150 questions and a 150-minute timer covering the updated REET Mains Level 1 pattern.',
-    2: '3rd Grade practice test with 150 questions and a 150-minute timer for balanced subject coverage, speed, and accuracy.',
-    3: 'Section-balanced 3rd Grade mock with 150 questions and a 150-minute timer for focused syllabus revision.',
-    4: '3rd Grade exam-pattern simulation with 150 questions and a 150-minute timer to practise attempt strategy and time control.',
-    5: 'Mid-preparation 3rd Grade mock with 150 questions and a 150-minute timer for tracking full-paper readiness.',
-    6: '3rd Grade revision test with 150 questions and a 150-minute timer to identify weak areas across the updated syllabus.',
-    7: '3rd Grade exam-style mock with 150 questions and a 150-minute timer for consistent section-wise practice.',
-    8: 'Advanced 3rd Grade practice set with 150 questions and a 150-minute timer for complete syllabus coverage.',
-    9: 'Near-exam 3rd Grade simulation with 150 questions and a 150-minute timer to refine final strategy and accuracy.'
-  };
-
   function cardForExam(exam, ctaText = 'Start Mock Test') {
     return `<article class="feature-card reveal"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${exam.description}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${exam.ctaLink}" class="btn-primary" aria-label="${ctaText} for ${exam.title}">${ctaText}</a></div></article>`;
   }
@@ -404,42 +353,9 @@
       : `${exam.title} practice pack includes ${testCount} mock tests with ${exam.questionsCount || 50} questions each and ${exam.duration || '60 min'} duration.`;
 
     if (mockList) {
-      mockList.innerHTML = papers.map(({ number: testNumber, path }) => {
-        const customCtaLink = toSitePath(path);
-        return cardForExam({
-          ...exam,
-          ...(teachingExamSlug === '3rd-grade' || teachingExamSlug === 'ctet'
-            ? { questionsCount: 150, duration: '150 min' }
-            : teachingExamSlug === '2nd-grade' || teachingExamSlug === 'kvs'
-              ? { questionsCount: 100, duration: '120 min' }
-            : teachingExamSlug === 'ugc-net'
-              ? { questionsCount: 50, duration: '60 min' }
-            : {}),
-          ctaLink: customCtaLink,
-          title: teachingExamSlug === 'kvs' ? `KVS PRT Mock Test ${testNumber}` : `${exam.title} Mock Test ${testNumber}`,
-          description: teachingExamSlug === 'bstc'
-            ? (bstcMockDescriptions[testNumber] || `BSTC full-length practice set ${testNumber} for exam-ready revision and timed preparation.`)
-            : teachingExamSlug === 'ptet'
-              ? (ptetMockDescriptions[testNumber] || `PTET full-length practice set ${testNumber} for exam-focused revision and timed preparation.`)
-              : teachingExamSlug === 'reet'
-                ? (reetMockDescriptions[testNumber] || `REET Mock Test ${testNumber} with 150 questions and a 150-minute timer for full-length exam practice.`)
-                : teachingExamSlug === 'ctet'
-                  ? `CTET Mock Test ${testNumber} online practice with 150 questions, 150-minute timer, answer key, explanations, and syllabus-focused exam preparation.`
-                    : teachingExamSlug === '2nd-grade'
-                      ? `2nd Grade Paper-I Mock Test ${testNumber} with 100 questions and a 120-minute timer for Rajasthan GK, current affairs, India/world GK, and educational psychology practice.`
-                      : teachingExamSlug === '3rd-grade'
-                      ? (thirdGradeMockDescriptions[testNumber] || `Practice set ${testNumber} for ${exam.title}.`)
-                      : teachingExamSlug === 'kvs'
-                        ? `KVS PRT Tier-1 Mock Test ${testNumber} with 100 questions (300 marks) and a 120-minute timer covering General Reasoning, Numeric Ability, Computer Literacy, GK, English, and Hindi.`
-                        : teachingExamSlug === 'ugc-net'
-                          ? `UGC NET Paper-1 Mock Test ${testNumber} with 50 questions (100 marks) and a 60-minute timer covering all 10 units of Teaching & Research Aptitude.`
-                          : teachingExamSlug === 'pti'
-                            ? `Rajasthan PTI 3rd Grade Mock Test ${testNumber} covering Paper-I (GK & Educational Psychology) and Paper-II (Physical Education, Anatomy, Kinesiology, Yoga & Sports) with 1/3 negative marking.`
-                            : teachingExamSlug === 'assistant-professor'
-                              ? `RPSC Assistant Professor Paper-III Mock Test ${testNumber} with 100 questions (50 marks) and a 120-minute timer covering General Studies of Rajasthan (History, Art & Culture, Geography, Polity, Economy & Current Affairs).`
-                        : `Mock Test ${testNumber} for ${exam.title} with exam-pattern questions and balanced difficulty coverage.`
-        }, 'Attempt Test');
-      }).join('');
+      mockList.innerHTML = papers.map(paper =>
+        data.renderNumberedPaperCard(exam, paper, toSitePath(paper.path))
+      ).join('');
     }
   }
 
@@ -452,8 +368,8 @@
   // running the build. Populate its generated hubs with the same fixed slots.
   if (examPage && examSlug && data.exams[examSlug] && !document.getElementById('numbered-exam-mocks')) {
     const exam = data.exams[examSlug];
-    const cards = data.numberedPapers(exam).map(({ number, path }) =>
-      `<article class="feature-card" data-paper-number="${number}"><h3>Mock Test ${number}</h3><div class="template-actions mt-4"><a href="${toSitePath(path)}" class="btn-primary" aria-label="Attempt Mock Test ${number}">Attempt Test</a></div></article>`
+    const cards = data.numberedPapers(exam).map(paper =>
+      data.renderNumberedPaperCard(exam, paper, toSitePath(paper.path), { configuredFormat: true })
     ).join('');
     examPage.insertAdjacentHTML('afterend', `
       <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
