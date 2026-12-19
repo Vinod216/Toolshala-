@@ -4,18 +4,29 @@
     'audio/mpeg', 'audio/mp3', 'audio/mpga', 'audio/wav', 'audio/x-wav', 'audio/webm', 'audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/ogg', 'video/mp4', 'video/webm'
   ]);
   const RECORDER_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
-  const API_ROUTES = ['/api/transcribe', '/.netlify/functions/transcribe'];
+  const PRIMARY_API = '/api/transcribe';
+  const LEGACY_API = '/.netlify/functions/transcribe';
+  const isStaticPreview = /(^|\.)github\.io$/i.test(window.location.hostname);
+  const previewFileStatus = 'Audio uploads are available on the live tool linked above.';
+  const previewRecordingStatus = 'Microphone recording is available on the live tool linked above.';
   const el = {
     mediaInput: document.getElementById('mediaInput'), fileStatus: document.getElementById('fileStatus'), processState: document.getElementById('processState'),
     recordingStatus: document.getElementById('recordingStatus'), actionStatus: document.getElementById('actionStatus'), transcriptOutput: document.getElementById('transcriptOutput'),
     manualInput: document.getElementById('manualInput'), start: document.getElementById('startRecording'), pause: document.getElementById('pauseRecording'), stop: document.getElementById('stopRecording'),
     transcribe: document.getElementById('transcribeButton'), copy: document.getElementById('copyTranscript'), download: document.getElementById('downloadTranscript'), reset: document.getElementById('resetTranscript'),
-    lang: document.getElementById('languageSelect'), ts: document.getElementById('timestampToggle'), punct: document.getElementById('punctuationToggle')
+    previewNotice: document.getElementById('transcriptionPreviewNotice'), lang: document.getElementById('languageSelect'), ts: document.getElementById('timestampToggle'), punct: document.getElementById('punctuationToggle')
   };
-  const state = { mode: 'idle', file: null, recorder: null, stream: null, chunks: [], recording: false, paused: false, discardRecording: false };
+  const state = { mode: 'idle', file: null, recorder: null, stream: null, chunks: [], recording: false, paused: false, discardRecording: false, micRequest: null };
   const hasMediaRecorder = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
   const hasSecureMicContext = window.isSecureContext || isLocalhost;
+  const micPolicy = document.permissionsPolicy || document.featurePolicy;
+  const allowsMicrophone = !micPolicy?.allowsFeature || micPolicy.allowsFeature('microphone');
+  const idleRecordingStatus = () => isStaticPreview ? previewRecordingStatus
+    : !hasSecureMicContext ? 'Microphone recording requires HTTPS or localhost.'
+    : !hasMediaRecorder ? 'This browser does not support microphone recording.'
+    : !allowsMicrophone ? 'This page does not allow microphone recording. You can still upload an audio file.'
+    : 'Microphone is idle.';
 
   const setState = (mode, msg = '') => { state.mode = mode; el.processState.textContent = `Status: ${mode}${msg ? ` • ${msg}` : ''}`; };
   const size = (b) => `${(b / (1024 * 1024)).toFixed(2)} MB`;
@@ -24,16 +35,19 @@
 
   const updateButtons = () => {
     const busy = ['uploading', 'processing'].includes(state.mode);
-    [el.transcribe, el.copy, el.download].forEach((button) => { button.disabled = busy; });
-    el.mediaInput.disabled = busy || state.recording;
-    el.start.disabled = busy || state.recording || !hasMediaRecorder || !hasSecureMicContext;
+    const acquiringMic = Boolean(state.micRequest);
+    el.transcribe.disabled = busy || acquiringMic || state.recording;
+    [el.copy, el.download, el.reset].forEach((button) => { button.disabled = busy; });
+    el.mediaInput.disabled = isStaticPreview || busy || acquiringMic || state.recording;
+    el.start.disabled = isStaticPreview || busy || acquiringMic || state.recording || !hasMediaRecorder || !hasSecureMicContext || !allowsMicrophone;
     el.pause.disabled = busy || !state.recording || !state.recorder || typeof state.recorder.pause !== 'function' || typeof state.recorder.resume !== 'function';
     el.stop.disabled = busy || !state.recording;
   };
 
+  const baseMimeType = (type = '') => type.split(';')[0].trim().toLowerCase();
   const validateFile = (file) => {
     if (!file) return 'No file selected.';
-    if (!SUPPORTED_TYPES.has(file.type)) return 'Unsupported file type. Use mp3, wav, m4a, mp4, ogg, or webm.';
+    if (!SUPPORTED_TYPES.has(baseMimeType(file.type))) return 'Unsupported file type. Use mp3, wav, m4a, mp4, ogg, or webm.';
     if (file.size > MAX_SIZE_BYTES) return 'File too large. Max 25MB.';
     return '';
   };
@@ -51,46 +65,47 @@
   };
 
   async function callTranscribe(payload) {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const signal = controller?.signal;
-
-    const promises = API_ROUTES.map(async (route) => {
-      const res = await fetch(route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal });
-      if (res.status === 404) throw new Error('Route 404');
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Transcription failed.');
+    const request = async (route) => {
+      const res = await fetch(route, { method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => null);
+      // A non-JSON 404 means the host did not route this request to our handler.
+      // The working handler can also return a JSON provider 404; do not resubmit.
+      if (res.status === 404 && data === null && !/application\/(?:[^;]+\+)?json/i.test(res.headers.get('Content-Type') || '')) return null;
+      if (!res.ok) throw new Error(data?.error || 'Transcription failed. Please try again.');
+      if (typeof data?.text !== 'string') throw new Error('The transcription service returned an unexpected response.');
       return data;
-    });
+    };
 
-    try {
-      const data = await Promise.any(promises);
-      controller?.abort();
-      return data;
-    } catch (err) {
-      controller?.abort();
-      if (err instanceof AggregateError) {
-        const nonNotFoundError = err.errors.find((e) => e.message !== 'Route 404' && e.name !== 'AbortError');
-        if (nonNotFoundError) throw nonNotFoundError;
-        throw new Error('Server transcription route not available. Configure /api/transcribe or /.netlify/functions/transcribe on the server.');
-      }
-      throw err;
-    }
+    const data = await request(PRIMARY_API);
+    if (data) return data;
+    const legacyData = await request(LEGACY_API);
+    if (!legacyData) throw new Error('The audio transcription service is unavailable. Paste text to keep working or try again later.');
+    return legacyData;
   }
 
   el.mediaInput.addEventListener('change', () => {
+    if (isStaticPreview) return;
     const file = el.mediaInput.files?.[0] || null; const err = validateFile(file);
     if (err) { state.file = null; el.fileStatus.textContent = err; setState('error', err); updateButtons(); return; }
     state.file = file; el.fileStatus.textContent = `${file.name} • ${size(file.size)} • Ready`; setState('completed', 'File ready'); updateButtons();
   });
 
   async function startRecording() {
-    if (!hasMediaRecorder) { setState('error', 'This browser does not support microphone recording.'); el.recordingStatus.textContent = 'Microphone recording is not supported in this browser.'; updateButtons(); return; }
-    if (!hasSecureMicContext) { setState('error', 'Microphone recording requires HTTPS or localhost.'); el.recordingStatus.textContent = 'Use HTTPS or localhost to record audio.'; updateButtons(); return; }
-    if (state.recording) return;
+    if (isStaticPreview || !hasMediaRecorder || !hasSecureMicContext || !allowsMicrophone) return;
+    if (state.recording || state.micRequest || state.mode === 'processing') return;
+    const request = {};
+    state.micRequest = request;
+    el.recordingStatus.textContent = 'Waiting for microphone permission.';
+    updateButtons();
     try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (state.micRequest !== request) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       state.chunks = [];
       state.discardRecording = false;
-      state.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.stream = stream;
       const mimeType = getRecorderType();
       state.recorder = new MediaRecorder(state.stream, mimeType ? { mimeType } : undefined);
       state.recorder.ondataavailable = (event) => { if (event.data?.size) state.chunks.push(event.data); };
@@ -104,7 +119,7 @@
         updateButtons();
       };
       state.recorder.onstop = () => {
-        const type = state.recorder?.mimeType || mimeType || 'audio/webm';
+        const type = baseMimeType(state.recorder?.mimeType || mimeType || 'audio/webm');
         const shouldDiscard = state.discardRecording;
         state.discardRecording = false;
         const blob = new Blob(state.chunks, { type });
@@ -138,12 +153,15 @@
       setState('recording', 'Listening...');
       updateButtons();
     } catch (error) {
+      if (state.micRequest !== request) return;
       const message = getRecordingErrorMessage(error);
       state.recording = false;
       state.paused = false;
       stopStream();
       setState('error', message);
       el.recordingStatus.textContent = message;
+    } finally {
+      if (state.micRequest === request) state.micRequest = null;
       updateButtons();
     }
   }
@@ -158,18 +176,19 @@
   el.stop.addEventListener('click', () => { if (state.recorder && state.recording && state.recorder.state !== 'inactive') state.recorder.stop(); });
 
   el.transcribe.addEventListener('click', async () => {
-    if (state.mode === 'processing') return;
+    if (state.mode === 'processing' || state.recording || state.micRequest) return;
     el.actionStatus.textContent = '';
     const manual = el.manualInput.value.trim();
-    if (!state.file && !manual) { setState('error', 'Upload a file, record voice, or paste text first.'); return; }
-    if (state.file) {
-      const err = validateFile(state.file);
+    const file = isStaticPreview ? null : state.file;
+    if (!file && !manual) { setState('error', isStaticPreview ? 'Paste text first.' : 'Upload a file, record voice, or paste text first.'); return; }
+    if (file) {
+      const err = validateFile(file);
       if (err) { setState('error', err); el.fileStatus.textContent = err; updateButtons(); return; }
     }
     setState('processing', 'Transcribing...'); updateButtons();
     try {
-      if (state.file) {
-        const data = await callTranscribe({ fileName: state.file.name || 'recording.webm', mimeType: state.file.type || 'audio/webm', language: el.lang.value, addPunctuation: el.punct.checked, contentBase64: await fileToBase64(state.file) });
+      if (file) {
+        const data = await callTranscribe({ fileName: file.name || 'recording.webm', mimeType: baseMimeType(file.type) || 'audio/webm', language: el.lang.value, addPunctuation: el.punct.checked, contentBase64: await fileToBase64(file) });
         append(String(data.text || ''));
       }
       if (manual) append(manual);
@@ -179,11 +198,15 @@
     updateButtons();
   });
 
-  el.copy.addEventListener('click', async () => { if (!el.transcriptOutput.value.trim()) return; await navigator.clipboard.writeText(el.transcriptOutput.value); el.actionStatus.textContent = 'Transcript copied.'; });
+  el.copy.addEventListener('click', async () => { if (!el.transcriptOutput.value.trim()) return; try { await navigator.clipboard.writeText(el.transcriptOutput.value); el.actionStatus.textContent = 'Transcript copied.'; } catch { el.transcriptOutput.select(); el.actionStatus.textContent = 'Clipboard access unavailable. Use your browser’s Copy command.'; } });
   el.download.addEventListener('click', () => { const txt = el.transcriptOutput.value.trim(); if (!txt) return; const u = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = 'transcript.txt'; a.click(); URL.revokeObjectURL(u); el.actionStatus.textContent = 'Transcript downloaded.'; });
-  el.reset.addEventListener('click', () => { if (state.recorder && state.recording && state.recorder.state !== 'inactive') { state.discardRecording = true; state.recorder.stop(); } stopStream(); state.file = null; state.chunks = []; state.recording = false; state.paused = false; el.mediaInput.value = ''; el.manualInput.value = ''; el.transcriptOutput.value = ''; el.fileStatus.textContent = 'No file selected.'; el.recordingStatus.textContent = hasMediaRecorder && hasSecureMicContext ? 'Microphone is idle.' : el.recordingStatus.textContent; setState('idle', 'Ready to transcribe'); updateButtons(); });
+  el.reset.addEventListener('click', () => { if (state.mode === 'processing') return; state.micRequest = null; if (state.recorder && state.recording && state.recorder.state !== 'inactive') { state.discardRecording = true; state.recorder.stop(); } stopStream(); state.file = null; state.chunks = []; state.recording = false; state.paused = false; el.mediaInput.value = ''; el.manualInput.value = ''; el.transcriptOutput.value = ''; el.fileStatus.textContent = isStaticPreview ? previewFileStatus : 'No file selected.'; el.recordingStatus.textContent = idleRecordingStatus(); setState('idle', 'Ready to transcribe'); updateButtons(); });
 
-  if (!hasSecureMicContext) el.recordingStatus.textContent = 'Microphone recording requires HTTPS or localhost.';
-  else if (!hasMediaRecorder) el.recordingStatus.textContent = 'This browser does not support microphone recording.';
+  if (isStaticPreview) {
+    el.previewNotice.hidden = false;
+    el.fileStatus.textContent = previewFileStatus;
+    el.transcribe.textContent = 'Use pasted text';
+  }
+  el.recordingStatus.textContent = idleRecordingStatus();
   setState('idle', 'Ready to transcribe'); updateButtons();
 })();
