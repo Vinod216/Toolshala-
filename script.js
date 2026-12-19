@@ -5,7 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const SITE_ORIGIN = 'https://toolshala.in';
 
-  const siteHref = (href) => /^\/(?!\/)/.test(href) ? toolShalaRoot + href.slice(1) : href;
+  // Root-relative links and already-prefixed links share this helper.
+  const siteHref = (href) => /^\/(?!\/)/.test(href) && !href.startsWith(toolShalaRoot)
+    ? toolShalaRoot + href.slice(1)
+    : href;
 
   const setSeoMetaContent = (selector, value) => {
     if (!value) return;
@@ -794,7 +797,9 @@ window.ToolShalaTemplateFeedback = {
     const category = String(tool.category || '').toLowerCase();
     const defaultLabel = category === 'ai' || category === 'social' ? 'Try Tool' : 'Use Tool';
     return {
-      href: hasLiveUrl ? tool.url : `./contact.html?request=${encodeURIComponent(tool.slug || tool.id || 'tool')}`,
+      href: hasLiveUrl
+        ? siteHref(tool.url.replace(/^\.\//, '/'))
+        : siteHref(`/contact.html?request=${encodeURIComponent(tool.slug || tool.id || 'tool')}`),
       label: hasLiveUrl ? tool.ctaLabel || defaultLabel : 'Request Access'
     };
   };
@@ -2442,7 +2447,20 @@ window.ToolShalaTemplateFeedback = {
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
 
+    const path = pagePath(window.location.pathname);
+    const isToolSurface = path === '/tools.html' || path === '/tool.html' || path.startsWith('/tools/')
+      || ['/transcription-tool.html', '/text-to-speech.html'].includes(path);
+    const useMainSiteNewsletter = isToolSurface && window.location.hostname.endsWith('.github.io');
+
     newsletterForms.forEach((form) => {
+      if (useMainSiteNewsletter && form.closest('footer')) {
+        const liveLink = document.createElement('a');
+        liveLink.className = 'btn-primary mt-3';
+        liveLink.href = `${SITE_ORIGIN}/#footer-newsletter-email`;
+        liveLink.textContent = 'Subscribe on ToolShala.in';
+        form.replaceWith(liveLink);
+        return;
+      }
       const emailInput = form.querySelector('input[type="email"]');
       const submitButton = form.querySelector('button[type="submit"]');
       if (!emailInput || !submitButton) {

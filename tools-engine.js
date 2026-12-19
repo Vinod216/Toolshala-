@@ -13,6 +13,54 @@
       .replace(/'/g, '&#39;');
 
   const SITE_ORIGIN = 'https://toolshala.in';
+  const isStaticToolsPreview = () => /\.github\.io$/i.test(window.location.hostname);
+  const toolSiteRoot = document.currentScript?.src
+    ? new URL('.', document.currentScript.src)
+    : new URL('/', window.location.origin);
+
+  // Catalog and result links are site-relative, even when they start with "./".
+  const resolveToolSiteLink = (href) => {
+    const dest = String(href || '').trim();
+    if (!dest) return '';
+    if (/^https?:\/\//i.test(dest)) return dest;
+    if (/^[a-z][a-z\d+.-]*:/i.test(dest) || dest.startsWith('//')) return '';
+    const clean = dest.startsWith(toolSiteRoot.pathname) ? dest.slice(toolSiteRoot.pathname.length) : dest;
+    const url = new URL(clean.replace(/^(?:\.\/|\/)+/, ''), toolSiteRoot);
+    return url.origin === toolSiteRoot.origin && url.pathname.startsWith(toolSiteRoot.pathname)
+      ? url.pathname + url.search + url.hash
+      : '';
+  };
+
+  const getProductionToolUrl = (tool) => SITE_ORIGIN + '/tools/' + encodeURIComponent(tool.id) + '.html';
+
+  const createProductionToolLink = (tool, className = 'btn-primary') => {
+    const link = document.createElement('a');
+    link.href = getProductionToolUrl(tool);
+    link.className = className;
+    link.textContent = 'Open on ToolShala.in';
+    link.referrerPolicy = 'no-referrer';
+    link.setAttribute('data-tool-production-link', '');
+    return link;
+  };
+
+  const textResultActions = {
+    'leave-application-generator': { printLabel: 'Print', className: 'tool-letter-box' },
+    'cover-letter-generator': { printLabel: 'Print', className: 'tool-letter-box', fileName: 'cover-letter.txt' },
+    'formal-letter-generator': { printLabel: 'Print', className: 'tool-letter-box' },
+    'study-timetable-generator': { printLabel: 'Print Plan', downloadLabel: 'Download All', fileName: 'weekly-study-timetable.txt' },
+    'professional-email-generator': { copyLabel: 'Copy Email' }
+  };
+
+  const resultCtas = {
+    'ai-career-path-suggestor': {
+      href: '/career.html', label: 'Explore Career Guides',
+      text: 'Want deeper guidance? Explore role roadmaps and practical planning resources.'
+    },
+    'scholarship-recommendation-tool': {
+      href: '/opportunities.html', label: 'Browse Scholarships',
+      text: 'Explore updated opportunities and scholarship listings in one place.'
+    }
+  };
 
   const setSeoMetaContent = (selector, value) => {
     if (!value) return;
@@ -476,10 +524,12 @@
       if (howToNode) howToNode.innerHTML = overview.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
     }
     if (relatedLinks && relatedCard) {
-      const related = getRelatedTools(tool);
+      const related = getRelatedTools(tool)
+        .map((entry) => ({ ...entry, href: resolveToolSiteLink(entry.url) }))
+        .filter((entry) => entry.href);
       relatedCard.classList.toggle('hidden', !related.length);
       relatedLinks.innerHTML = related
-        .map((entry) => `<a href="${escapeHtml(entry.url)}">${escapeHtml(entry.title || 'Related tool')}</a>`)
+        .map((entry) => `<a href="${escapeHtml(entry.href)}">${escapeHtml(entry.title || 'Related tool')}</a>`)
         .join('');
     }
   };
@@ -3875,6 +3925,26 @@ ${senderName}`;
     return wrapper;
   };
 
+  const appendResultCta = (outputNode, cta) => {
+    const href = resolveToolSiteLink(cta?.href);
+    if (href && cta?.label) {
+      const ctaWrap = document.createElement('div');
+      ctaWrap.className = 'mt-5 rounded-2xl border border-indigo-100 bg-indigo-50 p-4';
+
+      const ctaText = document.createElement('p');
+      ctaText.className = 'text-sm text-indigo-900';
+      ctaText.textContent = cta.text || 'Explore more guidance on ToolShala career resources.';
+      ctaWrap.appendChild(ctaText);
+
+      const ctaLink = document.createElement('a');
+      ctaLink.className = 'btn-primary mt-3 inline-flex';
+      ctaLink.href = href;
+      ctaLink.textContent = cta.label;
+      ctaWrap.appendChild(ctaLink);
+      outputNode.appendChild(ctaWrap);
+    }
+  };
+
   const renderOutput = ({ outputNode, result, tool }) => {
     outputNode.innerHTML = '';
     if (!result) {
@@ -3943,8 +4013,9 @@ ${senderName}`;
       return;
     }
     if (result.type === 'text') {
+      const displayResult = { ...textResultActions[tool.id], ...result };
       const contentNode = document.createElement('div');
-      contentNode.className = `tool-output-text tool-output-markdown ${result.className || ''}`.trim();
+      contentNode.className = `tool-output-text tool-output-markdown ${displayResult.className || ''}`.trim();
       const formattedText = formatGeneratedTextForDisplay(result.text);
       renderMarkdownInto(contentNode, formattedText);
       outputNode.appendChild(contentNode);
@@ -3954,7 +4025,7 @@ ${senderName}`;
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn-secondary';
-      button.textContent = result.copyLabel || 'Copy';
+      button.textContent = displayResult.copyLabel || 'Copy';
       button.addEventListener('click', async () => {
         try {
           await copyText(formattedText);
@@ -3982,13 +4053,13 @@ ${senderName}`;
       const downloadButton = document.createElement('button');
       downloadButton.type = 'button';
       downloadButton.className = 'btn-secondary';
-      downloadButton.textContent = 'Download';
+      downloadButton.textContent = displayResult.downloadLabel || 'Download';
       downloadButton.addEventListener('click', () => {
         const blob = new Blob([formattedText || ''], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = result.fileName || `${tool.id || 'toolshala'}-result.txt`;
+        link.download = displayResult.fileName || `${tool.id || 'toolshala'}-result.txt`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -4004,11 +4075,11 @@ ${senderName}`;
         outputNode.appendChild(count);
       }
 
-      if (result.printable) {
+      if (displayResult.printable || displayResult.printLabel) {
         const printButton = document.createElement('button');
         printButton.type = 'button';
         printButton.className = 'btn-secondary';
-        printButton.textContent = 'Print';
+        printButton.textContent = displayResult.printLabel || 'Print';
         printButton.addEventListener('click', () => {
           window.print();
           showToast('success', 'Done successfully.', 'Your print dialog is ready.');
@@ -4017,6 +4088,7 @@ ${senderName}`;
       }
 
       outputNode.appendChild(actions);
+      appendResultCta(outputNode, displayResult.cta || resultCtas[tool.id]);
       return;
     }
 
@@ -4218,23 +4290,8 @@ ${senderName}`;
       outputNode.appendChild(tipWrap);
     }
 
-    if (result.cta?.href && result.cta?.label) {
-      const ctaWrap = document.createElement('div');
-      ctaWrap.className = 'mt-5 rounded-2xl border border-indigo-100 bg-indigo-50 p-4';
+    appendResultCta(outputNode, result.cta || resultCtas[tool.id]);
 
-      const ctaText = document.createElement('p');
-      ctaText.className = 'text-sm text-indigo-900';
-      ctaText.textContent = result.cta.text || 'Explore more guidance on ToolShala career resources.';
-      ctaWrap.appendChild(ctaText);
-
-      const ctaLink = document.createElement('a');
-      ctaLink.className = 'btn-primary mt-3 inline-flex';
-      ctaLink.href = result.cta.href;
-      ctaLink.textContent = result.cta.label;
-      ctaWrap.appendChild(ctaLink);
-      outputNode.appendChild(ctaWrap);
-    }
-    
     if (tool.id === 'linkedin-bio-generator') {
       const helper = document.createElement('p');
       helper.className = 'no-results-inline';
@@ -4507,7 +4564,7 @@ ${senderName}`;
           text = String(result?.data?.text || '').trim();
         } catch (error) {
           browserError = error;
-          console.error('[ToolShala] Browser OCR failed; falling back to server-side Vision OCR.', error);
+          console.error('[ToolShala] Browser OCR failed.', error);
         } finally {
           if (worker) {
             try {
@@ -4517,6 +4574,13 @@ ${senderName}`;
               if (!text && !browserError) browserError = error;
             }
           }
+        }
+
+        if (!text && isStaticToolsPreview()) {
+          errorNode.textContent = 'Browser OCR could not extract text. Try a clearer image, or open the live tool for server OCR. Your image will not be transferred. ';
+          errorNode.appendChild(createProductionToolLink(tool, 'text-teal-700 underline'));
+          errorNode.classList.remove('hidden');
+          return;
         }
 
         if (!text) {
@@ -4757,6 +4821,24 @@ ${senderName}`;
         : tool.outputType === 'text'
           ? 'Regenerate'
           : 'Generate More';
+    }
+
+    if (isStaticToolsPreview() && tool.generationMode !== 'photo-ocr' && tool.id !== 'photo-to-text') {
+      const notice = 'AI generation runs on ToolShala.in, not this GitHub Pages preview.';
+      formNode.addEventListener('submit', (event) => event.preventDefault());
+      formNode.classList.add('hidden');
+      resetButton.classList.add('hidden');
+      if (generateMoreButton) generateMoreButton.classList.add('hidden');
+      submitButton.replaceWith(createProductionToolLink(tool));
+      if (helperTextNode) helperTextNode.textContent = notice;
+      outputNode.textContent = notice;
+      const howToNode = root.querySelector('[data-tool-how-to]');
+      if (howToNode) {
+        const step = document.createElement('li');
+        step.textContent = 'Open the live tool above, then enter your details there.';
+        howToNode.replaceChildren(step);
+      }
+      return;
     }
 
     toolFields.forEach((field) => {

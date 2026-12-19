@@ -633,7 +633,7 @@
       shareText: compiledText,
       disclaimer: 'This tool gives direction, not a final decision. Use it as a starting point.',
       cta: {
-        href: './career.html',
+        href: '/career.html',
         label: 'Explore Career Guides',
         text: 'Want deeper guidance? Explore role roadmaps and practical planning resources.'
       }
@@ -682,7 +682,7 @@ Suggested next step: ${nextStep}`
       copyText: items.map((item) => item.copyText).join('\n\n'),
       disclaimer: String(payload?.verificationReminder || 'Always verify final eligibility and deadlines from the official scholarship source.').trim(),
       cta: {
-        href: './opportunities.html',
+        href: '/opportunities.html',
         label: 'Browse Scholarships',
         text: 'Explore updated opportunities and scholarship listings in one place.'
       }

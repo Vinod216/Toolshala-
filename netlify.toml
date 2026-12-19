@@ -95,6 +95,16 @@
   force = true
 
 
+# Only these two transcription document routes may request a microphone.
+# Keep the global denial below for the rest of the site.
+[[edge_functions]]
+  function = "transcription-permissions"
+  path = "/transcription-tool.html"
+
+[[edge_functions]]
+  function = "transcription-permissions"
+  path = "/transcription-tool"
+
 [[headers]]
   for = "/favicon.ico"
   [headers.values]
