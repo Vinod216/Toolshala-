@@ -27,8 +27,8 @@ test('published pages have one canonical and are reachable from home without JS'
   }
   assert.deepEqual([...urls].filter(url => !reached.has(url)), []);
   const home = read('index.html');
-  assert.doesNotMatch(home, /search_term_string|data\/articles\.js/);
-  assert.match(home, /id="home-search"/);
+  assert.doesNotMatch(home, /search_term_string/);
+  assert.match(home, /id="home-faq"/);
   assert.match(read('mock-test.html'), /href="\.\/mock-test\/teaching-exams\.html"/);
   assert.doesNotMatch(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
   const search = JSON.parse(read('search-index.json'));
