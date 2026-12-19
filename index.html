@@ -63,7 +63,7 @@
       .mobile-nav-link { display: block; }
       .finder { text-align: center; background: radial-gradient(ellipse at 75% 15%, #edeaff 0%, transparent 55%), linear-gradient(135deg,#eff5ff,#fbfaff 68%,#f0eeff); border-bottom: 1px solid #e7e6fb; padding-block: clamp(30px,4vw,60px) 34px; }
       h1 { font-size: clamp(30px,4vw,50px); letter-spacing: -.05em; line-height: 1.13; font-weight: 800; text-wrap: balance; }
-      h1 span, .section-title a, .warmup, #newsletter a { color: #5041ce; }
+      h1 span, .section-title a, #newsletter a { color: #5041ce; }
       .finder h1 + p { font-size: 18px; color: #535874; margin-top: 10px; }
       .lookup { margin: 24px auto 0; max-width: 650px; position: relative; z-index: 3; text-align: left; }
       .query, #home-results { border: 1px solid #cac9ef; background: white; border-radius: 18px; box-shadow: 0 7px 22px #48408d10; }
@@ -90,11 +90,9 @@
       .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
       h2 { font-size: 23px; line-height: 1.28; font-weight: 740; letter-spacing: -.032em; }
       .section-title a { font-size: 15px; font-weight: 650; flex-shrink: 0; padding-block: 6px; }
-      .section-title a:hover, .warmup:hover, footer a:hover { text-decoration: underline; }
+      .section-title a:hover, footer a:hover { text-decoration: underline; }
       .exam-links { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
       .exam-links a { font-size: 15px; min-height: 52px; border-radius: 12px; color: #32335d; }
-      .warmup { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; min-height: 44px; margin-top: 10px; }
-      .warmup svg { width: 19px; fill: #ffdb84; stroke: #995314; }
       .resource-columns, footer .home-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
       .resource-columns { border-top: 1px solid #e7e8f1; padding-block: 32px 60px; }
       .resource-links { border: 1px solid #e1e4f0; border-radius: 16px; padding-inline: 20px; }
@@ -134,7 +132,6 @@
         .section-title a { font-size: 14px; }
         .exam-links { gap: 9px; grid-template-columns: repeat(2,1fr); }
         .exam-links a { min-height: 46px; font-size: 14px; }
-        .warmup { margin-top: 7px; }
         .resource-links { padding-inline: 14px; }
         footer nav > span { width: 100%; }
       }
@@ -260,11 +257,6 @@
             <a href="./mock-test/teaching-exams/reet.html" data-keywords="mock test रीट">REET</a>
             <a href="./mock-test/teaching-exams/ctet.html" data-keywords="mock test सीटेट सीटीईटी">CTET</a>
           </div>
-          <a class="warmup" href="mock-test.html#quick-quiz" data-keywords="quiz practice Hindi क्विज़">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8L20 10h-7z"/></svg>
-            <span lang="hi">तीन सवालों से अभ्यास शुरू करें</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </section>
         <div class="resource-columns">
           <section>

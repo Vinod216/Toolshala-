@@ -24,7 +24,6 @@
     <meta name="robots" content="index, follow" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="./styles.css" />
-    <style>#quick-quiz[hidden], #quick-quiz [hidden] { display: none; }</style>
   </head>
   <body class="bg-white text-slate-800">
     <header class="top-nav sticky top-0 z-50">
@@ -79,29 +78,9 @@
           <article class="feature-card"><h3>Miscellaneous Exams</h3><p>Additional topic-based and specialized exam practice tracks.</p><div class="template-actions mt-4"><a class="btn-primary" href="./mock-test/miscellaneous-exams.html">Explore Miscellaneous Exams</a></div></article>
         </div>
       </section>
-
-      <section class="section-wrap border-t border-slate-200" aria-labelledby="mock-test-warmup">
-        <div class="section-head">
-          <h2 id="mock-test-warmup">Quick practice in Hindi</h2>
-          <p>Try a short three-question warm-up.</p>
-        </div>
-        <aside id="quick-quiz" class="scroll-mt-32 rounded-3xl border border-indigo-200 bg-white p-5 shadow-sm sm:p-7" lang="hi" aria-labelledby="quiz-title" hidden>
-          <p class="text-sm font-bold text-indigo-700" id="quiz-step"></p>
-          <h2 class="mt-3 text-xl font-bold leading-relaxed text-slate-900" id="quiz-title" tabindex="-1"></h2>
-          <div class="mt-4 grid grid-cols-2 gap-3" id="quiz-choices"></div>
-          <p class="mt-3 leading-relaxed text-slate-700" role="status" id="quiz-feedback"></p>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <button type="button" class="btn-primary" id="quiz-next" hidden>अगला सवाल</button>
-            <a class="btn-primary" href="#mock-test-library" id="quiz-papers" hidden>अपनी परीक्षा चुनें</a>
-            <button type="button" class="btn-secondary" id="quiz-share" hidden>दोस्त को क्विज़ भेजें</button>
-          </div>
-          <p class="mt-2 break-words text-sm text-slate-600" role="status" id="quiz-share-status"></p>
-        </aside>
-      </section>
     </main>
     <footer><div class="footer-shell"><div class="legal-row flex flex-col gap-3 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>&copy; <span data-year></span> ToolShala. All rights reserved.</p><div class="flex items-center gap-4"><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms &amp; Conditions</a><a href="./disclaimer.html">Disclaimer</a></div></div></div></footer>
 
-    <script src="./quick-quiz.js"></script>
     <script src="./data/mock-test-categories.js"></script>
     <script src="./mock-test-data-renderer.js"></script>
     <script src="./script.js"></script>
