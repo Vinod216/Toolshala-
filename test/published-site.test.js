@@ -29,7 +29,7 @@ test('published pages have one canonical and are reachable from home without JS'
   const home = read('index.html');
   assert.doesNotMatch(home, /search_term_string|data\/articles\.js/);
   assert.match(home, /id="home-search"/);
-  assert.match(read('mock-test.html'), /href="\/mock-test\/teaching-exams.html"/);
+  assert.match(read('mock-test.html'), /href="\.\/mock-test\/teaching-exams\.html"/);
   assert.doesNotMatch(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
   const search = JSON.parse(read('search-index.json'));
   for (const [route, label] of search) {

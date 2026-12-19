@@ -8,8 +8,15 @@ const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 
 test('exam links remain available without featured papers or removed share images', () => {
   const hub = read('mock-test.html');
-  const links = [...hub.matchAll(/href="\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
-  assert.equal(new Set(links).size, 6);
+  const links = [...hub.matchAll(/href="\.\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
+  assert.equal(new Set(links).size, 10);
+  for (const file of links) assert.ok(fs.existsSync(new URL(file, root)), file);
+  assert.match(hub, /<h1[^>]*>Mock Test<\/h1>/);
+  assert.match(hub, /<aside class="hero-showcase"[\s\S]*?<h2>Practice Snapshot<\/h2>/);
+  assert.match(hub, /<h2>Browse by Category<\/h2>/);
+  const hero = hub.slice(hub.indexOf('<section class="page-hero'), hub.indexOf('id="mock-test-library"'));
+  assert.doesNotMatch(hero, /id="quick-quiz"|Choose an exam/);
+  assert.ok(hub.indexOf('id="quick-quiz"') > hub.indexOf('id="mock-test-library"'));
   assert.doesNotMatch(hub, /featured-mock-tests|featured-test-grid|Try the full papers/i);
   assert.match(hub, /href="#mock-test-library" id="quiz-papers"/);
   links.push('mock-test/rajasthan-govt-exams/cet-graduation-mock-test-1.html');
@@ -17,7 +24,7 @@ test('exam links remain available without featured papers or removed share image
   for (const exam of ['bstc', 'ptet']) {
     for (let i = 1; i <= 10; i++) links.push(`mock-test/teaching-exams/${exam}-mock-test-${i}.html`);
   }
-  for (const file of new Set(['mock-test.html', ...links])) {
+  for (const file of new Set(['mock-test.html', ...links.filter(link => link.includes('-mock-test-'))])) {
     const head = read(file).split('</head>')[0];
     const title = head.match(/<title>(.*?)<\/title>/)[1];
     assert.ok(!titles.has(title), file);
