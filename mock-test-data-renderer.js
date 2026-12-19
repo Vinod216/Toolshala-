@@ -643,7 +643,8 @@
                               ? './bstc-mock-test-9.html'
                                 : teachingExamSlug === 'bstc' && testNumber === 10
                                  ? './bstc-mock-test-10.html'
-              : `/mock-test/exams/${encodeURIComponent(exam.slug)}.html`;
+              : null;
+        if (!customCtaLink) return '';
         return cardForExam({
           ...exam,
           ...(teachingExamSlug === '3rd-grade' || teachingExamSlug === 'ctet'

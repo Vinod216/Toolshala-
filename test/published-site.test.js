@@ -72,6 +72,33 @@ test('published pages have one canonical and are reachable from home without JS'
   assert.equal(rules.get('/mock-test'), '/mock-test.html');
   assert.equal(rules.get('/guide.html slug=10th-ke-baad-kya-karein-complete-career-roadmap'), '/guides/10th-ke-baad-kya-karein.html');
   assert.equal(rules.get('/tool tool=photo-to-text'), '/tools/photo-to-text.html');
+  assert.ok(!fs.existsSync(path.join(output, 'mock-test/exams')));
+  for (const [slug, target] of Object.entries(legacy['/mock-test/exam'].targets)) {
+    const source = '/mock-test/exams/' + slug;
+    assert.equal(rules.get(source), target);
+    assert.equal(rules.get(source + '.html'), target);
+    assert.equal(rules.get('/mock-test/exam.html exam=' + slug), target);
+    assert.equal(search.filter(([route]) => route === target).length, 1);
+  }
+  assert.match(read('mock-test/central-govt-exams.html'), /href="\/mock-test\/central-govt-exams\/ssc-cgl\.html"/);
+  assert.match(read('mock-test/civil-services-exams.html'), /href="\/mock-test\/rajasthan-govt-exams\/ras\.html"/);
   assert.equal(rules.get('/mock-test/exam.html exam=bstc'), '/mock-test/teaching-exams/bstc.html');
   assert.equal(rules.get('/mock-test/teaching-exams/3rd-grade-mock-test-10.html'), '/mock-test/teaching-exams/3rd-grade-mock-test-8.html');
+});
+
+test('GitHub Pages build forwards old exam HTML URLs without listing them in the sitemap', t => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-pages-'));
+  t.after(() => fs.rmSync(output, { recursive: true, force: true }));
+  const legacy = build(output, { pages: true });
+  const examTargets = legacy['/mock-test/exam'].targets;
+  const origin = 'https://toolshala.in';
+  for (const [slug, target] of Object.entries(examTargets)) {
+    const file = `mock-test/exams/${slug}.html`;
+    const html = fs.readFileSync(path.join(output, file), 'utf8');
+    assert.ok(html.includes(`rel="canonical" href="${origin}${target}"`));
+    const redirect = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)[1];
+    const base = 'https://example.github.io/project';
+    assert.equal(new URL(redirect, `${base}/${file}`).href, base + target);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(output, 'sitemap.xml'), 'utf8'), /\/mock-test\/exams\//);
 });

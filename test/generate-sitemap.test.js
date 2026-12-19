@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -18,7 +19,7 @@ test('sitemap lists existing preferred HTML URLs, not shell, duplicate, or noind
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, `<!doctype html><head>${head}</head><body></body>`);
   };
-  const wanted = ['/', '/guides/unique.html', '/tools/unique.html', '/mock-test/exams/unique.html'];
+  const wanted = ['/', '/guides/unique.html', '/tools/unique.html', '/mock-test/central-govt-exams/unique.html'];
   for (const route of wanted) {
     add(route === '/' ? 'index.html' : route.slice(1), `<link href="${route}" rel="canonical">`);
   }
@@ -37,16 +38,30 @@ test('checked-in sitemap includes the canonical of every generated detail page a
   const urls = new Set(locs);
   assert.equal(locs.length, urls.size);
   assert.ok(locs.every((url) => !new URL(url).search));
-  for (const dir of ['guides', 'tools', 'mock-test/exams']) {
+  assert.ok(locs.every(url => !new URL(url).pathname.startsWith('/mock-test/exams/')));
+  for (const dir of ['guides', 'tools']) {
     for (const file of fs.readdirSync(path.join(root, dir))) {
       if (!file.endsWith('.html')) continue;
-      const dedicated = dir === 'mock-test/exams' && ['teaching-exams', 'rajasthan-govt-exams']
-        .find(folder => fs.existsSync(path.join(root, 'mock-test', folder, file)));
-      const source = `${origin}/${dir}/${file}`;
-      const preferred = dedicated ? `${origin}/mock-test/${dedicated}/${file}` : source;
-      assert.ok(urls.has(preferred), file);
-      if (dedicated) assert.ok(!urls.has(source), file);
-      assert.ok(fs.readFileSync(path.join(root, dir, file), 'utf8').includes(`rel="canonical" href="${preferred}"`), file);
+      const canonical = `${origin}/${dir}/${file}`;
+      assert.ok(urls.has(canonical), file);
+      assert.ok(fs.readFileSync(path.join(root, dir, file), 'utf8').includes(`rel="canonical" href="${canonical}"`), file);
     }
   }
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'data/mock-test-categories.js'), 'utf8'), { window });
+  const { exams, categories } = window.mockTestData;
+  const primaryUrls = new Set();
+  for (const { slug, categorySlug, ctaLink } of Object.values(exams)) {
+    const category = categories.find(entry => entry.slug === categorySlug);
+    assert.ok(category.exams.includes(slug), slug);
+    assert.equal(ctaLink, `/mock-test/${categorySlug}/${slug}.html`);
+    assert.ok(!primaryUrls.has(ctaLink), ctaLink);
+    primaryUrls.add(ctaLink);
+    assert.ok(urls.has(origin + ctaLink), ctaLink);
+    const html = fs.readFileSync(path.join(root, ctaLink.slice(1)), 'utf8');
+    assert.deepEqual([...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [origin + ctaLink]);
+  }
+  assert.equal(exams.ras.ctaLink, '/mock-test/rajasthan-govt-exams/ras.html');
+  assert.equal(exams.dsssb.ctaLink, '/mock-test/teaching-exams/dsssb.html');
+  assert.ok(!fs.existsSync(path.join(root, 'mock-test/exams')));
 });

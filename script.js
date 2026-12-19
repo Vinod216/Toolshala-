@@ -372,73 +372,73 @@ window.ToolShalaTemplateFeedback = {
       ]
       : isCentralPage
         ? [
-          { href: `/mock-test/exams/ssc-cgl.html`, label: 'SSC CGL' },
-          { href: `/mock-test/exams/ssc-gd.html`, label: 'SSC GD' },
-          { href: `/mock-test/exams/delhi-police.html`, label: 'Delhi Police' },
-          { href: `/mock-test/exams/ssc-chsl.html`, label: 'SSC CHSL' },
-          { href: `/mock-test/exams/mts.html`, label: 'MTS' },
-          { href: `/mock-test/exams/ntpc.html`, label: 'NTPC' }
+          { href: `/mock-test/central-govt-exams/ssc-cgl.html`, label: 'SSC CGL' },
+          { href: `/mock-test/central-govt-exams/ssc-gd.html`, label: 'SSC GD' },
+          { href: `/mock-test/central-govt-exams/delhi-police.html`, label: 'Delhi Police' },
+          { href: `/mock-test/central-govt-exams/ssc-chsl.html`, label: 'SSC CHSL' },
+          { href: `/mock-test/central-govt-exams/mts.html`, label: 'MTS' },
+          { href: `/mock-test/central-govt-exams/ntpc.html`, label: 'NTPC' }
         ]
       : isCivilPage
         ? [
-          { href: `/mock-test/exams/upsc.html`, label: 'UPSC' },
-          { href: `/mock-test/exams/bpsc.html`, label: 'BPSC' },
-          { href: `/mock-test/exams/uppcs.html`, label: 'UPPCS' },
+          { href: `/mock-test/civil-services-exams/upsc.html`, label: 'UPSC' },
+          { href: `/mock-test/civil-services-exams/bpsc.html`, label: 'BPSC' },
+          { href: `/mock-test/civil-services-exams/uppcs.html`, label: 'UPPCS' },
           { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
-          { href: `/mock-test/exams/eo-ro.html`, label: 'EO & RO' },
-          { href: `/mock-test/exams/ncert.html`, label: 'NCERT' }
+          { href: `/mock-test/civil-services-exams/eo-ro.html`, label: 'EO & RO' },
+          { href: `/mock-test/civil-services-exams/ncert.html`, label: 'NCERT' }
         ]
       : isNursingPage
         ? [
-          { href: `/mock-test/exams/norcet-12.html`, label: 'NORCET 12' },
-          { href: `/mock-test/exams/norcet-11.html`, label: 'NORCET 11' },
-          { href: `/mock-test/exams/aiims-cre.html`, label: 'AIIMS-CRE' },
-          { href: `/mock-test/exams/rrb.html`, label: 'RRB Nursing' },
-          { href: `/mock-test/exams/rajasthan-staff-nurse.html`, label: 'Rajasthan Staff Nurse' },
-          { href: `/mock-test/exams/ssc-nursing-officer.html`, label: 'SSC Nursing Officer' }
+          { href: `/mock-test/nursing-exams/norcet-12.html`, label: 'NORCET 12' },
+          { href: `/mock-test/nursing-exams/norcet-11.html`, label: 'NORCET 11' },
+          { href: `/mock-test/nursing-exams/aiims-cre.html`, label: 'AIIMS-CRE' },
+          { href: `/mock-test/nursing-exams/rrb.html`, label: 'RRB Nursing' },
+          { href: `/mock-test/nursing-exams/rajasthan-staff-nurse.html`, label: 'Rajasthan Staff Nurse' },
+          { href: `/mock-test/nursing-exams/ssc-nursing-officer.html`, label: 'SSC Nursing Officer' }
         ]
       : isSchoolPage
         ? [
-          { href: `/mock-test/exams/class-10.html`, label: 'Class 10th' },
-          { href: `/mock-test/exams/class-9.html`, label: 'Class 9th' },
-          { href: `/mock-test/exams/class-8.html`, label: 'Class 8th' },
-          { href: `/mock-test/exams/class-7.html`, label: 'Class 7th' },
-          { href: `/mock-test/exams/class-6.html`, label: 'Class 6th' },
-          { href: `/mock-test/exams/class-12-science.html`, label: 'Class 12th Science' }
+          { href: `/mock-test/school-test/class-10.html`, label: 'Class 10th' },
+          { href: `/mock-test/school-test/class-9.html`, label: 'Class 9th' },
+          { href: `/mock-test/school-test/class-8.html`, label: 'Class 8th' },
+          { href: `/mock-test/school-test/class-7.html`, label: 'Class 7th' },
+          { href: `/mock-test/school-test/class-6.html`, label: 'Class 6th' },
+          { href: `/mock-test/school-test/class-12-science.html`, label: 'Class 12th Science' }
         ]
       : isOtherStatePage
         ? [
-          { href: `/mock-test/exams/up-constable.html`, label: 'UP Constable' },
-          { href: `/mock-test/exams/up-sub-inspector.html`, label: 'UP Sub Inspector' },
-          { href: `/mock-test/exams/up-home-guard.html`, label: 'UP Home Guard' },
-          { href: `/mock-test/exams/high-court-ro-aro.html`, label: 'High Court RO/ARO' },
-          { href: `/mock-test/exams/high-court-group-c-d.html`, label: 'High Court Group C & D' },
-          { href: `/mock-test/exams/up-vdo.html`, label: 'UP VDO' }
+          { href: `/mock-test/other-state-govt-exams/up-constable.html`, label: 'UP Constable' },
+          { href: `/mock-test/other-state-govt-exams/up-sub-inspector.html`, label: 'UP Sub Inspector' },
+          { href: `/mock-test/other-state-govt-exams/up-home-guard.html`, label: 'UP Home Guard' },
+          { href: `/mock-test/other-state-govt-exams/high-court-ro-aro.html`, label: 'High Court RO/ARO' },
+          { href: `/mock-test/other-state-govt-exams/high-court-group-c-d.html`, label: 'High Court Group C & D' },
+          { href: `/mock-test/other-state-govt-exams/up-vdo.html`, label: 'UP VDO' }
         ]
       : isAgriculturePage
         ? [
-          { href: `/mock-test/exams/agriculture-supervisor.html`, label: 'Agriculture Supervisor' },
-          { href: `/mock-test/exams/veterinary-officer.html`, label: 'Veterinary Officer' },
-          { href: `/mock-test/exams/jet.html`, label: 'JET' },
-          { href: `/mock-test/exams/rssb-teaching-associate.html`, label: 'RSSB Teaching Associate' },
-          { href: `/mock-test/exams/pashu-parichar.html`, label: 'Pashu Parichar' },
-          { href: `/mock-test/exams/food-safety-officer.html`, label: 'Food Safety Officer' }
+          { href: `/mock-test/agriculture-exams/agriculture-supervisor.html`, label: 'Agriculture Supervisor' },
+          { href: `/mock-test/agriculture-exams/veterinary-officer.html`, label: 'Veterinary Officer' },
+          { href: `/mock-test/agriculture-exams/jet.html`, label: 'JET' },
+          { href: `/mock-test/agriculture-exams/rssb-teaching-associate.html`, label: 'RSSB Teaching Associate' },
+          { href: `/mock-test/agriculture-exams/pashu-parichar.html`, label: 'Pashu Parichar' },
+          { href: `/mock-test/agriculture-exams/food-safety-officer.html`, label: 'Food Safety Officer' }
         ]
       : isCollegeEntrancePage
         ? [
-          { href: `/mock-test/exams/jee-12.html`, label: 'JEE Adv Class 12' },
-          { href: `/mock-test/exams/jee-11.html`, label: 'JEE Adv Class 11' },
-          { href: `/mock-test/exams/neet-12.html`, label: 'NEET UG Class 12' },
-          { href: `/mock-test/exams/neet-11.html`, label: 'NEET UG Class 11' }
+          { href: `/mock-test/college-entrance-exams/jee-12.html`, label: 'JEE Adv Class 12' },
+          { href: `/mock-test/college-entrance-exams/jee-11.html`, label: 'JEE Adv Class 11' },
+          { href: `/mock-test/college-entrance-exams/neet-12.html`, label: 'NEET UG Class 12' },
+          { href: `/mock-test/college-entrance-exams/neet-11.html`, label: 'NEET UG Class 11' }
         ]
       : isMiscPage
         ? [
-          { href: `/mock-test/exams/state-judicial-services.html`, label: 'State Judicial Services' },
-          { href: `/mock-test/exams/ssc-je.html`, label: 'SSC JE' },
-          { href: `/mock-test/exams/rssb-je.html`, label: 'RSSB JE' },
-          { href: `/mock-test/exams/rpsc-ae.html`, label: 'RPSC AE' },
-          { href: `/mock-test/exams/mathematics.html`, label: 'Mathematics' },
-          { href: `/mock-test/exams/reasoning.html`, label: 'Reasoning' }
+          { href: `/mock-test/miscellaneous-exams/state-judicial-services.html`, label: 'State Judicial Services' },
+          { href: `/mock-test/miscellaneous-exams/ssc-je.html`, label: 'SSC JE' },
+          { href: `/mock-test/miscellaneous-exams/rssb-je.html`, label: 'RSSB JE' },
+          { href: `/mock-test/miscellaneous-exams/rpsc-ae.html`, label: 'RPSC AE' },
+          { href: `/mock-test/miscellaneous-exams/mathematics.html`, label: 'Mathematics' },
+          { href: `/mock-test/miscellaneous-exams/reasoning.html`, label: 'Reasoning' }
         ]
       : [
         { href: `${footerBasePath}mock-test/teaching-exams/bstc.html`, label: 'BSTC' },
