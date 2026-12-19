@@ -62,7 +62,7 @@ function directory(items) {
   return items.map(([file, title]) => link(file, title)).join('\n');
 }
 
-function redirects() {
+function redirects(legacy) {
   const rules = [];
   const redirect = (from, file) => {
     if (!routes.has(file)) throw new Error('Invalid redirect target ' + file);
@@ -103,6 +103,7 @@ function redirects() {
         if (targets.has(slug)) targets.set(alias, targets.get(slug));
       }
     }
+    legacy['/' + base] = { param, targets: Object.fromEntries([...targets].map(([slug, file]) => [slug, sitePath(file)])) };
     for (const source of ['/' + base, '/' + base + '.html']) {
       for (const [slug, file] of targets) redirect(`${source} ${param}=${slug}`, file);
       redirect(source, fallback);
@@ -114,6 +115,10 @@ function redirects() {
   ]) {
     redirect('/' + source, target);
     redirect('/' + withoutExtension(source), target);
+  }
+  // Keep the legacy standalone forms available at their explicit .html paths.
+  for (const slug of ['instagram-caption-generator', 'leave-application-generator', 'resume-headline-generator']) {
+    redirect('/' + slug, 'tools/' + slug + '.html');
   }
   redirect('/index.html', 'index.html');
   for (const file of routes) redirect('/' + withoutExtension(file), file);
@@ -139,7 +144,8 @@ export function build(output) {
   }
   search.push(...guides);
   save('search-index.json', JSON.stringify(search.map(([file, title]) => [sitePath(file), title])));
-  save('_redirects', redirects());
+  const legacy = {};
+  save('_redirects', redirects(legacy));
   for (const file of routes) {
     let html = read(file);
     const expected = origin + sitePath(file);
@@ -161,11 +167,14 @@ export function build(output) {
     }
     save(file, html);
   }
+  return legacy;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const output = path.join(root, '_site');
   fs.rmSync(output, { recursive: true, force: true });
-  build(output);
+  const legacy = build(output);
+  // Bundle only public ID lookups with the six legacy URL handlers.
+  fs.writeFileSync(path.join(root, 'netlify/legacy-targets.js'), 'export default ' + JSON.stringify(legacy) + ';\n');
   console.log(`Prepared ${routes.size} canonical pages.`);
 }

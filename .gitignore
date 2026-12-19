@@ -6,3 +6,4 @@ dist/
 
 !.env.example
 _site/
+netlify/legacy-targets.js

@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { build } from '../scripts/prepare-site.mjs';
 
-test('published pages have one canonical and are reachable from home without JS', t => {
+test('published pages have one canonical and are reachable from home without JS', async t => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-public-'));
   t.after(() => fs.rmSync(output, { recursive: true, force: true }));
-  build(output);
+  const legacy = build(output);
   const read = file => fs.readFileSync(path.join(output, file), 'utf8');
   const origin = 'https://toolshala.in';
   const urls = new Set([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
@@ -35,6 +36,25 @@ test('published pages have one canonical and are reachable from home without JS'
     assert.ok(label && urls.has(origin + route), route);
   }
 
+  await t.test('legacy exam and guide IDs are removed without losing attribution', async () => {
+    fs.mkdirSync(path.join(output, 'edge-functions'));
+    fs.writeFileSync(path.join(output, 'package.json'), '{"type":"module"}');
+    fs.writeFileSync(path.join(output, 'legacy-targets.js'), 'export default ' + JSON.stringify(legacy));
+    const handler = path.join(output, 'edge-functions/legacy-links.js');
+    fs.copyFileSync(new URL('../netlify/edge-functions/legacy-links.js', import.meta.url), handler);
+    const { default: route, config } = await import(pathToFileURL(handler));
+    for (const source of config.path) {
+      const { param, targets } = legacy[source.replace(/\.html$/, '')];
+      for (const [id, target] of Object.entries(targets)) {
+        const response = route(new Request(origin + source + '?' + param + '=' + id + '&utm_source=facebook'));
+        assert.equal(response.status, 301);
+        assert.equal(response.headers.get('location'), target + '?utm_source=facebook');
+        assert.ok(urls.has(origin + target));
+      }
+      assert.equal(route(new Request(origin + source + '?' + param + '=unknown-404')), undefined);
+    }
+  });
+
   const rules = new Map();
   for (const line of read('_redirects').trim().split('\n')) {
     const parts = line.split(' ');
@@ -47,6 +67,8 @@ test('published pages have one canonical and are reachable from home without JS'
     rules.set(source, destination);
   }
   assert.equal(rules.get('/index.html'), '/');
+  assert.equal(rules.get('/instagram-caption-generator'), '/tools/instagram-caption-generator.html');
+  assert.equal(rules.get('/resume-headline-generator'), '/tools/resume-headline-generator.html');
   assert.equal(rules.get('/mock-test'), '/mock-test.html');
   assert.equal(rules.get('/guide.html slug=10th-ke-baad-kya-karein-complete-career-roadmap'), '/guides/10th-ke-baad-kya-karein.html');
   assert.equal(rules.get('/tool tool=photo-to-text'), '/tools/photo-to-text.html');
