@@ -14,7 +14,7 @@ const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname.slice(1) || 'index.html'));
 const { window } = vm.createContext({ window: {} });
 vm.runInNewContext(read('data/mock-test-categories.js'), { window });
-const { categories, exams, numberedPapers } = window.mockTestData;
+const { categories, exams, numberedPapers, renderNumberedPaperCard, examHubSeo } = window.mockTestData;
 
 function link(file, title) {
   if (!routes.has(file)) throw new Error(`Missing directory target: ${file}`);
@@ -31,17 +31,10 @@ function fill(html, id, content) {
 // Pages when the repository is published directly, without this build step.
 const rajasthanCardBlock = /(<!-- rajasthan-cards:start -->)[\s\S]*?(<!-- rajasthan-cards:end -->)/;
 
-function paperCard({ number, path }, exam, { sibling = false, showExam = false } = {}) {
-  const title = showExam ? escape(`${exam.title} Mock Test ${number}`) : `Mock Test ${number}`;
-  const href = sibling ? './' + path.split('/').at(-1) : path;
-  return `          <article class="feature-card" data-paper-number="${number}">
-            <h3 class="mt-3">${title}</h3>
-            <div class="template-actions mt-4"><a href="${href}" class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a></div>
-          </article>`;
-}
-
 function renderRajasthanCards(html, exam) {
-  const cards = numberedPapers(exam).map(paper => paperCard(paper, exam, { sibling: true, showExam: true })).join('\n');
+  const cards = numberedPapers(exam).map(paper =>
+    renderNumberedPaperCard(exam, paper, './' + paper.path.split('/').at(-1), { discoverable: routes.has(paper.path.slice(1)) })
+  ).join('\n');
   return html.replace(rajasthanCardBlock, (_, start, end) => `${start}\n${cards}\n          ${end}`);
 }
 
@@ -74,8 +67,21 @@ function renderHub(html, file) {
   const exam = exams[key];
   if (!exam || exam.ctaLink !== '/' + file) return html;
   if (kind === 'rajasthan' && rajasthanCardBlock.test(html)) return renderRajasthanCards(html, exam);
-  const cards = numberedPapers(exam).map(paper => paperCard(paper, exam)).join('\n');
-  if (html.includes('id="mock-exam-page"')) {
+  const generated = html.includes('id="mock-exam-page"');
+  const cards = numberedPapers(exam).map(paper =>
+    renderNumberedPaperCard(exam, paper, paper.path, {
+      configuredFormat: generated,
+      discoverable: routes.has(paper.path.slice(1))
+    })
+  ).join('\n');
+  if (generated) {
+    const { heading, title, description } = examHubSeo(exam);
+    html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${escape(title)}</title>`);
+    html = html.replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*/gi,
+      (_, open) => open + escape(description));
+    html = html.replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*/gi,
+      (_, open) => open + escape(title));
+    html = html.replace(/(<h1 id="exam-title"[^>]*>)[^<]*/i, (_, open) => open + escape(heading));
     if (html.includes('id="numbered-exam-mocks"')) return html;
     return html.replace(/(<article id="mock-exam-page"[^>]*>[\s\S]*?<\/article>)/, (_, article) => `${article}
       <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
@@ -88,6 +94,10 @@ ${cards}
   const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
   html = fill(html, prefix + '-exam-title', escape(exam.title) + ' Mock Tests');
   html = fill(html, prefix + '-exam-intro', escape(exam.description));
+  // BSTC and PTET have a static anchor-only fallback. Upgrade its links to
+  // full cards in the export without replacing any hand-authored card grids.
+  const anchorFallback = new RegExp(`(<div\\s+id="${prefix}-exam-mocks"[^>]*>)\\s*(?:<a\\b[^>]*>[^<]*<\\/a>\\s*)+(<\\/div>)`, 'i');
+  html = html.replace(anchorFallback, (_, open, close) => `${open}\n${cards}\n${close}`);
   return fill(html, prefix + '-exam-mocks', cards);
 }
 

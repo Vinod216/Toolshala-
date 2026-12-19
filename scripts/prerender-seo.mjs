@@ -339,8 +339,9 @@ if (examShell) {
     // Hand-built category hubs (and their mock tests/affiliate links) remain untouched.
     if (existing !== null && !existing.includes(generatedExamMarker)) continue;
     const url = SITE_ORIGIN + exam.ctaLink;
-    const title = escapeHtml(`${exam.title || key} Mock Test | ToolShala`);
-    const desc = escapeHtml(exam.description || exam.practiceIntro);
+    const seo = mockData.examHubSeo(exam);
+    const title = escapeHtml(seo.title);
+    const desc = escapeHtml(seo.description);
     let out = stripDynamicCanonical(examShell);
     out = updateSocialMeta(out, { title, desc, url });
     out = rewriteRootRelativePaths(out, '../../');
@@ -348,7 +349,7 @@ if (examShell) {
     out = out.replace(/<body([^>]*)>/i, `<body$1 data-mock-exam="${escapeHtml(key)}">`);
     out = out.replace(/<!doctype html>/i, match => `${match}\n${generatedExamMarker}`);
     out = out.replace('class="feature-card reveal mx-auto', 'class="feature-card mx-auto');
-    out = fillExam(out, exam, relativeFile);
+    out = fillExam(out, { ...exam, title: seo.heading }, relativeFile);
     writeFileEnsureDir(relativeFile, out);
     prerenderedUrls.push({ loc: url, priority: '0.80' });
     generated++;

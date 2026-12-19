@@ -88,7 +88,10 @@ test('generates raw, route-specific content and exactly one canonical for every 
   }
   for (const [key, exam] of Object.entries(window.mockTestData.exams)) {
     if (key === 'reet') continue;
-    const { html } = check(exam.ctaLink.slice(1), exam.title);
+    const seo = window.mockTestData.examHubSeo(exam);
+    const { html } = check(exam.ctaLink.slice(1), seo.heading);
+    assert.ok(html.includes('<title>' + escaped(seo.title) + '</title>'));
+    assert.ok(html.includes('name="description" content="' + escaped(seo.description) + '"'));
     assert.ok(html.includes(`href="../${exam.categorySlug}.html"`));
     assert.ok(html.includes(escaped(exam.description)));
     assert.ok(html.includes(escaped(exam.practiceIntro)));

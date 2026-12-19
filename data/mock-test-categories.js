@@ -179,5 +179,105 @@ window.mockTestData = (() => {
     }));
   }
 
-  return { exams, categories, numberedPapers };
+  const reetMockDescriptions = {
+    1: 'REET Level 1/2 full-length mock with 150 questions covering CDP, Language I-II, Mathematics, EVS, Science and Social Studies for exam-pattern practice.',
+    2: 'REET mock test for improving speed and accuracy with balanced pedagogy, language, maths and environmental studies question coverage.',
+    3: 'Section-balanced REET practice paper designed to strengthen Child Development, teaching methods, language skills and subject knowledge.',
+    4: 'REET full paper simulation with 150 MCQs and 150-minute timing to practise attempt order, accuracy and syllabus-based revision.',
+    5: 'REET preparation mock focused on exam endurance, topic recall and mixed-difficulty questions across all major teacher eligibility sections.',
+    6: 'REET revision test for identifying weak areas in pedagogy, language, maths, EVS, science and social studies before final practice.',
+    7: 'REET exam-style mock test to build confidence with full-length timing, section-wise coverage and answer review support.',
+    8: 'Advanced REET practice set for consistent scoring, better time management and focused revision across the complete syllabus.',
+    9: 'Near-exam REET mock simulation for refining final strategy, reducing guesswork and checking readiness with 150 questions.',
+    10: 'Final REET full-length mock test for complete self-assessment with exam-pattern questions, timer discipline and detailed review.'
+  };
+
+  const ptetMockDescriptions = {
+    1: 'PTET exam-pattern full-length mock to balance reasoning, teaching aptitude, language skills, and Rajasthan awareness in one attempt.',
+    2: 'Focused PTET practice set for improving speed and accuracy with mixed-difficulty questions across all key sections.',
+    3: 'Section-balanced PTET mock designed for better time allocation and cleaner question selection under exam pressure.',
+    4: 'Concept-reinforcement PTET test to strengthen reasoning flow, pedagogy judgment, and language usage accuracy.',
+    5: 'Mid-preparation PTET mock for tracking consistency and building confidence in full-paper timed attempts.',
+    6: 'PTET revision mock aimed at sharper accuracy, faster solving rhythm, and reduced guesswork in mixed questions.',
+    7: 'Readiness-driven PTET set for identifying weak areas before final exam-phase practice and correction.',
+    8: 'Advanced PTET full-length practice for maintaining focus and stable performance through all sections.',
+    9: 'Near-exam PTET simulation to refine final strategy, attempt order, and time control across the complete paper.',
+    10: 'Final PTET mock for comprehensive self-evaluation before exam day with end-to-end pattern practice.'
+  };
+
+  const bstcMockDescriptions = {
+    1: 'Full BSTC pattern simulation with mixed pedagogy, reasoning, language, and Rajasthan GK practice in one timed set.',
+    2: 'Balanced BSTC revision test to strengthen accuracy across all major sections with steady difficulty progression.',
+    3: 'Exam-paced BSTC mock focused on question selection, time control, and consistent scoring across topics.',
+    4: 'Comprehensive BSTC practice set for concept recall, elimination skills, and section-wise performance tuning.',
+    5: 'Structured BSTC mock for mid-phase preparation with practical coverage of frequently tested objective formats.',
+    6: 'High-utility BSTC test designed to improve speed while maintaining accuracy in mixed-topic MCQ attempts.',
+    7: 'Readiness-focused BSTC mock that helps identify weak areas before final revision and full-length practice.',
+    8: 'Advanced BSTC revision set for improving consistency under timed conditions and tighter attempt strategy.',
+    9: 'Near-exam BSTC mock to practice endurance, maintain focus, and refine your final attempt plan.',
+    10: 'Final BSTC full-length practice set for complete self-check before exam day with overall readiness review.'
+  };
+
+  const thirdGradeMockDescriptions = {
+    1: '3rd Grade full-length starter mock with 150 questions and a 150-minute timer covering the updated REET Mains Level 1 pattern.',
+    2: '3rd Grade practice test with 150 questions and a 150-minute timer for balanced subject coverage, speed, and accuracy.',
+    3: 'Section-balanced 3rd Grade mock with 150 questions and a 150-minute timer for focused syllabus revision.',
+    4: '3rd Grade exam-pattern simulation with 150 questions and a 150-minute timer to practise attempt strategy and time control.',
+    5: 'Mid-preparation 3rd Grade mock with 150 questions and a 150-minute timer for tracking full-paper readiness.',
+    6: '3rd Grade revision test with 150 questions and a 150-minute timer to identify weak areas across the updated syllabus.',
+    7: '3rd Grade exam-style mock with 150 questions and a 150-minute timer for consistent section-wise practice.',
+    8: 'Advanced 3rd Grade practice set with 150 questions and a 150-minute timer for complete syllabus coverage.',
+    9: 'Near-exam 3rd Grade simulation with 150 questions and a 150-minute timer to refine final strategy and accuracy.'
+  };
+
+  function examHubSeo(exam) {
+    const heading = `${exam.title} Mock Tests`;
+    const profile = overviewByExam[exam.slug] ?? exam.description;
+    return {
+      heading,
+      title: `${heading} | ToolShala`,
+      description: `${profile} See question counts and time limits, then choose a published mock test.`
+    };
+  }
+
+  const descriptionsByExam = {
+    bstc: bstcMockDescriptions,
+    ptet: ptetMockDescriptions,
+    reet: reetMockDescriptions,
+    '3rd-grade': thirdGradeMockDescriptions
+  };
+
+  const overviewByExam = {
+    'jail-prahari': 'Practise reasoning, general science, and Rajasthan GK for the Rajasthan Jail Prahari exam.',
+    'sub-inspector': 'Practise Rajasthan Police Sub Inspector Paper-I (General Hindi) in a timed mock test.',
+    pti: 'Practise Rajasthan GK, current affairs, and educational psychology for PTI Paper-I.'
+  };
+
+  const marksByExam = { ras: 200, 'sub-inspector': 200, constable: 150, 'jail-prahari': 400 };
+
+  function escapeCardText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+  }
+
+  // Used by both the server-side export and browser-only GitHub Pages hubs.
+  // Times and counts are ToolShala's configured practice format, not a claim
+  // that an unpublished paper exists or that this is an official exam pattern.
+  function renderNumberedPaperCard(exam, { number }, href, { configuredFormat = false, discoverable = true } = {}) {
+    const title = escapeCardText(`${exam.title} Mock Test ${number}`);
+    const description = descriptionsByExam[exam.slug]?.[number] ?? overviewByExam[exam.slug] ?? exam.description;
+    const marks = marksByExam[exam.slug];
+    const format = `${exam.questionsCount} questions • ${exam.duration}${marks ? ` • ${marks} marks` : ''}`;
+    const badge = exam.categorySlug === 'teaching-exams' ? exam.difficulty : `Mock Test ${number}`;
+    return `          <article class="feature-card" data-paper-number="${number}">
+            <p class="template-badge">${escapeCardText(badge)}</p>
+            <h3 class="mt-3">${title}</h3>
+            <p class="mock-paper-description">${escapeCardText(description)}</p>
+            <p class="template-meta">${configuredFormat ? 'Practice format: ' : ''}${escapeCardText(format)}</p>
+            <div class="template-actions mt-4"><a href="${escapeCardText(href)}"${discoverable ? '' : ' rel="nofollow"'} class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a></div>
+          </article>`;
+  }
+
+  return { exams, categories, numberedPapers, renderNumberedPaperCard, examHubSeo };
 })();
