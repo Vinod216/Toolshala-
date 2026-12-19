@@ -97,3 +97,17 @@ footer nav > span { margin-right: auto; }
   .section-title { flex-wrap: wrap; }
   .query input { font-size: 16px; }
 }
+
+/* Keep homepage navigation and FAQ readable without JavaScript. */
+.home-skip { position: fixed; inset: 8px auto auto 8px; z-index: 1000; padding: 10px 14px; border-radius: 8px; background: white; transform: translateY(calc(-100% - 12px)); }
+.home-skip:focus { transform: none; }
+.finder-hindi { margin-top: 6px; color: #535874; }
+.home-faq { padding-block: clamp(24px, 5vw, 48px); border-top: 1px solid #e7e8f1; }
+.home-faq h2 { font-size: clamp(22px, 3vw, 29px); font-weight: 750; margin-bottom: 12px; }
+.home-faq details { max-width: 52rem; padding-inline: 16px; border: 1px solid #e1e4f0; border-radius: 12px; }
+.home-faq details + details { margin-top: 10px; }
+.home-faq summary { padding-block: 12px; font-weight: 650; cursor: pointer; }
+.home-faq details p { padding-bottom: 14px; color: #4a4d64; }
+.home-faq a { color: #5041ce; text-decoration: underline; }
+.home-footer-meta { padding-top: 14px; border-top: 1px solid #e1e4f0; }
+footer input { min-width: 0; }

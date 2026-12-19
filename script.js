@@ -1,6 +1,11 @@
+// Capture the root from this classic script before the ready event, so Pages
+// project sites and a root-domain deployment use the same navigation code.
+const toolShalaRoot = document.currentScript?.src ? new URL('.', document.currentScript.src).pathname : '/';
 document.addEventListener('DOMContentLoaded', () => {
 
   const SITE_ORIGIN = 'https://toolshala.in';
+
+  const siteHref = (href) => /^\/(?!\/)/.test(href) ? toolShalaRoot + href.slice(1) : href;
 
   const setSeoMetaContent = (selector, value) => {
     if (!value) return;
@@ -34,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keep the static canonical, including on extensionless and tracking URLs.
   const pagePath = (value) => {
-    const path = value.replace(/\/+$/, '');
+    const relative = value.startsWith(toolShalaRoot) ? '/' + value.slice(toolShalaRoot.length) : value;
+    const path = relative.replace(/\/+$/, '');
     if (!path || path === '/index.html' || path === '/index') return '/';
     return /\.[^/]+$/.test(path) ? path : path + '.html';
   };
@@ -71,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const topNav = document.querySelector('.top-nav');
 
   const getRelativeRootPath = () => {
+    if (toolShalaRoot !== '/') return toolShalaRoot;
     const depth = window.location.pathname.split('/').length - 2;
     return '../'.repeat(Math.max(depth, 0)) || './';
   };
@@ -106,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const targetPath = isMockTestSectionPage() ? 'mock-test.html'
-      : window.location.pathname.startsWith('/guides/') ? 'career.html'
-      : window.location.pathname.startsWith('/tools/') || toolsRelatedPages.has(currentPath) ? 'tools.html'
+      : pagePath(window.location.pathname).startsWith('/guides/') ? 'career.html'
+      : pagePath(window.location.pathname).startsWith('/tools/') || toolsRelatedPages.has(currentPath) ? 'tools.html'
       : routeMap[currentPath] || currentPath;
 
     document.querySelectorAll('.nav-link.nav-active').forEach((node) => {
@@ -237,8 +244,8 @@ window.ToolShalaTemplateFeedback = {
     const base = getRelativeRootPath();
     const body = document.body;
     const rajasthanExamSlug = body?.getAttribute('data-rajasthan-exam') || '';
-    const categorySlug = body?.getAttribute('data-mock-category') || (rajasthanExamSlug ? 'rajasthan-govt-exams' : '');
     const examSlug = body?.getAttribute('data-mock-exam') || rajasthanExamSlug || new URLSearchParams(window.location.search).get('exam') || '';
+    const categorySlug = body?.getAttribute('data-mock-category') || window.mockTestData?.exams?.[examSlug]?.categorySlug || '';
     const categoryLabelMap = {
       'teaching-exams': 'Teaching Exams',
       'rajasthan-govt-exams': 'Rajasthan Govt Exams',
@@ -260,12 +267,12 @@ window.ToolShalaTemplateFeedback = {
 
     header.innerHTML = `
       <nav class="nav-shell" aria-label="Main navigation">
-        <a href="/" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
+        <a href="${siteHref('/')}" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
         <button class="menu-toggle inline-flex items-center justify-center p-2 md:hidden" data-menu-toggle aria-label="Toggle menu"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
-        <div class="hidden items-center gap-2 md:flex" data-menu><a class="nav-link" href="/">Home</a><a class="nav-link" href="${base}tools.html">Tools</a><a class="nav-link" href="${base}career.html">Career</a><a class="nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active" href="${base}mock-test.html">Mock Test</a><a class="nav-link" href="${base}about.html">About</a><a class="nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary ml-1">Browse Categories</a></div>
+        <div class="hidden items-center gap-2 md:flex" data-menu><a class="nav-link" href="${siteHref('/')}">Home</a><a class="nav-link" href="${base}tools.html">Tools</a><a class="nav-link" href="${base}career.html">Career</a><a class="nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active" href="${base}mock-test.html">Mock Test</a><a class="nav-link" href="${base}about.html">About</a><a class="nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary ml-1">Browse Categories</a></div>
       </nav>
       <div class="px-4 pb-3 text-xs font-medium text-slate-500 sm:px-6"><div class="mx-auto flex max-w-7xl items-center gap-2"><span>Mock Test</span>${categoryCrumb}${examCrumb}<span class="ml-auto hidden sm:inline">${currentContext}</span></div></div>
-      <div class="menu-panel md:hidden" data-mobile-panel><div class="space-y-1 px-4 py-4"><a class="nav-link mobile-nav-link" href="/">Home</a><a class="nav-link mobile-nav-link" href="${base}tools.html">Tools</a><a class="nav-link mobile-nav-link" href="${base}career.html">Career</a><a class="nav-link mobile-nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active mobile-nav-link" href="${base}mock-test.html">Mock Test</a><a class="nav-link mobile-nav-link" href="${base}about.html">About</a><a class="nav-link mobile-nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary mt-2 w-full text-center">Browse Categories</a></div></div>
+      <div class="menu-panel md:hidden" data-mobile-panel><div class="space-y-1 px-4 py-4"><a class="nav-link mobile-nav-link" href="${siteHref('/')}">Home</a><a class="nav-link mobile-nav-link" href="${base}tools.html">Tools</a><a class="nav-link mobile-nav-link" href="${base}career.html">Career</a><a class="nav-link mobile-nav-link" href="${base}templates.html">Templates</a><a class="nav-link nav-active mobile-nav-link" href="${base}mock-test.html">Mock Test</a><a class="nav-link mobile-nav-link" href="${base}about.html">About</a><a class="nav-link mobile-nav-link" href="${base}contact.html">Contact</a><a href="${base}mock-test.html#mock-test-library" class="btn-primary mt-2 w-full text-center">Browse Categories</a></div></div>
     `;
   };
 
@@ -346,11 +353,11 @@ window.ToolShalaTemplateFeedback = {
   const setupPremiumFooter = () => {
     const footerBasePath = getRelativeRootPath();
     const currentPath = pagePath(window.location.pathname);
-    const currentMockCategory = document.body?.getAttribute('data-mock-category') || '';
     const currentExamSlug = document.body?.getAttribute('data-mock-exam') || document.body?.getAttribute('data-rajasthan-exam') || new URLSearchParams(window.location.search).get('exam') || '';
     const categories = window.mockTestData?.categories || [];
     const categoryBySlug = Object.fromEntries(categories.map((category) => [category.slug, category]));
     const examData = window.mockTestData?.exams || {};
+    const currentMockCategory = document.body?.getAttribute('data-mock-category') || examData[currentExamSlug]?.categorySlug || '';
     const isRajasthanPage = currentMockCategory === 'rajasthan-govt-exams';
     const isCentralPage = currentMockCategory === 'central-govt-exams';
     const isCivilPage = currentMockCategory === 'civil-services-exams';
@@ -588,7 +595,7 @@ window.ToolShalaTemplateFeedback = {
       <div class="footer-shell">
         <div class="footer-grid grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <a href="/" class="brand-logo" aria-label="ToolShala home">
+            <a href="${siteHref('/')}" class="brand-logo" aria-label="ToolShala home">
               <span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span>
             </a>
             <p class="footer-intro mt-3 max-w-xs text-sm text-slate-600">
@@ -600,14 +607,14 @@ window.ToolShalaTemplateFeedback = {
           <div>
             <h3 class="foot-title">Quick Links</h3>
             <ul class="foot-list">
-              ${quickLinks.map((item) => `<li><a href="${item.href}">${item.label}</a></li>`).join('')}
+              ${quickLinks.map((item) => `<li><a href="${siteHref(item.href)}">${item.label}</a></li>`).join('')}
             </ul>
           </div>
 
           <div>
             <h3 class="foot-title">${examLinkHeading}</h3>
             <ul class="foot-list">
-              ${examLinks.map((item) => `<li><a href="${item.href}">${item.label}</a></li>`).join('')}
+              ${examLinks.map((item) => `<li><a href="${siteHref(item.href)}">${item.label}</a></li>`).join('')}
             </ul>
           </div>
 

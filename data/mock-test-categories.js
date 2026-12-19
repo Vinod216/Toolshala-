@@ -101,8 +101,8 @@ window.mockTestData = (() => {
     },
     'jail-prahari': {
       ...createExam('jail-prahari', 'Jail Prahari', 'Rajasthan Govt Exams', 'Beginner', 120, 100),
-      description: 'Rajasthan Jail Prahari (Warden) mock tests with 100 questions (400 Marks) and a 120-minute timer (1/4th (-1 Mark) Negative Marking).',
-      practiceIntro: 'Attempt Rajasthan Jail Prahari (Warden) mock tests with 100 questions, 400 Marks, and a 120-minute timer (1/4th (-1 Mark) Negative Marking).'
+      description: 'Rajasthan Jail Prahari (Warden) syllabus and exam pattern: 100 questions, 400 marks and 120 minutes.',
+      practiceIntro: 'Review the Jail Prahari syllabus and check the exam page for available practice papers.'
     },
     'lab-assistant': {
       ...createExam('lab-assistant', 'Lab Assistant', 'Rajasthan Govt Exams', 'Intermediate', 120, 100),
@@ -153,7 +153,7 @@ window.mockTestData = (() => {
     { slug: 'rajasthan-govt-exams', title: 'Rajasthan Govt Exams', description: 'State-level mock tests for key Rajasthan recruitment exams.', exams: ['ras','sub-inspector','constable','cet-12th','cet-graduation','vdo','patwar','jail-prahari','lab-assistant','woman-supervisor','librarian','stenographer','ldc'] },
     { slug: 'central-govt-exams', title: 'Central Govt Exams', description: 'Prepare for central recruitments with structured mock tests.', exams: ['ssc-cgl','ssc-gd','delhi-police','ssc-chsl','mts','ntpc','technician-grade-3','technician-grade-1','crpf-constable','army','nda','airforce-x','airforce-y','airforce-x-y'] },
     { slug: 'civil-services-exams', title: 'Civil Services Exams', description: 'Civil services prelims-oriented practice and revision mocks.', exams: ['ras','eo-ro','uppcs','ro-aro','bpsc','upsc','ncert'] },
-    { slug: 'nursing-exams', title: 'Nursing Exams', description: 'Targeted nursing recruitment and entrance mock tests.', exams: ['norcet-11','norcet-12','rrb','rajasthan-staff-nurse','dsssb','aiims-cre','ssc-nursing-officer'] },
+    { slug: 'nursing-exams', title: 'Nursing Exams', description: 'Targeted nursing recruitment and entrance mock tests.', exams: ['norcet-11','norcet-12','rrb','rajasthan-staff-nurse','aiims-cre','ssc-nursing-officer'] },
     { slug: 'school-test', title: 'School Test', description: 'Class-wise practice tests for school-level preparation.', exams: ['class-6','class-7','class-8','class-9','class-10','class-11-arts','class-12-arts','class-11-science','class-12-science','class-11-commerce','class-12-commerce'] },
     { slug: 'other-state-govt-exams', title: 'Other State Govt Exams', description: 'Mock tests for state-level exams beyond Rajasthan.', exams: ['up-sub-inspector','up-constable','up-home-guard','high-court-ro-aro','high-court-group-c-d','forest-guard','up-vdo'] },
     { slug: 'agriculture-exams', title: 'Agriculture Exams', description: 'Agriculture and allied sector mock tests for aspirants.', exams: ['rssb-teaching-associate','jet','agriculture-supervisor','veterinary-officer','pashu-parichar','food-safety-officer','grade-1-school-lecturer','cuet-ug-agriculture'] },
@@ -161,7 +161,7 @@ window.mockTestData = (() => {
     { slug: 'miscellaneous-exams', title: 'Miscellaneous Exams', description: 'Additional topic-based and specialized exam practice tracks.', exams: ['state-judicial-services','ssc-je','rssb-je','rpsc-ae','reasoning','mathematics','general-hindi','general-english','computer-knowledge','history','geography','psychology','pedagogy','teaching-methods'] }
   ].map((category) => ({ ...category, featuredCount: category.exams.length, ctaText: 'Explore Category', ctaLink: `./mock-test/${category.slug}.html` }));
 
-  // Cross-listed tracks (e.g. RAS and DSSSB) keep their primary category URL.
+  // Cross-listed tracks (e.g. RAS) keep their primary category URL.
   const categoryByTitle = new Map(categories.map(category => [category.title, category]));
   for (const exam of Object.values(exams)) {
     const category = categoryByTitle.get(exam.category);

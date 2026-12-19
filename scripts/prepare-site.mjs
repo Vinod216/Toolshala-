@@ -1,4 +1,4 @@
-// Produce the same static HTML for Netlify and Pages. Never edit source files here.
+// Produce the static site for Netlify or GitHub Pages without editing source files.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -44,12 +44,19 @@ function renderHub(html, file) {
   const [, kind, key] = match;
   const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
   const stem = withoutExtension(file) + (['kvs', 'dsssb'].includes(key) ? '-prt' : '') + '-mock-test-';
-  const papers = [...routes].filter(name => name.startsWith(stem))
+  const papers = [...routes]
+    .filter(name => name.startsWith(stem) && /^[1-9]\d*\.html$/.test(name.slice(stem.length)) && fs.existsSync(path.join(root, name)))
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   html = fill(html, prefix + '-exam-title', escape(exams[key].title) + ' Mock Tests');
   html = fill(html, prefix + '-exam-intro', escape(exams[key].description));
-  return fill(html, prefix + '-exam-mocks', papers.map(name =>
-    link(name, `${exams[key].title} Mock Test ${withoutExtension(name.slice(stem.length))}`)).join('\n'));
+  const links = papers.map(name =>
+    link(name, `${exams[key].title} Mock Test ${withoutExtension(name.slice(stem.length))}`)).join('\n');
+  // This placeholder shows useful copy in the source checkout, but published
+  // papers (when present) replace it in the deploy; no invented set URLs.
+  if (kind === 'rajasthan' && links) {
+    html = html.replace(/<p data-awaiting-mock-papers\b[^>]*>[\s\S]*?<\/p>/i, () => links);
+  }
+  return fill(html, prefix + '-exam-mocks', links);
 }
 
 function pageTitle(file) {
@@ -143,6 +150,19 @@ function writePagesExamForwards(output) {
   }
 }
 
+// Static markup must stay within a GitHub Pages project path. Use portable
+// relative URLs rather than guessing the repository name. Never alter inline
+// scripts, production canonicals, protocol-relative URLs, or Netlify APIs.
+function portablePageLinks(html, file) {
+  const depth = file.split('/').length - 1;
+  const prefix = '../'.repeat(depth) || './';
+  const makePortable = tag => tag.replace(
+    /(\s(?:href|src|poster)\s*=\s*)(["'])\/(?!\/|api\/|\.netlify\/)([^"']*)\2/gi,
+    (_, attr, quote, value) => attr + quote + prefix + value + quote);
+  return html.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)|<!--[\s\S]*?-->|<[a-z][^>]*>/gi,
+    (tag, open, code, close) => open ? makePortable(open) + code + close : tag.startsWith('<!--') ? tag : makePortable(tag));
+}
+
 export function build(output, { pages = false } = {}) {
   fs.mkdirSync(output, { recursive: true });
   for (const file of fs.readdirSync(root)) {
@@ -183,9 +203,14 @@ export function build(output, { pages = false } = {}) {
       html = html.replace('<article class="feature-card"><h3>Loading guide topics...</h3></article>', () => directory(guides.slice(0, 6)));
       html = html.replace('<article class="item-card"><h3>Loading guides...</h3></article>', () => directory(guides.slice(6)));
     }
-    save(file, html);
+    save(file, pages ? portablePageLinks(html, file) : html);
   }
-  if (pages) writePagesExamForwards(output);
+  if (pages) {
+    for (const shell of ['404.html', 'guide.html', 'tool.html', 'mock-test/exam.html']) {
+      save(shell, portablePageLinks(read(shell), shell));
+    }
+    writePagesExamForwards(output);
+  }
   return legacy;
 }
 

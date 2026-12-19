@@ -1,3 +1,5 @@
+const siteRoot = new URL('./', import.meta.url);
+const resolveSitePath = path => new URL(path.replace(/^\/+/, ''), siteRoot);
 const box = document.querySelector('.lookup');
 const input = document.querySelector('#home-search');
 const clear = document.querySelector('#clear-search');
@@ -16,14 +18,17 @@ function add(path, title, keywords = '') {
 
 // Immediately usable, even if the larger directory is still loading.
 for (const link of document.querySelectorAll('main a[data-keywords]')) {
-  add(link.pathname + link.hash, link.textContent.trim().replace(/\s*→$/, ''), link.dataset.keywords);
+  add('/' + link.pathname.slice(siteRoot.pathname.length) + link.hash, link.textContent.trim().replace(/\s*→$/, ''), link.dataset.keywords);
 }
 box.hidden = false;
 let directory;
 function loadDirectory() {
   if (directory) return;
-  directory = fetch('/search-index.json')
-    .then(response => response.json())
+  directory = fetch(resolveSitePath('search-index.json'))
+    .then(response => {
+      if (!response.ok) throw new Error(`Search index unavailable (${response.status})`);
+      return response.json();
+    })
     .then(items => {
       for (const [path, title] of items) add(path, title);
       if (document.activeElement === input && !panel.hidden) showMatches();
@@ -48,7 +53,7 @@ function showMatches() {
   for (const item of matches.slice(0, 8)) {
     const row = document.createElement('li');
     const link = document.createElement('a');
-    link.href = item.path;
+    link.href = resolveSitePath(item.path).href;
     link.textContent = item.title;
     row.append(link);
     list.append(row);
