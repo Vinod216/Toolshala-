@@ -14,7 +14,7 @@ const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname.slice(1) || 'index.html'));
 const { window } = vm.createContext({ window: {} });
 vm.runInNewContext(read('data/mock-test-categories.js'), { window });
-const { categories, exams } = window.mockTestData;
+const { categories, exams, numberedPapers } = window.mockTestData;
 
 function link(file, title) {
   if (!routes.has(file)) throw new Error(`Missing directory target: ${file}`);
@@ -31,28 +31,17 @@ function fill(html, id, content) {
 // Pages when the repository is published directly, without this build step.
 const rajasthanCardBlock = /(<!-- rajasthan-cards:start -->)[\s\S]*?(<!-- rajasthan-cards:end -->)/;
 
-function renderRajasthanCards(html, file, exam) {
-  const stem = withoutExtension(path.posix.basename(file));
-  const dir = path.posix.dirname(file);
-  const cards = Array.from({ length: 10 }, (_, index) => {
-    const number = index + 1;
-    const paper = `${stem}-mock-test-${number}.html`;
-    const available = fs.existsSync(path.join(root, dir, paper));
-    const title = escape(`${exam.title} Mock Test ${number}`);
-    const description = available
-      ? `Practise ${escape(exam.title)} with this timed mock test.`
-      : 'This paper has not been published yet.';
-    const action = available
-      ? `<a href="./${paper}" class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a>`
-      : '<span class="template-meta">Not yet available</span>';
-    return `          <article class="feature-card" data-paper-number="${number}" data-paper-available="${available}">
-            <p class="template-badge">Mock Test ${number}</p>
+function paperCard({ number, path }, exam, { sibling = false, showExam = false } = {}) {
+  const title = showExam ? escape(`${exam.title} Mock Test ${number}`) : `Mock Test ${number}`;
+  const href = sibling ? './' + path.split('/').at(-1) : path;
+  return `          <article class="feature-card" data-paper-number="${number}">
             <h3 class="mt-3">${title}</h3>
-            <p>${description}</p>
-            <p class="template-meta">${escape(String(exam.questionsCount))} questions • ${escape(exam.duration)}</p>
-            <div class="template-actions mt-4">${action}</div>
+            <div class="template-actions mt-4"><a href="${href}" class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a></div>
           </article>`;
-  }).join('\n');
+}
+
+function renderRajasthanCards(html, exam) {
+  const cards = numberedPapers(exam).map(paper => paperCard(paper, exam, { sibling: true, showExam: true })).join('\n');
   return html.replace(rajasthanCardBlock, (_, start, end) => `${start}\n${cards}\n          ${end}`);
 }
 
@@ -62,7 +51,7 @@ function syncRajasthanCards() {
     const file = exam.ctaLink.slice(1);
     const html = read(file);
     if (!rajasthanCardBlock.test(html)) continue;
-    const updated = renderRajasthanCards(html, file, exam);
+    const updated = renderRajasthanCards(html, exam);
     if (updated !== html) fs.writeFileSync(path.join(root, file), updated);
   }
 }
@@ -80,19 +69,26 @@ function renderHub(html, file) {
     return fill(html, 'category-exam-sections', links.join('\n'));
   }
   const match = html.match(/<body [^>]*data-(mock|rajasthan)-exam="([^"]+)"/);
-  if (!match || html.includes('id="mock-exam-page"')) return html;
+  if (!match) return html;
   const [, kind, key] = match;
-  if (kind === 'rajasthan' && rajasthanCardBlock.test(html)) return renderRajasthanCards(html, file, exams[key]);
+  const exam = exams[key];
+  if (!exam || exam.ctaLink !== '/' + file) return html;
+  if (kind === 'rajasthan' && rajasthanCardBlock.test(html)) return renderRajasthanCards(html, exam);
+  const cards = numberedPapers(exam).map(paper => paperCard(paper, exam)).join('\n');
+  if (html.includes('id="mock-exam-page"')) {
+    if (html.includes('id="numbered-exam-mocks"')) return html;
+    return html.replace(/(<article id="mock-exam-page"[^>]*>[\s\S]*?<\/article>)/, (_, article) => `${article}
+      <section id="numbered-exam-mocks" class="mt-8" aria-labelledby="numbered-exam-mocks-title">
+        <div class="section-head"><h2 id="numbered-exam-mocks-title">Mock tests and practice sets</h2><p>Choose a test from 1 to 10. Papers that are not yet published may not open.</p></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+${cards}
+        </div>
+      </section>`);
+  }
   const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
-  const stem = withoutExtension(file) + (['kvs', 'dsssb'].includes(key) ? '-prt' : '') + '-mock-test-';
-  const papers = [...routes]
-    .filter(name => name.startsWith(stem) && /^[1-9]\d*\.html$/.test(name.slice(stem.length)) && fs.existsSync(path.join(root, name)))
-    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-  html = fill(html, prefix + '-exam-title', escape(exams[key].title) + ' Mock Tests');
-  html = fill(html, prefix + '-exam-intro', escape(exams[key].description));
-  const links = papers.map(name =>
-    link(name, `${exams[key].title} Mock Test ${withoutExtension(name.slice(stem.length))}`)).join('\n');
-  return fill(html, prefix + '-exam-mocks', links);
+  html = fill(html, prefix + '-exam-title', escape(exam.title) + ' Mock Tests');
+  html = fill(html, prefix + '-exam-intro', escape(exam.description));
+  return fill(html, prefix + '-exam-mocks', cards);
 }
 
 function pageTitle(file) {
@@ -150,13 +146,9 @@ function redirects(legacy) {
       redirect(source, fallback);
     }
   }
-  for (const [source, target] of [
-    ['mock-test/school-tuitions.html', 'mock-test/school-test.html'],
-    ['mock-test/teaching-exams/3rd-grade-mock-test-10.html', 'mock-test/teaching-exams/3rd-grade-mock-test-8.html']
-  ]) {
-    redirect('/' + source, target);
-    redirect('/' + withoutExtension(source), target);
-  }
+  redirect('/mock-test/school-tuitions.html', 'mock-test/school-test.html');
+  redirect('/mock-test/school-tuitions', 'mock-test/school-test.html');
+  // Set 10 now has its own slot. Do not send it to the retired duplicate set 8.
   // Keep the legacy standalone forms available at their explicit .html paths.
   for (const slug of ['instagram-caption-generator', 'leave-application-generator', 'resume-headline-generator']) {
     redirect('/' + slug, 'tools/' + slug + '.html');

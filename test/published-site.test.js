@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ test('published pages have one canonical and are reachable from home without JS'
   assert.doesNotMatch(home, /search_term_string/);
   assert.match(home, /id="home-faq"/);
   assert.match(read('mock-test.html'), /href="\.\/mock-test\/teaching-exams\.html"/);
-  assert.doesNotMatch(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
+  assert.match(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
   const search = JSON.parse(read('search-index.json'));
   for (const [route, label] of search) {
     assert.ok(label && urls.has(origin + route), route);
@@ -83,7 +84,7 @@ test('published pages have one canonical and are reachable from home without JS'
   assert.match(read('mock-test/central-govt-exams.html'), /href="\/mock-test\/central-govt-exams\/ssc-cgl\.html"/);
   assert.match(read('mock-test/civil-services-exams.html'), /href="\/mock-test\/rajasthan-govt-exams\/ras\.html"/);
   assert.equal(rules.get('/mock-test/exam.html exam=bstc'), '/mock-test/teaching-exams/bstc.html');
-  assert.equal(rules.get('/mock-test/teaching-exams/3rd-grade-mock-test-10.html'), '/mock-test/teaching-exams/3rd-grade-mock-test-8.html');
+  assert.equal(rules.has('/mock-test/teaching-exams/3rd-grade-mock-test-10.html'), false);
 });
 
 test('GitHub Pages build forwards old exam HTML URLs without listing them in the sitemap', t => {
@@ -119,7 +120,7 @@ test('Pages project navigation stays in the project with production canonicals i
   assert.doesNotMatch(document, /\s(?:href|src)="\/(?!\/|api\/)/);
 });
 
-test('exam hubs link only to published mock papers and Nursing does not list DSSSB PRT', t => {
+test('every exam hub links its ten slots; only real papers appear in the sitemap', t => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-exams-'));
   t.after(() => fs.rmSync(output, { recursive: true, force: true }));
   build(output);
@@ -132,20 +133,29 @@ test('exam hubs link only to published mock papers and Nursing does not list DSS
   for (const slug of slugs) {
     const page = `${folder}/${slug}.html`;
     for (const html of [read(page), fs.readFileSync(new URL('../' + page, import.meta.url), 'utf8')]) {
-      const cards = [...html.matchAll(/<article[^>]+data-paper-number="(\d+)" data-paper-available="(true|false)">([\s\S]*?)<\/article>/g)];
+      const cards = [...html.matchAll(/<article[^>]+data-paper-number="(\d+)">([\s\S]*?)<\/article>/g)];
       assert.deepEqual(cards.map(([, n]) => Number(n)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], page);
-      for (const [, n, available, card] of cards) {
-        const paper = `${slug}-mock-test-${n}.html`;
-        const exists = fs.existsSync(path.join(output, folder, paper));
-        assert.equal(available === 'true', exists, paper);
-        if (exists) assert.ok(card.includes(`href="./${paper}"`), paper);
-        else {
-          assert.match(card, /Not yet available/);
-          assert.doesNotMatch(card, /href=/, paper);
-        }
+      for (const [, n, card] of cards) {
+        assert.ok(card.includes(`href="./${slug}-mock-test-${n}.html"`), page);
+        assert.match(card, />Attempt Test<\/a>/);
       }
     }
   }
+  const context = vm.createContext({ window: {} });
+  vm.runInContext(fs.readFileSync(new URL('../data/mock-test-categories.js', import.meta.url), 'utf8'), context);
+  const { exams, numberedPapers } = context.window.mockTestData;
+  for (const exam of Object.values(exams)) {
+    const file = exam.ctaLink.slice(1);
+    const hub = read(file);
+    const hrefs = [...hub.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].map(([, href]) => new URL(href, 'https://toolshala.in/' + file).pathname);
+    for (const paper of numberedPapers(exam)) assert.ok(hrefs.includes(paper.path), paper.path);
+  }
+  const sitemap = read('sitemap.xml');
+  for (const paper of ['sub-inspector-mock-test-4.html', 'jail-prahari-mock-test-1.html']) {
+    assert.ok(fs.existsSync(path.join(output, folder, paper)));
+    assert.ok(sitemap.includes(`https://toolshala.in/${folder}/${paper}</loc>`));
+  }
+  assert.doesNotMatch(sitemap, /jail-prahari-mock-test-10\.html|ssc-cgl-mock-test-10\.html/);
   const warder = read(`${folder}/jail-prahari.html`);
   assert.match(warder, /href="\.\/jail-prahari-syllabus\.html"/);
   for (const slug of ['cet-12th', 'cet-graduation', 'patwar', 'vdo']) {

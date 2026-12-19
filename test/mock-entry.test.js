@@ -12,7 +12,8 @@ test('exam links remain available without featured papers or removed share image
   assert.equal(new Set(links).size, 10);
   for (const file of links) assert.ok(fs.existsSync(new URL(file, root)), file);
   assert.match(hub, /<h1[^>]*>Mock Test<\/h1>/);
-  assert.match(hub, /<aside class="hero-showcase"[\s\S]*?<h2>Practice Snapshot<\/h2>/);
+  assert.doesNotMatch(hub, /Practice Snapshot|Mock test highlights/);
+  assert.doesNotMatch(read('index.html'), /Why Students Choose ToolShala|ToolShala dashboard preview/);
   assert.match(hub, /<h2>Browse by Category<\/h2>/);
   const hero = hub.slice(hub.indexOf('<section class="page-hero'), hub.indexOf('id="mock-test-library"'));
   assert.doesNotMatch(hero, /Choose an exam/);
@@ -133,4 +134,22 @@ test('homepage puts the main resources first as crawlable links', () => {
   assert.deepEqual(paths(featured), [...primary, 'templates.html']);
   assert.ok(html.indexOf('id="featured-categories"') < html.indexOf('id="quick-actions"'));
   assert.match(html, /<title>[^<]*Free Mock Tests/);
+});
+
+test('branch-based GitHub Pages renders ten future links on a generated exam hub', () => {
+  let cards = '';
+  const examPage = { insertAdjacentHTML(where, html) {
+    assert.equal(where, 'afterend');
+    cards = html;
+  } };
+  const document = {
+    currentScript: { src: 'https://example.github.io/Toolshala-/mock-test-data-renderer.js' },
+    body: { dataset: { mockExam: 'ssc-cgl' }, getAttribute: () => null },
+    getElementById: id => id === 'mock-exam-page' ? examPage : null
+  };
+  const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams, URL });
+  vm.runInContext(read('data/mock-test-categories.js'), context);
+  vm.runInContext(read('mock-test-data-renderer.js'), context);
+  assert.equal([...cards.matchAll(/data-paper-number=/g)].length, 10);
+  assert.match(cards, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl-mock-test-10\.html"/);
 });
