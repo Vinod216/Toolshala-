@@ -56,21 +56,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/1st-grade.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/2nd-grade.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/3rd-grade.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/agriculture-supervisor.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -101,27 +86,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/assistant-professor.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/bpsc.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/bstc.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/cet-12th.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/cet-graduation.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -186,17 +151,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/constable.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/crpf-constable.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/ctet.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -207,11 +162,6 @@
   </url>
   <url>
     <loc>https://toolshala.in/mock-test/exams/delhi-police.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/dsssb.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -286,11 +236,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/kvs.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/lab-assistant.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -356,11 +301,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/patwar.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/pedagogy.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -371,32 +311,12 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/ptet.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/pti.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/rajasthan-staff-nurse.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/ras.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/reasoning.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/reet.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -461,11 +381,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/exams/sub-inspector.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/exams/teaching-methods.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -477,11 +392,6 @@
   </url>
   <url>
     <loc>https://toolshala.in/mock-test/exams/technician-grade-3.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/ugc-net.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -512,11 +422,6 @@
   </url>
   <url>
     <loc>https://toolshala.in/mock-test/exams/upsc.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/exams/vdo.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -967,11 +872,6 @@
   </url>
   <url>
     <loc>https://toolshala.in/mock-test/school-test.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-tuitions.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -3606,22 +3506,7 @@
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/instagram-caption-generator.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/leave-application-generator.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/opportunity-details.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/resume-headline-generator.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>

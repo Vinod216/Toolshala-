@@ -187,23 +187,16 @@
     6: '3rd Grade revision test with 150 questions and a 150-minute timer to identify weak areas across the updated syllabus.',
     7: '3rd Grade exam-style mock with 150 questions and a 150-minute timer for consistent section-wise practice.',
     8: 'Advanced 3rd Grade practice set with 150 questions and a 150-minute timer for complete syllabus coverage.',
-    9: 'Near-exam 3rd Grade simulation with 150 questions and a 150-minute timer to refine final strategy and accuracy.',
-    10: 'Final 3rd Grade full-length mock with 150 questions and a 150-minute timer for complete self-assessment.'
+    9: 'Near-exam 3rd Grade simulation with 150 questions and a 150-minute timer to refine final strategy and accuracy.'
   };
 
   function cardForExam(exam, ctaText = 'Start Mock Test') {
     return `<article class="feature-card reveal"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${exam.description}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${exam.ctaLink}" class="btn-primary" aria-label="${ctaText} for ${exam.title}">${ctaText}</a></div></article>`;
   }
 
-  // Some Rajasthan exams still use the shared, pre-rendered exam directory.
-  const rajasthanHubs = new Set(['cet-12th', 'cet-graduation', 'constable', 'patwar', 'ras', 'sub-inspector', 'vdo']);
-  const examPath = (category, slug) => {
-    const dedicated = category === 'teaching-exams' || (category === 'rajasthan-govt-exams' && rajasthanHubs.has(slug));
-    return `/mock-test/${dedicated ? category : 'exams'}/${encodeURIComponent(slug)}.html`;
-  };
-
   const grid = document.getElementById('mock-test-categories');
   if (grid) {
+    grid.replaceChildren();
     // Filter existing cards. Replacing them after the reveal observer runs
     // leaves the new results transparent and inaccessible to sighted users.
     const normalize = (value) => value.toLowerCase().replace(/[-./]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -238,7 +231,7 @@
             const exam = data.exams[key];
             if (!exam || !contains([cat.title, key, exam.title, aliases[key] || ''].join(' '))) continue;
             const link = document.createElement('a');
-            link.href = examPath(cat.slug, exam.slug);
+            link.href = exam.ctaLink;
             link.textContent = exam.title;
             link.className = 'btn-secondary';
             matches.append(link);
@@ -304,7 +297,7 @@
         const exam = data.exams[key];
         if (!exam) return '';
 
-        const examLink = examPath(categorySlug, exam.slug);
+        const examLink = exam.ctaLink;
 
         const examDescription = categorySlug === 'teaching-exams'
           ? (teachingExamHighlights[exam.slug] || exam.description)
@@ -327,7 +320,7 @@
                           : categorySlug === 'miscellaneous-exams'
                             ? (miscellaneousExamHighlights[exam.slug] || exam.description)
             : exam.description;
-        return `<section class="mb-8" id="exam-${exam.slug}"><div class="section-head reveal"><h3>${idx + 1}. ${exam.title}</h3><p>${exam.practiceIntro}</p></div><div class="grid gap-5 lg:grid-cols-2"><article class="feature-card reveal h-full"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${examDescription}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'} • 10 mock tests</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Explore ${exam.title} mock tests">Explore ${exam.title}</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">Practice Sets</p><h3 class="mt-3">${exam.title} Practice Sets</h3><p>Dedicated practice sets for ${exam.title} to improve accuracy, speed, and exam confidence with regular attempts.</p><p class="template-meta">Topic-wise + full-length • Exam-focused preparation</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Practice ${exam.title} now">Practice Now</a></div></article></div></section>`;
+        return `<section class="mb-8" id="exam-${exam.slug}"><div class="section-head reveal"><h3>${idx + 1}. ${exam.title}</h3><p>${exam.practiceIntro}</p></div><div class="grid gap-5 lg:grid-cols-2"><article class="feature-card reveal h-full"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${examDescription}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Explore ${exam.title} mock tests">Explore ${exam.title}</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">Practice Sets</p><h3 class="mt-3">${exam.title} Practice Sets</h3><p>Dedicated practice sets for ${exam.title} to improve accuracy, speed, and exam confidence with regular attempts.</p><p class="template-meta">Topic-wise + full-length • Exam-focused preparation</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Practice ${exam.title} now">Practice Now</a></div></article></div></section>`;
       }).join('');
     }
 
@@ -344,6 +337,8 @@
     const exam = data.exams[teachingExamSlug];
     if (!exam) return;
 
+    // The old 3rd Grade set 10 was a second copy of set 8.
+    const testCount = teachingExamSlug === '3rd-grade' ? 9 : 10;
     const teachingSeo = ['bstc', 'ptet'].includes(teachingExamSlug)
       ? { title: document.title, description: document.querySelector('meta[name="description"]').content }
       : teachingExamSlug === 'reet'
@@ -378,7 +373,7 @@
                   }
                 : {
           title: `${exam.title} Mock Tests | ${exam.category} | ToolShala`,
-          description: `Practice ${exam.title} with 10 full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
+          description: `Practice ${exam.title} with ${testCount} full-length mock tests, timed questions, and exam-focused preparation on ToolShala.`
         };
 
     document.title = teachingSeo.title;
@@ -402,13 +397,13 @@
         ? 'Prepare for CTET exam preparation with full-length CTET mock test practice, Hindi-English questions, timed online tests, answer review, and syllabus-focused revision.'
         : teachingExamSlug === 'kvs'
           ? 'Prepare for KVS PRT (Primary Teacher) Tier-1 with 10 full-length mock tests. Each paper follows a 100-question, 300-mark, 120-minute practice format across all 6 Tier-1 sections.'
-          : `Prepare for ${exam.title} with structured practice. Attempt all 10 mock tests in sequence to improve speed, accuracy, and exam confidence.`;
+          : `Prepare for ${exam.title} with structured practice. Attempt all ${testCount} mock tests in sequence to improve speed, accuracy, and exam confidence.`;
     if (examOverview) examOverview.textContent = teachingExamSlug === 'kvs'
       ? 'KVS PRT Tier-1 practice pack includes 10 mock tests with 100 questions (300 marks) each and 120 min duration.'
-      : `${exam.title} practice pack includes 10 mock tests with ${exam.questionsCount || 50} questions each and ${exam.duration || '60 min'} duration.`;
+      : `${exam.title} practice pack includes ${testCount} mock tests with ${exam.questionsCount || 50} questions each and ${exam.duration || '60 min'} duration.`;
 
     if (mockList) {
-      mockList.innerHTML = Array.from({ length: 10 }, (_, index) => {
+      mockList.innerHTML = Array.from({ length: testCount }, (_, index) => {
         const testNumber = index + 1;
         const customCtaLink = teachingExamSlug === '3rd-grade' && testNumber === 1
           ? './3rd-grade-mock-test-1.html'
@@ -568,8 +563,6 @@
           ? './3rd-grade-mock-test-8.html'
           : teachingExamSlug === '3rd-grade' && testNumber === 9
           ? './3rd-grade-mock-test-9.html'
-          : teachingExamSlug === '3rd-grade' && testNumber === 10
-          ? './3rd-grade-mock-test-10.html'
           : teachingExamSlug === 'ptet' && testNumber === 1
           ? './ptet-mock-test-1.html'
           : teachingExamSlug === 'ptet' && testNumber === 2
@@ -805,7 +798,7 @@
     document.title = `${exam.title} Mock Test Practice | ToolShala`;
     setSeoMetaContent('meta[name="description"]', `${exam.title} mock test practice with exam-focused MCQs, timing guidance, and preparation support on ToolShala.`);
     if (queryExamSlug) {
-      setCanonicalUrl(`${SITE_ORIGIN}/mock-test/exams/${encodeURIComponent(exam.slug)}.html`);
+      setCanonicalUrl(SITE_ORIGIN + exam.ctaLink);
     }
     document.getElementById('exam-title').textContent = exam.title;
     document.getElementById('exam-description').textContent = exam.description;

@@ -1,0 +1,180 @@
+// Produce the same static HTML for Netlify and Pages. Never edit source files here.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const origin = 'https://toolshala.in';
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const withoutExtension = file => file.replace(/\.html$/, '');
+const sitePath = file => file === 'index.html' ? '/' : '/' + file;
+const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map(([, url]) => new URL(url).pathname.slice(1) || 'index.html'));
+const { window } = vm.createContext({ window: {} });
+vm.runInNewContext(read('data/mock-test-categories.js'), { window });
+const { categories, exams } = window.mockTestData;
+
+function link(file, title) {
+  if (!routes.has(file)) throw new Error(`Missing directory target: ${file}`);
+  return `<a class="btn-secondary" href="/${file}">${escape(title)}</a>`;
+}
+
+// Only populate empty placeholders. The interactive filters replace these links.
+function fill(html, id, content) {
+  const pattern = new RegExp(`(<[^>]+ id="${id}"[^>]*>)\\s*(?=</)`);
+  return html.replace(pattern, (_, open) => open + content);
+}
+
+function renderHub(html, file) {
+  if (file === 'mock-test.html') {
+    return fill(html, 'mock-test-categories', categories.map(cat =>
+      link(`mock-test/${cat.slug}.html`, cat.title)).join('\n'));
+  }
+  const category = categories.find(cat => file === `mock-test/${cat.slug}.html`);
+  if (category) {
+    html = fill(html, 'category-title', escape(category.title));
+    html = fill(html, 'category-intro', escape(category.description));
+    const links = category.exams.map(key => link(exams[key].ctaLink.slice(1), exams[key].title));
+    return fill(html, 'category-exam-sections', links.join('\n'));
+  }
+  const match = html.match(/<body [^>]*data-(mock|rajasthan)-exam="([^"]+)"/);
+  if (!match || file.startsWith('mock-test/exams/')) return html;
+  const [, kind, key] = match;
+  const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
+  const stem = withoutExtension(file) + (['kvs', 'dsssb'].includes(key) ? '-prt' : '') + '-mock-test-';
+  const papers = [...routes].filter(name => name.startsWith(stem))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  html = fill(html, prefix + '-exam-title', escape(exams[key].title) + ' Mock Tests');
+  html = fill(html, prefix + '-exam-intro', escape(exams[key].description));
+  return fill(html, prefix + '-exam-mocks', papers.map(name =>
+    link(name, `${exams[key].title} Mock Test ${withoutExtension(name.slice(stem.length))}`)).join('\n'));
+}
+
+function pageTitle(file) {
+  const title = read(file).match(/<title>([^<]+)<\/title>/i)?.[1];
+  if (!title) throw new Error('Missing title on ' + file);
+  return title.split(' | ')[0].replaceAll('&amp;', '&').replaceAll('&#39;', "'").trim();
+}
+
+function directory(items) {
+  return items.map(([file, title]) => link(file, title)).join('\n');
+}
+
+function redirects(legacy) {
+  const rules = [];
+  const redirect = (from, file) => {
+    if (!routes.has(file)) throw new Error('Invalid redirect target ' + file);
+    rules.push(`${from} ${sitePath(file)} 301!`);
+  };
+  // Only forward known old IDs, before the rules for empty detail pages.
+  const aliases = {
+    '10th-ke-baad-kya-karein-complete-career-roadmap': '10th-ke-baad-kya-karein',
+    '12th-ke-baad-best-career-options-in-india': '12th-ke-baad-best-career-options',
+    'best-skills-to-learn-in-2026-for-students': 'best-skills-to-learn-in-2026',
+    'business-analyst-roadmap-for-beginners': 'business-analyst-roadmap',
+    'graphic-designer-roadmap-for-beginners': 'graphic-designer-roadmap',
+    'no-code-automation-specialist-roadmap-for-beginners': 'no-code-automation-specialist-roadmap',
+    'how-to-find-internship': 'internship-kaise-dhoondein'
+  };
+  for (const [base, param, folder, fallback] of [
+    ['guide', 'slug', 'guides/', 'guides.html'],
+    ['tool', 'tool', 'tools/', 'tools.html'],
+    ['mock-test/exam', 'exam', 'mock-test/exams/', 'mock-test.html']
+  ]) {
+    const targets = new Map();
+    for (const file of routes) {
+      if (file.startsWith(folder)) targets.set(withoutExtension(file.slice(folder.length)), file);
+    }
+    if (param === 'exam') {
+      for (const { slug, ctaLink } of Object.values(exams)) {
+        const file = ctaLink.slice(1);
+        const oldPath = '/mock-test/exams/' + slug + '.html';
+        targets.set(slug, file);
+        if (oldPath !== ctaLink) {
+          redirect(oldPath, file);
+          redirect(withoutExtension(oldPath), file);
+        }
+      }
+    }
+    if (base === 'guide') {
+      for (const [alias, slug] of Object.entries(aliases)) {
+        if (targets.has(slug)) targets.set(alias, targets.get(slug));
+      }
+    }
+    legacy['/' + base] = { param, targets: Object.fromEntries([...targets].map(([slug, file]) => [slug, sitePath(file)])) };
+    for (const source of ['/' + base, '/' + base + '.html']) {
+      for (const [slug, file] of targets) redirect(`${source} ${param}=${slug}`, file);
+      redirect(source, fallback);
+    }
+  }
+  for (const [source, target] of [
+    ['mock-test/school-tuitions.html', 'mock-test/school-test.html'],
+    ['mock-test/teaching-exams/3rd-grade-mock-test-10.html', 'mock-test/teaching-exams/3rd-grade-mock-test-8.html']
+  ]) {
+    redirect('/' + source, target);
+    redirect('/' + withoutExtension(source), target);
+  }
+  // Keep the legacy standalone forms available at their explicit .html paths.
+  for (const slug of ['instagram-caption-generator', 'leave-application-generator', 'resume-headline-generator']) {
+    redirect('/' + slug, 'tools/' + slug + '.html');
+  }
+  redirect('/index.html', 'index.html');
+  for (const file of routes) redirect('/' + withoutExtension(file), file);
+  return rules.join('\n') + '\n';
+}
+
+export function build(output) {
+  fs.mkdirSync(output, { recursive: true });
+  for (const file of fs.readdirSync(root)) {
+    if (['data', 'guides', 'mock-test', 'tools', 'assets', '.nojekyll', 'robots.txt', 'sitemap.xml', 'site.webmanifest'].includes(file)
+      || /\.(?:css|html|js|svg|png|jpg|webp|ico)$/.test(file)) {
+      fs.cpSync(path.join(root, file), path.join(output, file), { recursive: true });
+    }
+  }
+  const save = (file, content) => fs.writeFileSync(path.join(output, file), content);
+  const byPrefix = prefix => [...routes].filter(file => file.startsWith(prefix)).map(file => [file, pageTitle(file)]);
+  const guides = byPrefix('guides/');
+  const tools = [...byPrefix('tools/'), ['text-to-speech.html', 'Text to Speech'], ['transcription-tool.html', 'Audio Transcription']];
+  const search = [...tools, ...[...routes].filter(file => file.endsWith('-template.html')).map(file => [file, pageTitle(file)])];
+  for (const category of categories) {
+    search.push([`mock-test/${category.slug}.html`, category.title]);
+    for (const key of category.exams) search.push([exams[key].ctaLink.slice(1), exams[key].title + ' Mock Tests']);
+  }
+  search.push(...guides);
+  save('search-index.json', JSON.stringify(search.map(([file, title]) => [sitePath(file), title])));
+  const legacy = {};
+  save('_redirects', redirects(legacy));
+  for (const file of routes) {
+    let html = read(file);
+    const expected = origin + sitePath(file);
+    const head = html.split('</head>')[0];
+    const canonicals = [...head.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/gi)];
+    if (!canonicals.length) {
+      html = html.replace('</head>', `  <link rel="canonical" href="${expected}" />\n  </head>`);
+    } else if (canonicals.length !== 1 || canonicals[0][1] !== expected) {
+      throw new Error(`Conflicting sitemap and canonical for ${file}`);
+    }
+    html = html.replace(/(<a\b[^>]*?\shref=")(?:(?:\.\.?\/)+|\/)?index\.html"/g, '$1/"');
+    if (file.startsWith('mock-test')) html = renderHub(html, file);
+    if (file === 'tools.html') {
+      html = html.replace(/<!-- Tools are rendered [^>]*-->/, () => directory(tools.filter(([file]) => file.startsWith('tools/'))));
+    }
+    if (file === 'guides.html') {
+      html = html.replace('<article class="feature-card"><h3>Loading guide topics...</h3></article>', () => directory(guides.slice(0, 6)));
+      html = html.replace('<article class="item-card"><h3>Loading guides...</h3></article>', () => directory(guides.slice(6)));
+    }
+    save(file, html);
+  }
+  return legacy;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const output = path.join(root, '_site');
+  fs.rmSync(output, { recursive: true, force: true });
+  const legacy = build(output);
+  // Bundle only public ID lookups with the six legacy URL handlers.
+  fs.writeFileSync(path.join(root, 'netlify/legacy-targets.js'), 'export default ' + JSON.stringify(legacy) + ';\n');
+  console.log(`Prepared ${routes.size} canonical pages.`);
+}
