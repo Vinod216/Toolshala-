@@ -8,16 +8,21 @@ const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 
 test('exam links remain available without featured papers or removed share images', () => {
   const hub = read('mock-test.html');
-  const links = [...hub.matchAll(/href="\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
-  assert.equal(new Set(links).size, 6);
+  const links = [...hub.matchAll(/href="\.\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
+  assert.equal(new Set(links).size, 10);
+  for (const file of links) assert.ok(fs.existsSync(new URL(file, root)), file);
+  assert.match(hub, /<h1[^>]*>Mock Test<\/h1>/);
+  assert.match(hub, /<aside class="hero-showcase"[\s\S]*?<h2>Practice Snapshot<\/h2>/);
+  assert.match(hub, /<h2>Browse by Category<\/h2>/);
+  const hero = hub.slice(hub.indexOf('<section class="page-hero'), hub.indexOf('id="mock-test-library"'));
+  assert.doesNotMatch(hero, /Choose an exam/);
   assert.doesNotMatch(hub, /featured-mock-tests|featured-test-grid|Try the full papers/i);
-  assert.match(hub, /href="#mock-test-library" id="quiz-papers"/);
   links.push('mock-test/rajasthan-govt-exams/cet-graduation-mock-test-1.html');
   const titles = new Set();
   for (const exam of ['bstc', 'ptet']) {
     for (let i = 1; i <= 10; i++) links.push(`mock-test/teaching-exams/${exam}-mock-test-${i}.html`);
   }
-  for (const file of new Set(['mock-test.html', ...links])) {
+  for (const file of new Set(['mock-test.html', ...links.filter(link => link.includes('-mock-test-'))])) {
     const head = read(file).split('</head>')[0];
     const title = head.match(/<title>(.*?)<\/title>/)[1];
     assert.ok(!titles.has(title), file);
@@ -67,52 +72,12 @@ test('exam search returns direct links and recovers from a miss', () => {
   assert.equal(grid.children.at(-1).hidden, true);
 });
 
-test('quiz scores once, resets on retry and never shares a personal score', async () => {
-  const element = () => ({
-    children: [], hidden: false, textContent: '',
-    focus() {}, scrollIntoView() {},
-    append(button) { this.children.push(button); },
-    replaceChildren() { this.children = []; },
-    addEventListener(event, handle) { this[event] = handle; }
-  });
-  const parts = new Map();
-  const part = id => {
-    if (!parts.has(id)) parts.set(id, element());
-    return parts.get(id);
-  };
-  const quiz = { ...element(), querySelector: selector => part(selector.slice('#quiz-'.length)) };
-  const document = { getElementById: () => quiz, createElement: element };
-  const shared = [];
-  const navigator = { share: async info => { shared.push(info); } };
-  vm.runInNewContext(read('quick-quiz.js'), { document, navigator });
-  assert.equal(part('share').hidden, true);
-  const round = (answers) => {
-    for (const answer of answers) {
-      const button = part('choices').children.find(item => item.textContent === answer);
-      button.click();
-      button.click();
-      assert.ok(part('choices').children.every(item => item.disabled));
-      assert.ok(part('feedback').textContent);
-      part('next').click();
-    }
-  };
-  round(['565', 'A', 'J58Q']);
-  assert.match(part('title').textContent, /3 जवाब/);
-  assert.equal(part('share').hidden, false);
-  assert.equal(shared.length, 0);
-  await part('share').click();
-  assert.equal(new URL(shared[0].url).hash, '#quick-quiz');
-  part('next').click();
-  round(['452', 'B', 'J54P']);
-  assert.match(part('title').textContent, /0 जवाब/);
-  await part('share').click();
-  assert.deepEqual(shared[0], shared[1]);
-  navigator.share = async () => { throw { name: 'AbortError' }; };
-  await part('share').click();
-  assert.equal(part('share-status').textContent, '');
-  delete navigator.share;
-  await part('share').click();
-  assert.ok(part('share-status').textContent.includes(shared[0].url));
+test('the warm-up quiz and its shortcut are removed without removing the exam or MCQ tools', () => {
+  assert.doesNotMatch(read('mock-test.html'), /quick-quiz|quiz-papers|mock-test-warmup/);
+  assert.doesNotMatch(read('index.html'), /#quick-quiz|class="warmup"/);
+  assert.match(read('index.html'), /href="tools\/quiz-mcq-generator\.html"/);
+  assert.ok(fs.existsSync(new URL('tools/quiz-mcq-generator.html', root)));
+  assert.ok(!fs.existsSync(new URL('quick-quiz.js', root)));
 });
 
 test('dynamic category links stay under the GitHub Pages project folder', () => {
@@ -140,3 +105,43 @@ test('the Rajasthan renderer does not overwrite the build-verified paper list', 
   vm.runInContext(read('mock-test-data-renderer.js'), context);
   assert.equal(mockList.innerHTML, '<p>Only published papers</p>');
 });
+
+test('homepage uses its previous layout without standalone home assets', () => {
+  const html = read('index.html');
+  assert.match(html, /<h1[^>]*>What do you need <span>today\?<\/span><\/h1>/);
+  assert.match(html, /<style>\s*[\s\S]+<\/style>/);
+  assert.match(html, /<script type="module">\s*const siteRoot = new URL/);
+  assert.doesNotMatch(html, /(?:href|src)="[^"]*home\.(?:css|js)"|id="home-faq-heading"/);
+  assert.ok(!fs.existsSync(new URL('home.js', root)));
+  assert.ok(!fs.existsSync(new URL('home.css', root)));
+});
+
+for (const base of ['https://toolshala.in/', 'https://example.github.io/Toolshala-/']) {
+  test(`inline homepage search preserves routes at ${base}`, async t => {
+    const element = () => ({ events: {}, hidden: true, children: [], append(n) { this.children.push(n); }, replaceChildren() { this.children = []; }, addEventListener(k, fn) { this.events[k] = fn; } });
+    const input = element(), box = element(), button = element(), panel = element(), list = element(), status = element();
+    panel.querySelector = s => s === 'ul' ? list : status;
+    const nodes = { '.lookup': box, '#home-search': input, '#clear-search': button, '#home-results': panel };
+    const ctet = new URL('mock-test/teaching-exams/ctet.html', base);
+    t.mock.method(globalThis, 'fetch', async url => {
+      assert.equal(url.href, new URL('search-index.json', base).href);
+      return { ok: true, json: async () => [['/mock-test/central-govt-exams/ssc-cgl.html', 'SSC CGL']] };
+    });
+    globalThis.document = {
+      activeElement: input, ...element(), querySelector: q => nodes[q], createElement: element,
+      querySelectorAll: () => [{ pathname: ctet.pathname, hash: '', textContent: 'CTET', dataset: { keywords: 'सीटेट' } }]
+    };
+    t.after(() => { delete globalThis.document; });
+    const moduleSource = read('index.html').match(/<script type="module">([\s\S]+?)<\/script>/)[1]
+      .replace('import.meta.url', JSON.stringify(base));
+    await import('data:text/javascript,' + encodeURIComponent(moduleSource));
+    input.value = 'CTET';
+    input.events.input();
+    assert.equal(list.children[0].children[0].href, ctet.href);
+    input.value = 'SSC CGL';
+    input.events.focus();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(list.children[0].children[0].href, new URL('mock-test/central-govt-exams/ssc-cgl.html', base).href);
+    assert.equal(fetch.mock.callCount(), 1);
+  });
+}

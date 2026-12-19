@@ -29,7 +29,7 @@ test('published pages have one canonical and are reachable from home without JS'
   const home = read('index.html');
   assert.doesNotMatch(home, /search_term_string|data\/articles\.js/);
   assert.match(home, /id="home-search"/);
-  assert.match(read('mock-test.html'), /href="\/mock-test\/teaching-exams.html"/);
+  assert.match(read('mock-test.html'), /href="\.\/mock-test\/teaching-exams\.html"/);
   assert.doesNotMatch(read('mock-test/teaching-exams/3rd-grade.html'), /3rd-grade-mock-test-10\.html/);
   const search = JSON.parse(read('search-index.json'));
   for (const [route, label] of search) {
@@ -127,13 +127,30 @@ test('exam hubs link only to published mock papers and Nursing does not list DSS
   const nursing = read('mock-test/nursing-exams.html');
   assert.doesNotMatch(nursing, /dsssb/i);
   assert.match(read('mock-test/teaching-exams.html'), /href="\/mock-test\/teaching-exams\/dsssb\.html"/);
-  const warder = read('mock-test/rajasthan-govt-exams/jail-prahari.html');
-  assert.match(warder, /data-awaiting-mock-papers/);
+  const folder = 'mock-test/rajasthan-govt-exams';
+  const slugs = ['ras', 'sub-inspector', 'constable', 'jail-prahari'];
+  for (const slug of slugs) {
+    const page = `${folder}/${slug}.html`;
+    for (const html of [read(page), fs.readFileSync(new URL('../' + page, import.meta.url), 'utf8')]) {
+      const cards = [...html.matchAll(/<article[^>]+data-paper-number="(\d+)" data-paper-available="(true|false)">([\s\S]*?)<\/article>/g)];
+      assert.deepEqual(cards.map(([, n]) => Number(n)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], page);
+      for (const [, n, available, card] of cards) {
+        const paper = `${slug}-mock-test-${n}.html`;
+        const exists = fs.existsSync(path.join(output, folder, paper));
+        assert.equal(available === 'true', exists, paper);
+        if (exists) assert.ok(card.includes(`href="./${paper}"`), paper);
+        else {
+          assert.match(card, /Not yet available/);
+          assert.doesNotMatch(card, /href=/, paper);
+        }
+      }
+    }
+  }
+  const warder = read(`${folder}/jail-prahari.html`);
   assert.match(warder, /href="\.\/jail-prahari-syllabus\.html"/);
-  assert.doesNotMatch(warder, /href="[^"]*jail-prahari-mock-test-\d+\.html"/);
-  const inspector = read('mock-test/rajasthan-govt-exams/sub-inspector.html');
-  const links = [...inspector.matchAll(/href="([^"]*sub-inspector-mock-test-(\d+)\.html)"/g)];
-  assert.equal(links.length, 9);
-  assert.ok(links.every(([, href]) => fs.existsSync(path.join(output, href))));
-  assert.ok(!links.some(([, , number]) => number === '4'));
+  for (const slug of ['cet-12th', 'cet-graduation', 'patwar', 'vdo']) {
+    const html = read(`${folder}/${slug}.html`);
+    const references = [...html.matchAll(new RegExp(`href="\\./${slug}-mock-test-(\\d+)\\.html"`, 'g'))].map(([, n]) => Number(n));
+    assert.deepEqual([...new Set(references)].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], slug);
+  }
 });

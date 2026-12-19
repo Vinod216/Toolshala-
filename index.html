@@ -14,7 +14,11 @@
     <title>ToolShala | Free Mock Tests, Study Tools &amp; Career Guides</title>
     <meta
       name="description"
-      content="Find free mock tests for Rajasthan CET, BSTC, PTET, REET and CTET, plus study tools, resume templates and career guides for students in India."
+      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
+    />
+    <meta
+      name="keywords"
+      content="AI tools for students, internships for college students, templates for freshers, career guidance for students, free student tools, scholarships and opportunities"
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://toolshala.in/" />
@@ -23,24 +27,120 @@
     <meta property="og:title" content="ToolShala | Free Mock Tests, Study Tools &amp; Career Guides" />
     <meta
       property="og:description"
-      content="Find free mock tests for Rajasthan CET, BSTC, PTET, REET and CTET, plus study tools, resume templates and career guides for students in India."
+      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
     />
     <meta property="og:url" content="https://toolshala.in/" />
     <meta property="og:site_name" content="ToolShala" />
     <meta property="og:image" content="https://toolshala.in/og-cover.svg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ToolShala | Free Mock Tests, Study Tools &amp; Career Guides" />
     <meta
       name="twitter:description"
-      content="Find free mock tests for Rajasthan CET, BSTC, PTET, REET and CTET, plus study tools, resume templates and career guides for students in India."
+      content="Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students."
     />
+    <meta name="twitter:site" content="@ToolShala" />
     <meta name="twitter:image" content="https://toolshala.in/og-cover.svg" />
     <meta property="og:image:alt" content="ToolShala platform preview with tools, opportunities, templates, and career guidance" />
     <meta name="twitter:image:alt" content="ToolShala platform preview with tools, opportunities, templates, and career guidance" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./home.css" />
+    <style>
+      /* The student homepage works without fetching a CSS runtime. */
+      * { box-sizing: border-box; }
+      body, h1, h2, p, ul { margin: 0; }
+      body { line-height: 1.5; color: #191d39; }
+      a { color: inherit; text-decoration: none; }
+      button, input { color: inherit; font: inherit; background: none; border: 0; }
+      button { cursor: pointer; }
+      [hidden], .hidden { display: none !important; }
+      svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.85; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+      :focus-visible { outline: 3px solid #5143e4; outline-offset: 3px; }
+      .home-wrap, .nav-shell { max-width: 68rem; margin-inline: auto; padding-inline: 24px; }
+      .nav-shell { min-height: 68px; padding-block: 12px; }
+      [data-menu] { align-items: center; background: transparent; box-shadow: none; border: 0; padding: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .menu-panel:not(.is-open) { visibility: hidden; }
+      .menu-panel .space-y-1 { padding: 8px 18px 18px; }
+      .mobile-nav-link { display: block; }
+      .finder { text-align: center; background: radial-gradient(ellipse at 75% 15%, #edeaff 0%, transparent 55%), linear-gradient(135deg,#eff5ff,#fbfaff 68%,#f0eeff); border-bottom: 1px solid #e7e6fb; padding-block: clamp(30px,4vw,60px) 34px; }
+      h1 { font-size: clamp(30px,4vw,50px); letter-spacing: -.05em; line-height: 1.13; font-weight: 800; text-wrap: balance; }
+      h1 span, .section-title a, #newsletter a { color: #5041ce; }
+      .finder h1 + p { font-size: 18px; color: #535874; margin-top: 10px; }
+      .lookup { margin: 24px auto 0; max-width: 650px; position: relative; z-index: 3; text-align: left; }
+      .query, #home-results { border: 1px solid #cac9ef; background: white; border-radius: 18px; box-shadow: 0 7px 22px #48408d10; }
+      .query { display: flex; gap: 12px; align-items: center; padding: 0 10px 0 20px; color: #5650b0; }
+      .query:focus-within { border-color: #6555de; box-shadow: 0 0 0 3px #7462db25; }
+      .query input { flex: 1; height: 60px; font-size: 17px; color: var(--ink); outline: none; }
+      .query input::-webkit-search-cancel-button { display: none; }
+      .query button { font-size: 25px; width: 44px; height: 44px; }
+      #home-results { position: absolute; top: calc(100% + 8px); width: 100%; padding: 8px; max-height: min(46vh, 395px); overflow-y: auto; box-shadow: 0 16px 45px #30297724; }
+      #home-results p { padding: 8px 12px; color: var(--muted); font-size: 14px; }
+      #home-results ul { padding: 0; list-style: none; }
+      #home-results a { padding: 12px; display: block; border-radius: 10px; font-weight: 600; }
+      #home-results a:hover, #home-results a:focus { color: var(--brand-deep); background: #f1efff; }
+      .shortcuts { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-top: 32px; }
+      .shortcuts a, .exam-links a { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e1e2f1; border-radius: 16px; box-shadow: 0 2px 4px #2e2a6810; font-weight: 650; }
+      .shortcuts a { flex-direction: column; gap: 10px; padding: 20px 8px 16px; }
+      .shortcuts span { color: #513bd3; background: #eeebff; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; }
+      .shortcuts :nth-child(2) span { color: #027768; background: #ddf8f1; }
+      .shortcuts :nth-child(3) span { color: #bf5311; background: #fff0df; }
+      .shortcuts :nth-child(4) span { color: #145cc2; background: #e5f1ff; }
+      .shortcuts :nth-child(5) span { color: #a53168; background: #ffe8f4; }
+      .shortcuts a:hover, .exam-links a:hover { border-color: #8a7af1; box-shadow: 0 5px 18px #30297716; color: var(--brand-deep); }
+      .exams { padding-block: 34px 26px; }
+      .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+      h2 { font-size: 23px; line-height: 1.28; font-weight: 740; letter-spacing: -.032em; }
+      .section-title a { font-size: 15px; font-weight: 650; flex-shrink: 0; padding-block: 6px; }
+      .section-title a:hover, footer a:hover { text-decoration: underline; }
+      .exam-links { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+      .exam-links a { font-size: 15px; min-height: 52px; border-radius: 12px; color: #32335d; }
+      .resource-columns, footer .home-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+      .resource-columns { border-top: 1px solid #e7e8f1; padding-block: 32px 60px; }
+      .resource-links { border: 1px solid #e1e4f0; border-radius: 16px; padding-inline: 20px; }
+      .resource-links a { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-block: 15px; font-weight: 550; }
+      .resource-links a + a { border-top: 1px solid #eff0f6; }
+      .resource-links a:hover { color: #4c38cd; }
+      .resource-links a::after { content: '›'; font-size: 24px; line-height: 1; color: #707091; }
+      footer .home-wrap { padding-block: 32px; align-items: center; font-size: 15px; gap: 24px; color: #4a4d64; }
+      footer h2 { font-size: 19px; margin-bottom: 6px; color: #191d39; }
+      footer form { display: flex; gap: 8px; }
+      footer input, footer button { border-radius: 11px; padding: 10px 14px; }
+      footer input { border: 1px solid #d4d6e8; background: #fff; flex: 1; }
+      footer button { color: white; background: #5345cb; font-weight: 600; }
+      footer nav { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 14px 20px; font-size: 14px; }
+      footer nav > span { margin-right: auto; }
+      @media (max-width: 850px) {
+        .exam-links { grid-template-columns: repeat(3,1fr); }
+        .resource-columns, footer .home-wrap { grid-template-columns: 1fr; gap: 24px; }
+      }
+      @media (max-width: 700px) {
+        .home-wrap, .nav-shell { padding-inline: 16px; }
+        .nav-shell { padding-block: 8px; min-height: 60px; }
+        .menu-toggle { min-width: 44px; min-height: 44px; }
+        .finder { padding: 26px 0 22px; }
+        .finder h1 + p { font-size: 16px; margin-top: 7px; }
+        .lookup { margin-top: 18px; }
+        .query { padding-inline: 14px 5px; gap: 8px; border-radius: 14px; }
+        .query input { height: 50px; font-size: 16px; }
+        .shortcuts { gap: 9px; margin-top: 20px; grid-template-columns: repeat(6,1fr); }
+        .shortcuts a { grid-column: span 2; font-size: 14px; gap: 7px; padding: 12px 2px; border-radius: 13px; }
+        .shortcuts a:nth-child(n+4) { grid-column: span 3; flex-direction: row; }
+        .shortcuts span { width: 35px; height: 35px; border-radius: 10px; }
+        .shortcuts svg { width: 21px; height: 21px; }
+        .exams, .resource-columns { padding-block: 20px; }
+        h2 { font-size: 19px; }
+        .section-title { margin-bottom: 10px; }
+        .section-title a { font-size: 14px; }
+        .exam-links { gap: 9px; grid-template-columns: repeat(2,1fr); }
+        .exam-links a { min-height: 46px; font-size: 14px; }
+        .resource-links { padding-inline: 14px; }
+        footer nav > span { width: 100%; }
+      }
+      @media (max-width: 370px) {
+        .shortcuts a:nth-child(n+4) { flex-direction: column; }
+        .section-title { flex-wrap: wrap; }
+        .query input { font-size: 16px; }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -49,7 +149,7 @@
         "name": "ToolShala",
         "url": "https://toolshala.in/",
         "logo": "https://toolshala.in/android-chrome-512x512.svg",
-        "description": "Find free mock tests for Rajasthan CET, BSTC, PTET, REET and CTET, plus study tools, resume templates and career guides for students in India.",
+        "description": "Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students.",
         "email": "support@toolshala.in",
         "contactPoint": {
           "@type": "ContactPoint",
@@ -68,7 +168,7 @@
         "@type": "WebSite",
         "@id": "https://toolshala.in/#website",
         "name": "ToolShala",
-        "description": "Find free mock tests for Rajasthan CET, BSTC, PTET, REET and CTET, plus study tools, resume templates and career guides for students in India.",
+        "description": "Practice Rajasthan CET, BSTC, REET and other exams. Find study planners, AI tools, resume templates, scholarships and career guides for students.",
         "url": "https://toolshala.in/",
         "publisher": {
           "@id": "https://toolshala.in/#organization"
@@ -77,15 +177,14 @@
     </script>
   </head>
   <body class="student-home">
-    <a class="home-skip" href="#main-content">Skip to content</a>
     <header class="top-nav">
       <nav class="nav-shell" aria-label="Main navigation">
         <a href="./" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a>
-        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu" aria-controls="mobile-menu-panel" aria-expanded="false">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <div data-menu>
-          <a class="nav-link nav-active" href="./" aria-current="page">Home</a>
+          <a class="nav-link" href="./">Home</a>
           <a class="nav-link" href="mock-test.html">Mock Tests</a>
           <a class="nav-link" href="tools.html">Tools</a>
           <a class="nav-link" href="templates.html">Templates</a>
@@ -93,9 +192,9 @@
           <a class="nav-link" href="career.html">Career</a>
         </div>
       </nav>
-      <div class="menu-panel" id="mobile-menu-panel" data-mobile-panel>
+      <div class="menu-panel" data-mobile-panel>
         <div class="space-y-1">
-          <a class="nav-link nav-active mobile-nav-link" href="./" aria-current="page">Home</a>
+          <a class="nav-link mobile-nav-link" href="./">Home</a>
           <a class="nav-link mobile-nav-link" href="mock-test.html">Mock Tests</a>
           <a class="nav-link mobile-nav-link" href="tools.html">Tools</a>
           <a class="nav-link mobile-nav-link" href="templates.html">Templates</a>
@@ -104,12 +203,11 @@
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1">
+    <main id="main-content">
       <section class="finder" aria-labelledby="finder-title">
         <div class="home-wrap">
-          <h1 id="finder-title">Free Mock Tests, <span>Study Tools &amp; Career Guides</span></h1>
-          <p>Find exam practice, study planners, resume templates and career guidance in one place.</p>
-          <p lang="hi" class="finder-hindi">अपनी परीक्षा, स्टडी टूल या करियर गाइड खोजें।</p>
+          <h1 id="finder-title">What do you need <span>today?</span></h1>
+          <p lang="hi">अपनी परीक्षा, स्टडी टूल या करियर गाइड खोजें</p>
           <div class="lookup" role="search" hidden>
             <div class="query">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
@@ -159,11 +257,6 @@
             <a href="./mock-test/teaching-exams/reet.html" data-keywords="mock test रीट">REET</a>
             <a href="./mock-test/teaching-exams/ctet.html" data-keywords="mock test सीटेट सीटीईटी">CTET</a>
           </div>
-          <a class="warmup" href="mock-test.html#quick-quiz" data-keywords="quiz practice Hindi क्विज़">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8L20 10h-7z"/></svg>
-            <span lang="hi">तीन सवालों से अभ्यास शुरू करें</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </section>
         <div class="resource-columns">
           <section>
@@ -191,29 +284,6 @@
             </div>
           </section>
         </div>
-        <section class="home-faq" id="faq" aria-labelledby="home-faq-heading">
-          <h2 id="home-faq-heading">Frequently asked questions</h2>
-          <details>
-            <summary>Which exams can I practise on ToolShala?</summary>
-            <p>Start with Rajasthan CET (Graduation or 12th Level), BSTC, PTET, REET or CTET. Browse the <a href="mock-test.html#mock-test-library">exam categories</a> for more tracks and check each exam page for the practice sets currently available.</p>
-          </details>
-          <details>
-            <summary>How do I start a free mock test?</summary>
-            <p>Open <a href="mock-test.html">Mock Tests</a>, choose your exam and select an available paper. Check the instructions and time limit before you begin. If your exam doesn’t have a paper yet, try the <a href="mock-test.html#quick-quiz">short practice quiz</a>.</p>
-          </details>
-          <details>
-            <summary>Where can I find my exam syllabus?</summary>
-            <p>Open your exam page and look for its syllabus link, where available. For example, see the <a href="./mock-test/teaching-exams/ctet-syllabus.html">CTET syllabus guide</a>. Use the recruiting body’s official notice to confirm the latest pattern and eligibility.</p>
-          </details>
-          <details>
-            <summary>Which tools help with everyday study?</summary>
-            <p>Make a revision plan with the <a href="tools/study-timetable-generator.html">study timetable generator</a>, extract text from a photo with <a href="tools/photo-to-text.html">Photo to Text</a>, or turn notes into practice questions with the <a href="tools/quiz-mcq-generator.html">Quiz &amp; MCQ Generator</a>.</p>
-          </details>
-          <details>
-            <summary>Where can I find career guides or resume templates?</summary>
-            <p>Explore <a href="guides.html">career guides</a> for options after Classes 10 and 12. If you’re preparing for an internship or your first job, try the <a href="ats-friendly-resume-template.html">ATS-friendly resume template</a>.</p>
-          </details>
-        </section>
       </div>
     </main>
     <footer data-compact>
@@ -229,16 +299,8 @@
           </form>
           <p class="newsletter-status hidden" aria-live="polite"></p>
         </div>
-        <nav aria-label="Student resources footer">
-          <a href="mock-test.html">Mock Tests</a>
-          <a href="tools.html">Study Tools</a>
-          <a href="guides.html">Career Guides</a>
-          <a href="templates.html">Templates</a>
-          <a href="opportunities.html">Opportunities</a>
-          <a href="#faq">FAQs</a>
-        </nav>
-        <nav aria-label="About ToolShala and policies" class="home-footer-meta">
-          <span>© ToolShala</span>
+        <nav aria-label="Company and policies">
+          <span>© <span data-year></span> ToolShala</span>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
           <a href="privacy.html">Privacy</a>
@@ -249,6 +311,97 @@
       </div>
     </footer>
     <script type="module" src="./script.js"></script>
-    <script type="module" src="./home.js"></script>
+    <script type="module">
+      const siteRoot = new URL('./', import.meta.url);
+      const resolveSitePath = path => new URL(path.replace(/^\/+/, ''), siteRoot);
+      const box = document.querySelector('.lookup');
+      const input = document.querySelector('#home-search');
+      const clear = document.querySelector('#clear-search');
+      const panel = document.querySelector('#home-results');
+      const list = panel.querySelector('ul');
+      const status = panel.querySelector('p');
+
+      const normalize = value => value.normalize('NFC').toLowerCase()
+        .replace(/[^\p{Letter}\p{Number}\p{Mark}]+/gu, ' ').trim();
+      const entries = new Map();
+      function add(path, title, keywords = '') {
+        if (!entries.has(path)) {
+          entries.set(path, { path, title, terms: normalize(title + ' ' + keywords + ' ' + path.slice(1, -5)) });
+        }
+      }
+
+      // Immediately usable, even if the larger directory is still loading.
+      for (const link of document.querySelectorAll('main a[data-keywords]')) {
+        add('/' + link.pathname.slice(siteRoot.pathname.length) + link.hash, link.textContent.trim().replace(/\s*→$/, ''), link.dataset.keywords);
+      }
+      box.hidden = false;
+      let directory;
+      function loadDirectory() {
+        if (directory) return;
+        directory = fetch(resolveSitePath('search-index.json'))
+          .then(response => {
+            if (!response.ok) throw new Error(`Search index unavailable (${response.status})`);
+            return response.json();
+          })
+          .then(items => {
+            for (const [path, title] of items) add(path, title);
+            if (document.activeElement === input && !panel.hidden) showMatches();
+          })
+          .catch(() => { directory = null; });
+      }
+
+      function showMatches() {
+        const query = normalize(input.value);
+        clear.hidden = !input.value;
+        panel.hidden = !query;
+        list.replaceChildren();
+        if (!query) return;
+        const words = query.split(' ');
+        const matches = [...entries.values()].filter(({ terms }) => {
+          const tokens = terms.split(' ');
+          return words.every(word => tokens.some(token => token.startsWith(word)));
+        });
+        const rank = item => item.terms.startsWith(query) ? 0 : item.terms.includes(query) ? 1 : 2;
+        matches.sort((a, b) => rank(a) - rank(b));
+        status.textContent = matches.length ? 'Matching resources' : 'No match. Try CET, resume or photo.';
+        for (const item of matches.slice(0, 8)) {
+          const row = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = resolveSitePath(item.path).href;
+          link.textContent = item.title;
+          row.append(link);
+          list.append(row);
+        }
+      }
+
+      function reset() {
+        input.value = '';
+        showMatches();
+        input.focus();
+      }
+      clear.addEventListener('click', reset);
+      input.addEventListener('input', showMatches);
+      input.addEventListener('focus', () => { loadDirectory(); showMatches(); });
+      box.addEventListener('keydown', event => {
+        if (event.isComposing) return;
+        if (event.key === 'Escape') return reset();
+        if (panel.hidden) return;
+        const links = [...list.querySelectorAll('a')];
+        if (!links.length) return;
+        if (event.key === 'Enter' && event.target === input) links[0].click();
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const at = links.indexOf(event.target);
+          const next = at + (event.key === 'ArrowDown' ? 1 : -1);
+          (links[next] || input).focus();
+        }
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!box.contains(event.target)) panel.hidden = true;
+      });
+      box.addEventListener('focusout', event => {
+        if (!box.contains(event.relatedTarget)) panel.hidden = true;
+      });
+    </script>
   </body>
 </html>

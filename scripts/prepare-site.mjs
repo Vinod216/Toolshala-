@@ -27,6 +27,46 @@ function fill(html, id, content) {
   return html.replace(pattern, (_, open) => open + content);
 }
 
+// Regenerate only the marked Rajasthan grids. Checked-in cards also work on
+// Pages when the repository is published directly, without this build step.
+const rajasthanCardBlock = /(<!-- rajasthan-cards:start -->)[\s\S]*?(<!-- rajasthan-cards:end -->)/;
+
+function renderRajasthanCards(html, file, exam) {
+  const stem = withoutExtension(path.posix.basename(file));
+  const dir = path.posix.dirname(file);
+  const cards = Array.from({ length: 10 }, (_, index) => {
+    const number = index + 1;
+    const paper = `${stem}-mock-test-${number}.html`;
+    const available = fs.existsSync(path.join(root, dir, paper));
+    const title = escape(`${exam.title} Mock Test ${number}`);
+    const description = available
+      ? `Practise ${escape(exam.title)} with this timed mock test.`
+      : 'This paper has not been published yet.';
+    const action = available
+      ? `<a href="./${paper}" class="btn-primary" aria-label="Attempt ${title}">Attempt Test</a>`
+      : '<span class="template-meta">Not yet available</span>';
+    return `          <article class="feature-card" data-paper-number="${number}" data-paper-available="${available}">
+            <p class="template-badge">Mock Test ${number}</p>
+            <h3 class="mt-3">${title}</h3>
+            <p>${description}</p>
+            <p class="template-meta">${escape(String(exam.questionsCount))} questions • ${escape(exam.duration)}</p>
+            <div class="template-actions mt-4">${action}</div>
+          </article>`;
+  }).join('\n');
+  return html.replace(rajasthanCardBlock, (_, start, end) => `${start}\n${cards}\n          ${end}`);
+}
+
+function syncRajasthanCards() {
+  for (const exam of Object.values(exams)) {
+    if (exam.categorySlug !== 'rajasthan-govt-exams') continue;
+    const file = exam.ctaLink.slice(1);
+    const html = read(file);
+    if (!rajasthanCardBlock.test(html)) continue;
+    const updated = renderRajasthanCards(html, file, exam);
+    if (updated !== html) fs.writeFileSync(path.join(root, file), updated);
+  }
+}
+
 function renderHub(html, file) {
   if (file === 'mock-test.html') {
     return fill(html, 'mock-test-categories', categories.map(cat =>
@@ -42,6 +82,7 @@ function renderHub(html, file) {
   const match = html.match(/<body [^>]*data-(mock|rajasthan)-exam="([^"]+)"/);
   if (!match || html.includes('id="mock-exam-page"')) return html;
   const [, kind, key] = match;
+  if (kind === 'rajasthan' && rajasthanCardBlock.test(html)) return renderRajasthanCards(html, file, exams[key]);
   const prefix = kind === 'mock' ? 'teaching' : 'rajasthan';
   const stem = withoutExtension(file) + (['kvs', 'dsssb'].includes(key) ? '-prt' : '') + '-mock-test-';
   const papers = [...routes]
@@ -51,11 +92,6 @@ function renderHub(html, file) {
   html = fill(html, prefix + '-exam-intro', escape(exams[key].description));
   const links = papers.map(name =>
     link(name, `${exams[key].title} Mock Test ${withoutExtension(name.slice(stem.length))}`)).join('\n');
-  // This placeholder shows useful copy in the source checkout, but published
-  // papers (when present) replace it in the deploy; no invented set URLs.
-  if (kind === 'rajasthan' && links) {
-    html = html.replace(/<p data-awaiting-mock-papers\b[^>]*>[\s\S]*?<\/p>/i, () => links);
-  }
   return fill(html, prefix + '-exam-mocks', links);
 }
 
@@ -214,7 +250,9 @@ export function build(output, { pages = false } = {}) {
   return legacy;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--sync-rajasthan-cards')) {
+  syncRajasthanCards();
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const output = path.join(root, '_site');
   fs.rmSync(output, { recursive: true, force: true });
   const legacy = build(output, { pages: process.argv.includes('--pages') || (process.env.GITHUB_ACTIONS === 'true' && !process.env.NETLIFY) });
