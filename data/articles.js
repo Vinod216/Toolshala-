@@ -21,7 +21,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build a food technologist career with food safety systems, quality testing workflows, and production-ready documentation skills.',
         category: 'Career Guidance',
         ctaText: 'Start Food Technologist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/food-safety-officer-roadmap', '/guides/biomedical-scientist-roadmap', '/guides/regulatory-affairs-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/food-safety-officer-roadmap', '/guides/biomedical-scientist-roadmap'],
         featuredImageAlt: 'Food technologist roadmap with quality assurance food safety testing lab documentation and production science skills',
         publishDate: '2026-05-16',
         readingTime: '16 min read',
@@ -63,7 +63,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -79,7 +79,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build a biomedical scientist career with lab techniques, diagnostics workflows, research thinking, and documentation discipline.',
         category: 'Career Guidance',
         ctaText: 'Start Biomedical Scientist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-research-associate-roadmap', '/guides/clinical-data-manager-roadmap', '/guides/regulatory-affairs-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-research-associate-roadmap', '/guides/clinical-data-manager-roadmap'],
         featuredImageAlt: 'Biomedical scientist roadmap with lab techniques diagnostics research documentation and healthcare science skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -121,7 +121,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -137,7 +137,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build a Clinical Research Associate career with trial coordination, ethics compliance, site documentation, and monitoring-ready skills.',
         category: 'Career Guidance',
         ctaText: 'Start Clinical Research Associate Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-data-manager-roadmap', '/guides/medical-writer-roadmap', '/guides/regulatory-affairs-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-data-manager-roadmap'],
         featuredImageAlt: 'Clinical research associate roadmap with pharma trials ethics GCP monitoring and documentation skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -179,7 +179,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -237,7 +237,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -295,7 +295,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -353,7 +353,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -411,7 +411,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use To-Do List Template',
             primaryLink: './to-do-list-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -469,7 +469,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -527,7 +527,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -543,7 +543,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build a sports marketing career with branding strategy, sponsorship execution, campaign planning, and fan-engagement proof.',
         category: 'Career Guidance',
         ctaText: 'Start Sports Marketing Manager Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/sports-event-manager-roadmap', '/guides/esports-manager-roadmap', '/guides/content-strategist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/sports-event-manager-roadmap', '/guides/esports-manager-roadmap'],
         featuredImageAlt: 'Sports marketing manager roadmap with branding sponsorship campaign and fan engagement skills',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -585,7 +585,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -643,7 +643,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -659,7 +659,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish sports broadcaster roadmap to build commentary voice, script confidence, live coverage basics, and a strong demo-ready profile.',
         category: 'Career Guidance',
         ctaText: 'Start Sports Broadcaster Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/sports-journalist-roadmap', '/guides/esports-commentator-roadmap', '/guides/content-creator-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/sports-journalist-roadmap', '/guides/sports-content-creator-roadmap'],
         featuredImageAlt: 'Sports broadcaster roadmap with commentary reporting voice training and live coverage skills',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -701,7 +701,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -759,7 +759,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -818,7 +818,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -876,7 +876,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use To-Do List Template',
             primaryLink: './to-do-list-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -934,7 +934,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use To-Do List Template',
             primaryLink: './to-do-list-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -992,7 +992,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -10311,7 +10311,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Salesforce Administrator roadmap for beginners with CRM setup, workflows, and admin-focused career preparation.',
         category: 'Career Guidance',
         ctaText: 'Start Salesforce Admin Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/no-code-automation-specialist-roadmap', '/guides/business-operations-manager-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/business-automation-specialist-roadmap', '/guides/business-operations-manager-roadmap'],
         featuredImageAlt: 'Salesforce administrator roadmap for beginners with CRM setup automation and admin best practices',
         publishDate: '2026-05-09',
         readingTime: '12 min read',
@@ -11647,7 +11647,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish CRM specialist roadmap for beginners and freshers focused on customer data, workflows, and CRM-driven growth operations.',
         category: 'Career Guidance',
         ctaText: 'Start CRM Specialist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/salesforce-administrator-roadmap', '/guides/revops-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/salesforce-administrator-roadmap', '/guides/revenue-operations-specialist-roadmap'],
         featuredImageAlt: 'CRM specialist roadmap for beginners with Salesforce HubSpot and workflow project ideas',
         publishDate: '2026-05-09',
         readingTime: '12 min read',
@@ -12217,7 +12217,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish guide for students and freshers to start freelancing with niche clarity, portfolio proof, client outreach, and consistent income-focused execution.',
         category: 'Career Guidance',
         ctaText: 'Start Freelancing Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/best-freelancing-skills-for-beginners', '/guides/no-code-automation-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/best-freelancing-skills-for-beginners', '/guides/business-automation-specialist-roadmap'],
         featuredImageAlt: 'Freelancing roadmap for students with niche portfolio and client outreach steps',
         publishDate: '2026-05-09',
         readingTime: '12 min read',
@@ -17155,7 +17155,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish State PCS roadmap for beginners with prelims-mains-interview planning, revision system, and state-focused strategy.',
         category: 'Career Guidance',
         ctaText: 'Start State PCS Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/ugc-net-roadmap-for-lectureship-aspirants', '/guides/assistant-section-officer-css-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/ugc-net-roadmap-for-freshers', '/guides/assistant-section-officer-css-roadmap'],
         featuredImageAlt: 'State PCS roadmap for beginners with prelims mains interview strategy and revision planning',
         publishDate: '2026-05-10',
         readingTime: '16 min read',
@@ -17213,7 +17213,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish SSC JHT roadmap for graduates with translation-focused strategy, paper-wise planning, and revision discipline.',
         category: 'Career Guidance',
         ctaText: 'Start SSC JHT Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/ssc-cgl-roadmap-for-beginners', '/guides/ssc-stenographer-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/ssc-cgl-roadmap-for-beginners', '/guides/ssc-stenographer-grade-c-and-d-roadmap'],
         featuredImageAlt: 'SSC JHT roadmap for graduates with translation strategy paper wise planning and revision workflow',
         publishDate: '2026-05-10',
         readingTime: '15 min read',
@@ -17271,7 +17271,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish Supreme Court Junior Court Assistant roadmap with exam strategy, typing practice, and court-job readiness.',
         category: 'Career Guidance',
         ctaText: 'Start Supreme Court JCA Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/high-court-clerk-roadmap', '/guides/ssc-stenographer-grade-c-d-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/high-court-clerk-roadmap', '/guides/ssc-stenographer-grade-c-and-d-roadmap'],
         featuredImageAlt: 'Supreme Court Junior Court Assistant roadmap with exam strategy typing computer basics and document readiness',
         publishDate: '2026-05-10',
         readingTime: '15 min read',
@@ -18139,7 +18139,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish Postal GDS roadmap for 10th-pass students with eligibility clarity, merit-focused planning, and document readiness strategy.',
         category: 'Career Guidance',
         ctaText: 'Start Postal GDS Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/postal-assistant-roadmap-for-freshers', '/guides/ssc-mts-roadmap-for-beginners'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/postal-assistant-roadmap-for-freshers', '/guides/ssc-mts-roadmap-for-freshers'],
         featuredImageAlt: 'Postal GDS roadmap for 10th pass students with eligibility merit list strategy and document readiness',
         publishDate: '2026-05-11',
         readingTime: '14 min read',
@@ -18995,7 +18995,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19053,7 +19053,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Resume Summary Generator',
-            secondaryLink: './resume-summary-generator.html'
+            secondaryLink: '/tools/resume-summary-generator.html'
           }
         }
       }
@@ -19111,7 +19111,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19169,7 +19169,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19227,7 +19227,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19285,7 +19285,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19343,7 +19343,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19401,7 +19401,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19459,7 +19459,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19476,7 +19476,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap for accounting and finance aspirants targeting Junior Accounts Officer roles with bookkeeping and reconciliation readiness.',
         category: 'Career Guidance',
         ctaText: 'Start Junior Accounts Officer Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/bookkeeping-roadmap-for-beginners', '/guides/tax-assistant-in-cbdt-cbec-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/bookkeeping-accounting-assistant-roadmap', '/guides/tax-assistant-cbdt-cbec-roadmap'],
         featuredImageAlt: 'Junior accounts officer roadmap with accounting finance and reconciliation strategy',
         publishDate: '2026-05-11',
         readingTime: '16 min read',
@@ -19517,7 +19517,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19534,7 +19534,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap for data and maths aspirants targeting Statistical Assistant roles with statistics, DI, and reporting-readiness.',
         category: 'Career Guidance',
         ctaText: 'Start Statistical Assistant Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/ssc-statistical-investigator-grade-2-roadmap', '/guides/data-analyst-roadmap-for-beginners'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/ssc-statistical-investigator-grade-2-roadmap', '/guides/data-analyst-roadmap-for-freshers'],
         featuredImageAlt: 'Statistical assistant roadmap with data maths reasoning and interpretation strategy',
         publishDate: '2026-05-11',
         readingTime: '16 min read',
@@ -19575,7 +19575,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19633,7 +19633,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19691,7 +19691,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19748,7 +19748,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19806,7 +19806,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19864,7 +19864,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19922,7 +19922,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -19980,7 +19980,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20038,7 +20038,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20097,7 +20097,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20157,7 +20157,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20216,7 +20216,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20274,7 +20274,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       }
@@ -20332,7 +20332,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20389,7 +20389,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20447,7 +20447,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20504,7 +20504,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20561,7 +20561,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20618,7 +20618,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20674,7 +20674,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20731,7 +20731,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -20906,7 +20906,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21138,7 +21138,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21195,7 +21195,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21254,7 +21254,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21313,7 +21313,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21371,7 +21371,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21429,7 +21429,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21487,7 +21487,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21545,7 +21545,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Weekly Study Planner Template',
             primaryLink: './weekly-study-planner-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21561,7 +21561,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to become a small business growth strategist using offer positioning, sales systems, retention playbooks, and measurable growth projects.',
         category: 'Career Guidance',
         ctaText: 'Start Small Business Growth Strategist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/growth-marketing-manager-roadmap', '/guides/digital-marketing-executive-roadmap', '/guides/business-operations-manager-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/growth-marketing-manager-roadmap', '/guides/digital-marketing-executive-roadmap-for-freshers', '/guides/business-operations-manager-roadmap'],
         featuredImageAlt: 'Small business growth strategist roadmap with offers sales retention and growth strategy skills',
         publishDate: '2026-05-15',
         readingTime: '17 min read',
@@ -21603,7 +21603,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Content Brief Template',
             primaryLink: './content-brief-template.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21619,7 +21619,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build local SEO skills for small businesses using Google Business Profile optimization, local rankings, and review-led growth.',
         category: 'Career Guidance',
         ctaText: 'Start Local SEO Specialist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/digital-marketing-executive-roadmap', '/guides/technical-seo-specialist-roadmap', '/guides/small-business-growth-strategist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/digital-marketing-executive-roadmap-for-freshers', '/guides/technical-seo-specialist-roadmap', '/guides/small-business-growth-strategist-roadmap'],
         featuredImageAlt: 'Local SEO specialist roadmap for small businesses with Google Business Profile maps reviews and citations',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -21662,7 +21662,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21678,7 +21678,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build WhatsApp marketing skills using broadcast strategy, automation flows, support communication, and conversion tracking.',
         category: 'Career Guidance',
         ctaText: 'Start WhatsApp Marketing Specialist Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/digital-marketing-executive-roadmap', '/guides/small-business-growth-strategist-roadmap', '/guides/local-seo-specialist-roadmap-for-small-businesses'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/digital-marketing-executive-roadmap-for-freshers', '/guides/small-business-growth-strategist-roadmap', '/guides/local-seo-specialist-roadmap-for-small-businesses'],
         featuredImageAlt: 'WhatsApp marketing specialist roadmap with broadcasts funnels automation and customer support communication',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -21720,7 +21720,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use WhatsApp Message Generator',
             primaryLink: './tool.html?tool=whatsapp-message-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21736,7 +21736,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build an e-commerce growth career with marketplace scaling, paid campaigns, conversion optimization, and retention systems.',
         category: 'Career Guidance',
         ctaText: 'Start E-commerce Growth Manager Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/ecommerce-manager-roadmap', '/guides/small-business-growth-strategist-roadmap', '/guides/digital-marketing-executive-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/ecommerce-manager-roadmap', '/guides/small-business-growth-strategist-roadmap', '/guides/digital-marketing-executive-roadmap-for-freshers'],
         featuredImageAlt: 'E-commerce growth manager roadmap with marketplace ads funnel optimization and conversion growth skills',
         publishDate: '2026-05-15',
         readingTime: '17 min read',
@@ -21778,7 +21778,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21836,7 +21836,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21894,7 +21894,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -21952,7 +21952,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22010,7 +22010,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22068,7 +22068,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22126,7 +22126,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22184,7 +22184,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22242,7 +22242,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22300,7 +22300,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22358,7 +22358,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22416,7 +22416,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22432,7 +22432,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build a biostatistician career with study-design thinking, healthcare data analysis, and research-ready statistical reporting skills.',
         category: 'Career Guidance',
         ctaText: 'Start Biostatistician Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-research-associate-roadmap', '/guides/biomedical-scientist-roadmap', '/guides/data-scientist-roadmap-for-beginners'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/clinical-research-associate-roadmap', '/guides/biomedical-scientist-roadmap', '/guides/data-scientist-roadmap'],
         featuredImageAlt: 'Biostatistician roadmap with statistics data analysis study design and healthcare research reporting skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -22474,7 +22474,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22532,7 +22532,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22590,7 +22590,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22648,7 +22648,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22706,7 +22706,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Headline Generator',
             primaryLink: './resume-headline-generator.html',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22764,7 +22764,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22822,7 +22822,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use WhatsApp Message Generator',
             primaryLink: './tool.html?tool=whatsapp-message-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22880,7 +22880,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use WhatsApp Message Generator',
             primaryLink: './tool.html?tool=whatsapp-message-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22938,7 +22938,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -22996,7 +22996,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23112,7 +23112,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23228,7 +23228,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23244,7 +23244,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build SME customer success skills through onboarding systems, retention playbooks, feedback loops, and CRM-based account support.',
         category: 'Career Guidance',
         ctaText: 'Start Customer Success Manager Roadmap for SMEs',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/customer-retention-specialist-roadmap-for-smes', '/guides/sme-crm-specialist-roadmap', '/guides/revenue-operations-specialist-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/customer-retention-specialist-roadmap-for-smes', '/guides/crm-specialist-roadmap-for-small-businesses', '/guides/revenue-operations-specialist-roadmap'],
         featuredImageAlt: 'Customer success manager roadmap for SMEs with onboarding retention support and CRM growth workflows',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -23286,7 +23286,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23344,7 +23344,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23403,7 +23403,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23461,7 +23461,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23519,7 +23519,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23577,7 +23577,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23635,7 +23635,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23651,7 +23651,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build Growth Product Manager skills through funnel thinking, experiment design, user behavior analysis, and metric-driven product decisions.',
         category: 'Career Guidance',
         ctaText: 'Start Growth Product Manager Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/product-manager-roadmap-for-beginners', '/guides/product-analyst-roadmap', '/guides/product-marketing-manager-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/product-manager-roadmap-for-freshers', '/guides/product-analyst-roadmap', '/guides/product-marketing-manager-roadmap'],
         featuredImageAlt: 'Growth product manager roadmap with experiments funnels product metrics user behavior and strategy skills',
         publishDate: '2026-05-15',
         readingTime: '16 min read',
@@ -23693,7 +23693,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23751,7 +23751,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23809,7 +23809,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23867,7 +23867,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23925,7 +23925,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -23983,7 +23983,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24041,7 +24041,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24099,7 +24099,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24157,7 +24157,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24215,7 +24215,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24273,7 +24273,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24289,7 +24289,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build pricing consulting skills through margin thinking, competitor benchmarking, customer psychology, and profit-focused strategy decisions.',
         category: 'Career Guidance',
         ctaText: 'Start Pricing Strategy Consultant Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/business-strategy-consultant-roadmap', '/guides/revenue-analyst-roadmap', '/guides/e-commerce-growth-manager-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/business-strategy-consultant-roadmap', '/guides/revenue-analyst-roadmap', '/guides/ecommerce-growth-manager-roadmap'],
         featuredImageAlt: 'Pricing strategy consultant roadmap with margin analysis competitor pricing customer psychology and consulting skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -24331,7 +24331,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24347,7 +24347,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build business process consulting skills with SOP design, process mapping, workflow optimization, and SME operations improvement.',
         category: 'Career Guidance',
         ctaText: 'Start Business Process Consultant Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/business-strategy-consultant-roadmap', '/guides/business-automation-specialist-roadmap-for-beginners', '/guides/business-analyst-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/business-strategy-consultant-roadmap', '/guides/business-automation-specialist-roadmap', '/guides/business-analyst-roadmap'],
         featuredImageAlt: 'Business process consultant roadmap with SOPs process mapping workflow improvement and operations consulting skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -24389,7 +24389,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24447,7 +24447,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24505,7 +24505,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24563,7 +24563,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24579,7 +24579,7 @@ window.ToolShalaArticleContent = {
         shortExcerpt: 'A practical Hinglish roadmap to build customer insights skills through research methods, data interpretation, dashboard storytelling, and behavior-led business recommendations.',
         category: 'Career Guidance',
         ctaText: 'Start Customer Insights Analyst Roadmap',
-        relatedLinks: ['/career', '/tools', '/templates', '/guides/market-research-analyst-roadmap', '/guides/product-analyst-roadmap-for-beginners', '/guides/business-intelligence-analyst-roadmap'],
+        relatedLinks: ['/career', '/tools', '/templates', '/guides/market-research-analyst-roadmap', '/guides/product-analyst-roadmap', '/guides/business-intelligence-analyst-roadmap'],
         featuredImageAlt: 'Customer insights analyst roadmap with surveys interviews dashboards consumer behavior analysis and business insights skills',
         publishDate: '2026-05-16',
         readingTime: '17 min read',
@@ -24621,7 +24621,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24679,7 +24679,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24737,7 +24737,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24795,7 +24795,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24853,7 +24853,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24911,7 +24911,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
@@ -24969,7 +24969,7 @@ window.ToolShalaArticleContent = {
             primaryLabel: 'Use Resume Bullet Generator',
             primaryLink: './tool.html?tool=resume-bullet-point-generator',
             secondaryLabel: 'Use Professional Email Template',
-            secondaryLink: './professional-email-template.html'
+            secondaryLink: './professional-email-format-template.html'
           }
         }
       },
