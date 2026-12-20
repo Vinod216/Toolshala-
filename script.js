@@ -256,7 +256,6 @@ if (!toolShalaFooterOnly) {
       'central-govt-exams': 'Central Govt Exams',
       'civil-services-exams': 'Civil Services Exams',
       'nursing-exams': 'Nursing Exams',
-      'school-test': 'School Test',
       'other-state-govt-exams': 'Other State Govt Exams',
       'agriculture-exams': 'Agriculture Exams',
       'college-entrance-exams': 'College Entrance Exams',
@@ -375,12 +374,11 @@ if (!toolShalaFooterOnly) {
     const isCentralPage = currentMockCategory === 'central-govt-exams';
     const isCivilPage = currentMockCategory === 'civil-services-exams';
     const isNursingPage = currentMockCategory === 'nursing-exams';
-    const isSchoolPage = currentMockCategory === 'school-test';
     const isOtherStatePage = currentMockCategory === 'other-state-govt-exams';
     const isAgriculturePage = currentMockCategory === 'agriculture-exams';
     const isCollegeEntrancePage = currentMockCategory === 'college-entrance-exams';
     const isMiscPage = currentMockCategory === 'miscellaneous-exams';
-    let examLinkHeading = isRajasthanPage ? 'Rajasthan Exam Links' : isCentralPage ? 'Central Exam Links' : isCivilPage ? 'Civil Services Links' : isNursingPage ? 'Nursing Exam Links' : isSchoolPage ? 'School Class Links' : isOtherStatePage ? 'Other State Exam Links' : isAgriculturePage ? 'Agriculture Exam Links' : isCollegeEntrancePage ? 'College Entrance Links' : isMiscPage ? 'Misc Exam Links' : 'Teaching Exam Links';
+    let examLinkHeading = isRajasthanPage ? 'Rajasthan Exam Links' : isCentralPage ? 'Central Exam Links' : isCivilPage ? 'Civil Services Links' : isNursingPage ? 'Nursing Exam Links' : isOtherStatePage ? 'Other State Exam Links' : isAgriculturePage ? 'Agriculture Exam Links' : isCollegeEntrancePage ? 'College Entrance Links' : isMiscPage ? 'Misc Exam Links' : 'Teaching Exam Links';
     let examLinks = isRajasthanPage
       ? [
         { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
@@ -404,7 +402,7 @@ if (!toolShalaFooterOnly) {
           { href: `/mock-test/civil-services-exams/upsc.html`, label: 'UPSC' },
           { href: `/mock-test/civil-services-exams/bpsc.html`, label: 'BPSC' },
           { href: `/mock-test/civil-services-exams/uppcs.html`, label: 'UPPCS' },
-          { href: `/mock-test/rajasthan-govt-exams/ras.html`, label: 'RAS' },
+          { href: `/mock-test/civil-services-exams/ro-aro.html`, label: 'RO & ARO' },
           { href: `/mock-test/civil-services-exams/eo-ro.html`, label: 'EO & RO' },
           { href: `/mock-test/civil-services-exams/ncert.html`, label: 'NCERT' }
         ]
@@ -416,15 +414,6 @@ if (!toolShalaFooterOnly) {
           { href: `/mock-test/nursing-exams/rrb.html`, label: 'RRB Nursing' },
           { href: `/mock-test/nursing-exams/rajasthan-staff-nurse.html`, label: 'Rajasthan Staff Nurse' },
           { href: `/mock-test/nursing-exams/ssc-nursing-officer.html`, label: 'SSC Nursing Officer' }
-        ]
-      : isSchoolPage
-        ? [
-          { href: `/mock-test/school-test/class-10.html`, label: 'Class 10th' },
-          { href: `/mock-test/school-test/class-9.html`, label: 'Class 9th' },
-          { href: `/mock-test/school-test/class-8.html`, label: 'Class 8th' },
-          { href: `/mock-test/school-test/class-7.html`, label: 'Class 7th' },
-          { href: `/mock-test/school-test/class-6.html`, label: 'Class 6th' },
-          { href: `/mock-test/school-test/class-12-science.html`, label: 'Class 12th Science' }
         ]
       : isOtherStatePage
         ? [

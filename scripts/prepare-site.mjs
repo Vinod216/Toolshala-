@@ -166,8 +166,6 @@ function redirects(legacy) {
       redirect(source, fallback);
     }
   }
-  redirect('/mock-test/school-tuitions.html', 'mock-test/school-test.html');
-  redirect('/mock-test/school-tuitions', 'mock-test/school-test.html');
   // Set 10 now has its own slot. Do not send it to the retired duplicate set 8.
   // Keep the legacy standalone forms available at their explicit .html paths.
   for (const slug of ['instagram-caption-generator', 'leave-application-generator', 'resume-headline-generator']) {

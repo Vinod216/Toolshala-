@@ -82,7 +82,24 @@ test('published pages have one canonical and are reachable from home without JS'
     assert.equal(search.filter(([route]) => route === target).length, 1);
   }
   assert.match(read('mock-test/central-govt-exams.html'), /href="\/mock-test\/central-govt-exams\/ssc-cgl\.html"/);
-  assert.match(read('mock-test/civil-services-exams.html'), /href="\/mock-test\/rajasthan-govt-exams\/ras\.html"/);
+  const ras = '/mock-test/rajasthan-govt-exams/ras.html';
+  const civil = read('mock-test/civil-services-exams.html');
+  assert.doesNotMatch(civil, /\bRAS\b/i);
+  assert.match(civil, /href="\/mock-test\/civil-services-exams\/upsc\.html"/);
+  assert.ok(read('mock-test/rajasthan-govt-exams.html').includes(ras));
+  assert.equal(rules.get('/mock-test/exams/ras.html'), ras);
+  assert.equal(rules.get('/mock-test/exam.html exam=ras'), ras);
+  for (const page of ['ras.html', 'ras-syllabus.html', ...Array.from({ length: 10 }, (_, i) => `ras-mock-test-${i + 1}.html`)]) {
+    assert.ok(fs.existsSync(path.join(output, 'mock-test/rajasthan-govt-exams', page)), page);
+  }
+  assert.doesNotMatch(read('mock-test.html'), /school-test|School Test/i);
+  assert.ok(!fs.existsSync(path.join(output, 'mock-test/school-test')));
+  assert.ok(!fs.existsSync(path.join(output, 'mock-test/school-test.html')));
+  assert.ok(!fs.existsSync(path.join(output, 'mock-test/school-tuitions.html')));
+  assert.doesNotMatch(read('sitemap.xml') + read('search-index.json') + read('_redirects'),
+    /school-test|school-tuitions|(?:exam=|\/mock-test\/exams\/)class-\d/);
+  assert.doesNotMatch(read('script.js'), /school-test|School Class Links/);
+  assert.ok(Object.keys(legacy['/mock-test/exam'].targets).every(slug => !/^class-\d/.test(slug)));
   assert.equal(rules.get('/mock-test/exam.html exam=bstc'), '/mock-test/teaching-exams/bstc.html');
   assert.equal(rules.has('/mock-test/teaching-exams/3rd-grade-mock-test-10.html'), false);
 });

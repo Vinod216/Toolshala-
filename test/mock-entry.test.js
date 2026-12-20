@@ -9,7 +9,7 @@ const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 test('exam links remain available without featured papers or removed share images', () => {
   const hub = read('mock-test.html');
   const links = [...hub.matchAll(/href="\.\/(mock-test\/[^"]+\.html)"/g)].map(m => m[1]);
-  assert.equal(new Set(links).size, 10);
+  assert.equal(new Set(links).size, 9);
   for (const file of links) assert.ok(fs.existsSync(new URL(file, root)), file);
   assert.match(hub, /<h1[^>]*>Mock Test<\/h1>/);
   assert.doesNotMatch(hub, /Practice Snapshot|Mock test highlights/);
@@ -60,7 +60,9 @@ test('exam search returns direct links and recovers from a miss', () => {
   };
   const results = term => filter(term).flatMap(el => el.children[0].children.map(a => a.href));
   const original = filter('');
-  assert.equal(original.length, 10);
+  assert.equal(original.length, 9);
+  assert.deepEqual(results('RAS'), ['/mock-test/rajasthan-govt-exams/ras.html']);
+  assert.ok(results('School Test').every(url => !url.includes('/school-test/')));
   assert.equal(results('CET mock test').length, 2);
   assert.deepEqual(results('सीईटी'), results('cet'));
   assert.deepEqual(results('BSTC'), ['/mock-test/teaching-exams/bstc.html']);

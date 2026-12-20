@@ -70,7 +70,6 @@
     upsc: 'UPSC aspirants ke liye prelims-focused GS, CSAT and current-affairs aligned mock tests.',
     bpsc: 'BPSC preparation ke liye state + national topic mix ke saath structured mock practice.',
     uppcs: 'UPPCS ke liye paper pattern aligned objective mocks with balanced section coverage.',
-    ras: 'RAS civil services prep ke liye Rajasthan-focused GS and aptitude mock sets.',
     'eo-ro': 'EO & RO recruitment prep with administrative aptitude and exam-style objective practice.',
     'ro-aro': 'RO & ARO candidates ke liye speed, comprehension and accuracy oriented mock tests.',
     ncert: 'NCERT-based foundational revision mocks for core civil services concept clarity.'
@@ -82,19 +81,6 @@
     'rajasthan-staff-nurse': 'Rajasthan Staff Nurse exam-specific syllabus coverage ke saath focused mocks.',
     'aiims-cre': 'AIIMS-CRE ke liye clinical + general aptitude aligned mock test practice.',
     'ssc-nursing-officer': 'SSC Nursing Officer exam readiness ke liye practical and high-yield practice sets.'
-  };
-  const schoolExamHighlights = {
-    'class-10': 'Class 10th ke liye board-oriented mock tests with concept + accuracy focus.',
-    'class-9': 'Class 9th students ke liye subject-wise fundamentals and progress-based mock sets.',
-    'class-8': 'Class 8th practice pack with chapter-level objective questions and revision support.',
-    'class-7': 'Class 7th ke liye simple-to-advanced practice flow with regular mock improvement.',
-    'class-6': 'Class 6th foundational mock tests for confidence building and concept clarity.',
-    'class-11-arts': 'Class 11th Arts ke liye stream-focused mock practice and topic reinforcement.',
-    'class-12-arts': 'Class 12th Arts preparation ke liye exam pattern aligned practice support.',
-    'class-11-science': 'Class 11th Science ke liye conceptual mock tests and regular revision flow.',
-    'class-12-science': 'Class 12th Science students ke liye exam-focused timed practice mocks.',
-    'class-11-commerce': 'Class 11th Commerce ke liye subject-mix objective practice and prep.',
-    'class-12-commerce': 'Class 12th Commerce exam readiness ke liye structured mock-test coverage.'
   };
   const otherStateExamHighlights = {
     'up-constable': 'UP Constable ke liye level-based mock tests with speed and accuracy practice.',
@@ -213,19 +199,17 @@
         : category.slug === 'central-govt-exams'
           ? 'Central Govt Exams ke liye exam-wise preparation hub. SSC CGL, SSC GD, Delhi Police, SSC CHSL, MTS aur other tracks par structured mock practice start karo.'
           : category.slug === 'civil-services-exams'
-            ? 'Civil Services Exams ke liye exam-wise preparation hub. UPSC, BPSC, UPPCS, RAS, EO & RO, NCERT aur other tracks par structured mock practice start karo.'
+            ? 'Civil Services Exams ke liye exam-wise preparation hub. UPSC, BPSC, UPPCS, EO & RO, NCERT aur other tracks par structured mock practice start karo.'
             : category.slug === 'nursing-exams'
               ? 'Nursing Exams ke liye exam-wise preparation hub. NORCET 11, NORCET 12, RRB Nursing, Rajasthan Staff Nurse, AIIMS-CRE aur SSC Nursing Officer tracks par focused practice start karo.'
-              : category.slug === 'school-test'
-                ? 'School Test ke liye class-wise preparation hub. Class 6th, 7th, 8th, 9th, 10th aur other streams par focused mock practice start karo.'
-                : category.slug === 'other-state-govt-exams'
-                  ? 'Other State Govt Exams ke liye exam-wise preparation hub. UP Sub Inspector, UP Constable, UP Home Guard, High Court RO/ARO, High Court Group C & D aur other tracks par focused practice start karo.'
-                  : category.slug === 'agriculture-exams'
-                    ? 'Agriculture Exams ke liye exam-wise preparation hub. RSSB Teaching Associate, JET, Agriculture Supervisor, Veterinary Officer, Pashu Parichar, Food Safety Officer aur more tracks par focused practice start karo.'
-                    : category.slug === 'college-entrance-exams'
-                      ? 'College Entrance Exams ke liye class-wise preparation hub. JEE Main & Advanced Class 11/12 aur NEET UG Class 11/12 tracks par focused mock practice start karo.'
-                      : category.slug === 'miscellaneous-exams'
-                        ? 'Miscellaneous Exams ke liye exam-wise preparation hub. State Judicial Services, SSC JE, RSSB JE, RPSC AE, Reasoning, Mathematics aur other technical tracks par focused mock practice start karo.'
+              : category.slug === 'other-state-govt-exams'
+                ? 'Other State Govt Exams ke liye exam-wise preparation hub. UP Sub Inspector, UP Constable, UP Home Guard, High Court RO/ARO, High Court Group C & D aur other tracks par focused practice start karo.'
+                : category.slug === 'agriculture-exams'
+                  ? 'Agriculture Exams ke liye exam-wise preparation hub. RSSB Teaching Associate, JET, Agriculture Supervisor, Veterinary Officer, Pashu Parichar, Food Safety Officer aur more tracks par focused practice start karo.'
+                  : category.slug === 'college-entrance-exams'
+                    ? 'College Entrance Exams ke liye class-wise preparation hub. JEE Main & Advanced Class 11/12 aur NEET UG Class 11/12 tracks par focused mock practice start karo.'
+                    : category.slug === 'miscellaneous-exams'
+                      ? 'Miscellaneous Exams ke liye exam-wise preparation hub. State Judicial Services, SSC JE, RSSB JE, RPSC AE, Reasoning, Mathematics aur other technical tracks par focused mock practice start karo.'
         : category.description;
     const categoryOverview = document.getElementById('category-overview');
     if (categoryOverview) {
@@ -259,16 +243,14 @@
                 ? (civilExamHighlights[exam.slug] || exam.description)
                 : categorySlug === 'nursing-exams'
                   ? (nursingExamHighlights[exam.slug] || exam.description)
-                  : categorySlug === 'school-test'
-                    ? (schoolExamHighlights[exam.slug] || exam.description)
-                    : categorySlug === 'other-state-govt-exams'
-                      ? (otherStateExamHighlights[exam.slug] || exam.description)
-                      : categorySlug === 'agriculture-exams'
-                        ? (agricultureExamHighlights[exam.slug] || exam.description)
-                        : categorySlug === 'college-entrance-exams'
-                          ? (collegeEntranceExamHighlights[exam.slug] || exam.description)
-                          : categorySlug === 'miscellaneous-exams'
-                            ? (miscellaneousExamHighlights[exam.slug] || exam.description)
+                  : categorySlug === 'other-state-govt-exams'
+                    ? (otherStateExamHighlights[exam.slug] || exam.description)
+                    : categorySlug === 'agriculture-exams'
+                      ? (agricultureExamHighlights[exam.slug] || exam.description)
+                      : categorySlug === 'college-entrance-exams'
+                        ? (collegeEntranceExamHighlights[exam.slug] || exam.description)
+                        : categorySlug === 'miscellaneous-exams'
+                          ? (miscellaneousExamHighlights[exam.slug] || exam.description)
             : exam.description;
         return `<section class="mb-8" id="exam-${exam.slug}"><div class="section-head reveal"><h3>${idx + 1}. ${exam.title}</h3><p>${exam.practiceIntro}</p></div><div class="grid gap-5 lg:grid-cols-2"><article class="feature-card reveal h-full"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${examDescription}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Explore ${exam.title} mock tests">Explore ${exam.title}</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">Practice Sets</p><h3 class="mt-3">${exam.title} Practice Sets</h3><p>Dedicated practice sets for ${exam.title} to improve accuracy, speed, and exam confidence with regular attempts.</p><p class="template-meta">Topic-wise + full-length • Exam-focused preparation</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Practice ${exam.title} now">Practice Now</a></div></article></div></section>`;
       }).join('');
