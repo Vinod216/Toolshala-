@@ -831,66 +831,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://toolshala.in/mock-test/school-test.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-10.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-11-arts.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-11-commerce.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-11-science.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-12-arts.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-12-commerce.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-12-science.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-6.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-7.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://toolshala.in/mock-test/school-test/class-9.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://toolshala.in/mock-test/teaching-exams.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
