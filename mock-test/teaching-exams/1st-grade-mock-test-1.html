@@ -108,8 +108,18 @@
         </article>
         <noscript><p class="mt-3 text-sm text-slate-600">JavaScript is disabled. Instructions, Start Test button, and timer are shown as static content.</p></noscript>
       </section>
-      <section class="section-wrap hidden" id="test-area"><article class="feature-card reveal"><div class="flex flex-wrap items-center justify-between gap-3"><h2 id="question-meta" class="text-xl font-bold"></h2><p id="section-tag" class="section-chip"></p></div><div class="question-card mt-4"><p id="question-text" class="question-title"></p><div id="matching-block"></div></div><div id="options" class="mt-5 grid gap-3 sm:gap-4"></div><div class="template-actions mt-6 flex flex-wrap gap-2"><button id="prev-btn" class="btn-secondary" type="button">Previous</button><button id="next-btn" class="btn-primary" type="button">Next</button><button id="submit-btn" class="btn-secondary" type="button">Submit Test</button></div></article><article class="feature-card reveal mt-6"><h3 class="text-xl font-bold">Question Palette</h3><div id="palette" class="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-12"></div></article></section>
-      <section class="section-wrap hidden" id="result-area"><article class="feature-card reveal"><h2 class="text-2xl font-bold">Result Summary</h2><div id="result-summary" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div><div id="section-summary" class="mt-5 grid gap-3 md:grid-cols-2"></div></article><article class="feature-card reveal mt-6" id="review-panel"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold">Filtered Review</h2><p id="review-meta" class="text-sm text-slate-600"></p></div><div id="review-list" class="mt-4 space-y-4"></div></article><article class="feature-card reveal mt-6"><h2 class="text-2xl font-bold">Answer Key</h2><div id="answer-key" class="mt-4 space-y-4"></div></article></section>
+      <section class="section-wrap hidden" id="test-area"><article class="feature-card reveal"><div class="flex flex-wrap items-center justify-between gap-3"><h2 id="question-meta" class="text-xl font-bold"></h2><p id="section-tag" class="section-chip"></p></div><div class="question-card mt-4"><p id="question-text" class="question-title"></p><div id="matching-block"></div></div><div id="options" class="mt-5 grid gap-3 sm:gap-4"></div><div class="template-actions mt-6 flex flex-wrap gap-2"><button id="prev-btn" class="btn-secondary" type="button">Previous</button><button id="next-btn" class="btn-primary" type="button">Next</button><button id="pause-mock" class="btn-secondary" type="button">Pause</button><button id="mark-mock-question" class="btn-secondary" type="button" aria-pressed="false">Mark for Review</button><button id="submit-btn" class="btn-secondary" type="button">Submit Test</button><p id="mock-pause-status" class="w-full text-sm text-slate-600 empty:hidden" role="status"></p></div></article><article class="feature-card reveal mt-6"><h3 class="text-xl font-bold">Question Palette</h3><p id="mock-review-count" class="mt-2 text-sm text-slate-600" aria-live="polite">• Marked for review: 0</p><div id="palette" class="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-12"></div></article></section>
+      
+    <dialog id="mock-submit-dialog" class="feature-card m-auto w-11/12 max-w-md hover:transform-none backdrop:bg-slate-900/50"
+            aria-labelledby="mock-submit-title" aria-describedby="mock-submit-summary">
+      <h2 id="mock-submit-title" class="text-xl font-bold">Submit Test?</h2>
+      <p id="mock-submit-summary" class="mt-3"></p>
+      <div class="template-actions mt-5 flex flex-wrap gap-2">
+        <button id="mock-submit-cancel" class="btn-secondary" type="button" autofocus>Continue Test</button>
+        <button id="mock-submit-confirm" class="btn-primary" type="button">Confirm Submit</button>
+      </div>
+    </dialog>
+    <section class="section-wrap hidden" id="result-area"><article class="feature-card reveal"><h2 class="text-2xl font-bold">Result Summary</h2><div id="result-summary" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div><div id="section-summary" class="mt-5 grid gap-3 md:grid-cols-2"></div></article><article class="feature-card reveal mt-6" id="review-panel"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold">Filtered Review</h2><p id="review-meta" class="text-sm text-slate-600"></p></div><div id="review-list" class="mt-4 space-y-4"></div></article><article class="feature-card reveal mt-6"><h2 class="text-2xl font-bold">Answer Key</h2><div id="answer-key" class="mt-4 space-y-4"></div></article></section>
       <section class="section-wrap">
         <div class="section-head reveal"><h2>Syllabus-based practice overview</h2><p>1st Grade Mock Test 1 को RPSC School Lecturer Paper-I के आधिकारिक सिलेबस के आधार पर तैयार किया गया है।</p></div>
         <div class="grid gap-5 lg:grid-cols-3">
@@ -204,9 +214,141 @@
       const isMatchingHeading=(line,side)=>new RegExp(String.raw`^\s*(?:सूची|list|pool)\s*[-–—]?\s*(?:${side})(?:\s*\([^\n]*\))?\s*[:：]?\s*$`,'i').test(line);
       const parseMatching=(q='')=>{const lines=String(q).replace(/<br\s*\/?>/gi, '\n').split(/\r?\n/);let first=-1,second=-1;for(let i=0;i<lines.length;i+=1){if(first<0&&isMatchingHeading(lines[i],'1|I+')){first=i;continue;}if(first>=0&&isMatchingHeading(lines[i],'2|II')){second=i;break;}}if(first<0||second<0) return null;const intro=lines.slice(0,first).join('\n').trim();const title1=lines[first].replace(/[:：]\s*$/,'').trim();const title2=lines[second].replace(/[:：]\s*$/,'').trim();const l1=lines.slice(first+1,second).join('\n').trim();const right=splitMatchingCode(lines.slice(second+1).join('\n'));return {intro,title1,l1,title2,l2:right.main,code:right.code,codeLabel:right.codeLabel};};
       function renderStructuredQuestion(q){const questionRaw=String(q.question||'');const normalizedQuestionType=String(q.questionType||'').toLowerCase();const assertionData=normalizedQuestionType.includes('assertion-reason')?parseAssertionReason(questionRaw):null;if(assertionData){questionText.innerHTML=`<div class="question-structured">${assertionData.intro?`<div>${formatText(assertionData.intro)}</div>`:''}${renderLabelBlock(assertionData.statementLabel||'कथन (A):',assertionData.statement)}${renderLabelBlock(assertionData.reasonLabel||'कारण (R):',assertionData.reason)}</div>`;matchingBlock.innerHTML='';return;}const statementData=normalizedQuestionType.includes('statement-conclusion')?parseStatementConclusion(questionRaw):null;if(statementData){questionText.innerHTML=`<div class="question-structured">${statementData.intro?`<div>${formatText(statementData.intro)}</div>`:''}${renderLabelBlock('कथन:',statementData.statements)}${renderLabelBlock('निष्कर्ष:',statementData.conclusions)}</div>`;matchingBlock.innerHTML='';return;}const matching=normalizedQuestionType.includes('matching')?parseMatching(questionRaw):null;if(matching){questionText.innerHTML=matching.intro?formatText(matching.intro):'';matchingBlock.innerHTML=`<div class="matching-grid"><div class="matching-list"><strong>${formatText(matching.title1)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l1)}</div></div><div class="matching-list"><strong>${formatText(matching.title2)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l2)}</div></div></div>`;return;}questionText.innerHTML=formatText(questionRaw);matchingBlock.innerHTML='';}
-      function renderPalette(){palette.innerHTML=data.map((q,idx)=>`<button type="button" data-idx="${idx}" class="rounded-md border px-2 py-1 text-xs ${state.answers[q.id]?'bg-indigo-100 border-indigo-400':'border-slate-200'}">${q.id}</button>`).join('');palette.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{state.current=Number(b.dataset.idx)||0;renderQuestion();}));}
-      function renderQuestion(){const q=data[state.current];if(!q) return false;questionMeta.textContent=`प्रश्न / Question ${q.id} of ${data.length}`;sectionTag.textContent=`${q.section} • ${q.difficulty} • ${q.questionType}`;renderStructuredQuestion(q);const isMatchingQuestion=String(q.questionType||'').toLowerCase().includes('matching');optionsWrap.innerHTML=`${isMatchingQuestion?'<div class="matching-options-label">कूट:</div>':''}`+(q.options||[]).map((opt,idx)=>{const k=letters[idx];return `<label class="option-item cursor-pointer ${state.answers[q.id]===k?'selected':''}"><input class="mr-2 mt-1 align-top" type="radio" name="option" value="${k}" ${state.answers[q.id]===k?'checked':''}/> ${/^\s*(?:\[[A-D]\]|\([A-D]\))/.test(opt)?'':`<span class="option-code">${k}.</span> `}<span>${formatText(opt)}</span></label>`;}).join('');optionsWrap.querySelectorAll('input').forEach((i)=>i.addEventListener('change',(e)=>{state.answers[q.id]=e.target.value;renderPalette();renderQuestion();}));return true;}
-      function startTestFlow(){if(state.started) return;state.started=true;state.current=0;state.answers={};state.remaining=testConfig.durationMinutes*60;startBtn.disabled=true;timerEl.textContent=`Time Left: ${formatTime(state.remaining)}`;resultArea.classList.add('hidden');testArea.classList.remove('hidden');testArea.scrollIntoView({behavior:'smooth',block:'start'});renderQuestion();renderPalette();state.timerId=setInterval(()=>{state.remaining-=1;timerEl.textContent=`Time Left: ${formatTime(Math.max(state.remaining,0))}`;if(state.remaining<=0) submitTest();},1000);}
+      // Shared controls for the standalone numbered mock tests. Question data,
+      // scoring and result rendering stay in each paper.
+      const createMockTestControls = function ({ state, formatTime, submit, attempted, total, renderPalette }) {
+        const byId = id => document.getElementById(id);
+        const pause = byId('pause-mock');
+        const mark = byId('mark-mock-question');
+        const timer = byId('timer');
+        const dialog = byId('mock-submit-dialog');
+        const palette = byId('palette');
+        const options = byId('options');
+        const quizButtons = ['prev-btn', 'next-btn', 'submit-btn'].map(byId);
+        const marked = new Set();
+        let remainingMs = 0;
+        let deadline = null;
+        let finished = false;
+        let started = false;
+
+        function syncQuestion() {
+          const flagged = marked.has(state.current);
+          mark.setAttribute('aria-pressed', String(flagged));
+          mark.textContent = flagged ? 'Unmark Review' : 'Mark for Review';
+        }
+
+        function syncPalette() {
+          for (const button of palette.querySelectorAll('button[data-idx]')) {
+            const flagged = marked.has(Number(button.dataset.idx));
+            if (!flagged) continue;
+            button.setAttribute('aria-label', `Question ${button.textContent}, marked for review`);
+            const dot = document.createElement('span');
+            dot.className = 'text-indigo-700 font-bold';
+            dot.setAttribute('aria-hidden', 'true');
+            dot.textContent = ' •';
+            button.append(dot);
+          }
+          byId('mock-review-count').textContent = `• Marked for review: ${marked.size}`;
+        }
+
+        function display(paused = false) {
+          state.remaining = Math.ceil(remainingMs / 1000);
+          const label = `Time Left: ${formatTime(state.remaining)}`;
+          if (paused) timer.textContent = label + ' (Paused)';
+          else if (timer.textContent !== label) timer.textContent = label;
+        }
+
+        function tick() {
+          remainingMs = Math.max(0, deadline - performance.now());
+          display();
+          if (!remainingMs) submit();
+        }
+
+        function runClock() {
+          deadline = performance.now() + remainingMs;
+          state.timerId = setInterval(tick, 250);
+        }
+
+        function stopClock() {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          deadline = null;
+        }
+
+        function setPaused(paused) {
+          options.inert = palette.inert = paused;
+          mark.disabled = paused;
+          for (const button of quizButtons) button.disabled = paused;
+          pause.textContent = paused ? 'Resume' : 'Pause';
+          byId('mock-pause-status').textContent = paused ? 'Test paused. Select Resume to continue.' : '';
+        }
+
+        pause.addEventListener('click', () => {
+          if (!started || finished) return;
+          if (deadline === null) {
+            runClock();
+            display();
+            setPaused(false);
+            return;
+          }
+          tick(); // Account for elapsed time even between timer callbacks.
+          if (finished) return;
+          stopClock();
+          display(true);
+          setPaused(true);
+        });
+
+        mark.addEventListener('click', () => {
+          if (!started || finished || deadline === null) return;
+          if (marked.has(state.current)) marked.delete(state.current);
+          else marked.add(state.current);
+          syncQuestion();
+          renderPalette();
+        });
+
+        byId('mock-submit-cancel').addEventListener('click', () => dialog.close());
+        byId('mock-submit-confirm').addEventListener('click', () => {
+          if (!dialog.open || finished) return;
+          tick(); // If time expired while the dialog was open, submit only once.
+          if (!finished) submit();
+        });
+
+        return {
+          syncQuestion,
+          syncPalette,
+          start() {
+            if (started) return;
+            started = true;
+            remainingMs = state.remaining * 1000;
+            runClock();
+            tick();
+          },
+          requestSubmit() {
+            if (!started || finished || deadline === null || dialog.open) return;
+            tick();
+            if (finished) return;
+            const count = attempted();
+            byId('mock-submit-summary').textContent =
+              `Answered: ${count} of ${total()}. Unanswered: ${total() - count}. Marked for review: ${marked.size}.`;
+            dialog.showModal();
+          },
+          finish() {
+            if (finished) return false;
+            finished = true;
+            if (dialog.open) dialog.close();
+            stopClock();
+            return true;
+          }
+        };
+      };
+      const mockControls = createMockTestControls({
+        state, formatTime, submit: submitTest, total: () => data.length,
+        attempted: () => data.filter(q => state.answers[q.id]).length,
+        renderPalette
+      });
+      function renderPalette(){palette.innerHTML=data.map((q,idx)=>`<button type="button" data-idx="${idx}" class="rounded-md border px-2 py-1 text-xs ${state.answers[q.id]?'bg-indigo-100 border-indigo-400':'border-slate-200'}">${q.id}</button>`).join('');palette.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{state.current=Number(b.dataset.idx)||0;renderQuestion();}));mockControls.syncPalette();}
+      function renderQuestion(){mockControls.syncQuestion();const q=data[state.current];if(!q) return false;questionMeta.textContent=`प्रश्न / Question ${q.id} of ${data.length}`;sectionTag.textContent=`${q.section} • ${q.difficulty} • ${q.questionType}`;renderStructuredQuestion(q);const isMatchingQuestion=String(q.questionType||'').toLowerCase().includes('matching');optionsWrap.innerHTML=`${isMatchingQuestion?'<div class="matching-options-label">कूट:</div>':''}`+(q.options||[]).map((opt,idx)=>{const k=letters[idx];return `<label class="option-item cursor-pointer ${state.answers[q.id]===k?'selected':''}"><input class="mr-2 mt-1 align-top" type="radio" name="option" value="${k}" ${state.answers[q.id]===k?'checked':''}/> ${/^\s*(?:\[[A-D]\]|\([A-D]\))/.test(opt)?'':`<span class="option-code">${k}.</span> `}<span>${formatText(opt)}</span></label>`;}).join('');optionsWrap.querySelectorAll('input').forEach((i)=>i.addEventListener('change',(e)=>{state.answers[q.id]=e.target.value;renderPalette();renderQuestion();}));return true;}
+      function startTestFlow(){if(state.started) return;state.started=true;state.current=0;state.answers={};state.remaining=testConfig.durationMinutes*60;startBtn.disabled=true;timerEl.textContent=`Time Left: ${formatTime(state.remaining)}`;resultArea.classList.add('hidden');testArea.classList.remove('hidden');testArea.scrollIntoView({behavior:'smooth',block:'start'});renderQuestion();renderPalette();mockControls.start();}
       function answerText(question,answer){if(!answer) return 'Skipped / Not answered';const optionText=question.options?.[letters.indexOf(answer)]||'';return optionText?`${answer}. ${optionText}`:answer;}
       function normalizeReviewItem(q){const selectedAnswer=state.answers[q.id]||null,attempted=Boolean(selectedAnswer),isCorrect=attempted&&selectedAnswer===q.answer,status=isCorrect?'correct':(attempted?'wrong':'unattempted');return {...q,selectedAnswer,attempted,isCorrect,status,correctAnswer:q.answer,explanation:q.explanation||'Explanation available नहीं है।'};}
       function getReviewItems(){return data.map(normalizeReviewItem);}
@@ -217,8 +359,8 @@
       function renderAnswerKey(){document.getElementById('answer-key').innerHTML=getReviewItems().map(reviewCardHtml).join('');}
       const formatMarks=(value)=>{const rounded=Math.round((Number(value)||0)*100)/100;return Number.isInteger(rounded)?String(rounded):rounded.toFixed(2);};
       const calculateScore=(questions)=>{const marksPerCorrect=Number(testConfig.marksPerQuestion)||1,negativePerWrong=Number(testConfig.negativeMarksPerWrong)||0;const attempted=questions.filter((q)=>state.answers[q.id]).length,correct=questions.filter((q)=>state.answers[q.id]===q.answer).length,wrong=attempted-correct,score=(correct*marksPerCorrect)-(wrong*negativePerWrong),maxMarks=questions.length*marksPerCorrect;return {attempted,correct,wrong,score,maxMarks};};
-      function submitTest(){clearInterval(state.timerId);testArea.classList.add('hidden');resultArea.classList.remove('hidden');const totals=calculateScore(data),totalMarks=Number(testConfig.totalMarks)||totals.maxMarks;document.getElementById('result-summary').innerHTML=[['Total',data.length,'all'],['Attempted',totals.attempted,'attempted'],['Correct',totals.correct,'correct'],['Wrong',totals.wrong,'wrong']].map(([k,v,f])=>`<button type="button" data-filter-card="${f}" class="summary-card is-clickable ${f==='all'?'active':''}"><strong>${k}:</strong> ${v}</button>`).join('')+`<p class="summary-card"><strong>Marks:</strong> ${formatMarks(totals.score)}/${formatMarks(totalMarks)}</p>`;document.getElementById('section-summary').innerHTML=sections.map((section)=>{const list=data.filter((q)=>q.section===section),sectionScore=calculateScore(list);return `<p class="feature-card !m-0 !p-4"><strong>${section}</strong><br>${formatMarks(sectionScore.score)}/${formatMarks(sectionScore.maxMarks)} marks • ${sectionScore.correct}/${list.length} correct</p>`;}).join('');bindSummaryFilters();renderReview('all',false);renderAnswerKey();resultArea.scrollIntoView({behavior:'smooth',block:'start'});}
-      document.addEventListener('DOMContentLoaded',()=>{const prevBtn=document.getElementById('prev-btn'),nextBtn=document.getElementById('next-btn'),submitBtn=document.getElementById('submit-btn');prevBtn.addEventListener('click',()=>{if(state.current>0){state.current-=1;renderQuestion();}});nextBtn.addEventListener('click',()=>{if(state.current<data.length-1){state.current+=1;renderQuestion();}});submitBtn.addEventListener('click',submitTest);testArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));resultArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));startBtn.addEventListener('click',startTestFlow);});
+      function submitTest(){if(!mockControls.finish()) return;testArea.classList.add('hidden');resultArea.classList.remove('hidden');const totals=calculateScore(data),totalMarks=Number(testConfig.totalMarks)||totals.maxMarks;document.getElementById('result-summary').innerHTML=[['Total',data.length,'all'],['Attempted',totals.attempted,'attempted'],['Correct',totals.correct,'correct'],['Wrong',totals.wrong,'wrong']].map(([k,v,f])=>`<button type="button" data-filter-card="${f}" class="summary-card is-clickable ${f==='all'?'active':''}"><strong>${k}:</strong> ${v}</button>`).join('')+`<p class="summary-card"><strong>Marks:</strong> ${formatMarks(totals.score)}/${formatMarks(totalMarks)}</p>`;document.getElementById('section-summary').innerHTML=sections.map((section)=>{const list=data.filter((q)=>q.section===section),sectionScore=calculateScore(list);return `<p class="feature-card !m-0 !p-4"><strong>${section}</strong><br>${formatMarks(sectionScore.score)}/${formatMarks(sectionScore.maxMarks)} marks • ${sectionScore.correct}/${list.length} correct</p>`;}).join('');bindSummaryFilters();renderReview('all',false);renderAnswerKey();resultArea.scrollIntoView({behavior:'smooth',block:'start'});}
+      document.addEventListener('DOMContentLoaded',()=>{const prevBtn=document.getElementById('prev-btn'),nextBtn=document.getElementById('next-btn'),submitBtn=document.getElementById('submit-btn');prevBtn.addEventListener('click',()=>{if(state.current>0){state.current-=1;renderQuestion();}});nextBtn.addEventListener('click',()=>{if(state.current<data.length-1){state.current+=1;renderQuestion();}});submitBtn.addEventListener('click',mockControls.requestSubmit);testArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));resultArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));startBtn.addEventListener('click',startTestFlow);});
     </script>
   </body>
   </html>
