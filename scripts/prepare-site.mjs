@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { addMockTestControls } from './add-mock-test-controls.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://toolshala.in';
@@ -256,6 +257,16 @@ export function build(output, { pages = false } = {}) {
       save(shell, portablePageLinks(read(shell), shell));
     }
     writePagesExamForwards(output);
+  }
+  // Some newly uploaded papers are not yet listed in the sitemap.
+  // Apply the same controls to every standalone paper in the deploy output.
+  for (const name of fs.readdirSync(path.join(output, 'mock-test'), { recursive: true })) {
+    if (!name.endsWith('.html')) continue;
+    const file = path.join('mock-test', name);
+    const html = fs.readFileSync(path.join(output, file), 'utf8');
+    const scriptPath = path.posix.relative(path.posix.dirname(file), 'data/mock-test-controls.js');
+    const updated = addMockTestControls(html, file, scriptPath);
+    if (updated !== html) save(file, updated);
   }
   return legacy;
 }
