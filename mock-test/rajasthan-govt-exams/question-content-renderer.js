@@ -318,13 +318,22 @@
       last = pattern.lastIndex;
     }
     result += escapeHtml(source.slice(last));
+    const protectedBlanks = [];
+    const pushBlank = (html) => {
+      const idx = protectedBlanks.length;
+      protectedBlanks.push(html);
+      return `@@RBLANK_${idx}@@`;
+    };
     return result
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
       .replace(/(^|\n)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
       .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/_{2,}\s*\(\s*([0-9A-Za-z]+)\s*\)\s*_{2,}/g, (_, label) => pushBlank(`<span style="display:inline-block;border-bottom:2px solid #475569;padding:0 8px;margin:0 2px;font-weight:700;color:#4f46e5;">(${label})</span>`))
+      .replace(/_{3,}/g, () => pushBlank('<span style="display:inline-block;min-width:48px;border-bottom:2px solid #475569;margin:0 3px;vertical-align:baseline;">&nbsp;</span>'))
       .replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(>'"&#;])__(?!\s)([^_\n]+?)(?<!\s)__(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<strong>$2</strong>')
       .replace(/(^|[\s(>'"&#;])\*(?!\s)([^*\n]+?)(?<!\s)\*(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<em>$2</em>')
+      .replace(/@@RBLANK_(\d+)@@/g, (_, idx) => protectedBlanks[Number(idx)])
       .replace(/@@RMATH_(\d+)@@/g, (_, idx) => renderedMath[Number(idx)])
       .replace(/\r?\n/g, '<br>');
   };
@@ -333,21 +342,4 @@
     render: renderMathInText,
     renderMath
   };
-  // Standalone mock papers use the shared footer without the site header logic.
-  const runnerScript = document.currentScript?.src;
-  if (runnerScript && /-mock-test-\d+(?:\.html)?\/?$/i.test(window.location.pathname)) {
-    const sharedUrl = new URL('../../script.js', runnerScript).href;
-    const loadFooter = () => {
-      if (Array.from(document.scripts).some((script) => script.src === sharedUrl)) return;
-      const script = document.createElement('script');
-      script.src = sharedUrl;
-      script.setAttribute('data-toolshala-footer-only', '');
-      document.head.appendChild(script);
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', loadFooter, { once: true });
-    } else {
-      loadFooter();
-    }
-  }
 })();
