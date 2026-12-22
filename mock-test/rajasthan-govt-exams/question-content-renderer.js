@@ -342,4 +342,21 @@
     render: renderMathInText,
     renderMath
   };
+  // Standalone mock papers use the shared footer without the site header logic.
+  const runnerScript = document.currentScript?.src;
+  if (runnerScript && /-mock-test-\d+(?:\.html)?\/?$/i.test(window.location.pathname)) {
+    const sharedUrl = new URL('../../script.js', runnerScript).href;
+    const loadFooter = () => {
+      if (Array.from(document.scripts).some((script) => script.src === sharedUrl)) return;
+      const script = document.createElement('script');
+      script.src = sharedUrl;
+      script.setAttribute('data-toolshala-footer-only', '');
+      document.head.appendChild(script);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadFooter, { once: true });
+    } else {
+      loadFooter();
+    }
+  }
 })();
