@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16x16.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32x32.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="/favicon-48x48.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>SSC CHSL Tier 1 Mock Test 7 | 100 Questions, 200 Marks | ToolShala</title>
+    <meta name="description" content="Attempt SSC CHSL Tier 1 Mock Test 7 with 100 hard syllabus-based questions (200 marks, 60 min, -0.50 negative marking) covering General Intelligence &amp; Reasoning, General Awareness, Quantitative Aptitude, and English Language with timer, pause/resume, answer key and detailed explanations." />
+    <link rel="canonical" href="https://toolshala.in/mock-test/central-govt-exams/ssc-chsl-mock-test-7.html" />
+    <meta property="og:title" content="SSC CHSL Tier 1 Mock Test 7 | ToolShala" />
+    <meta property="og:description" content="Attempt SSC CHSL Tier 1 Mock Test 7 with 100 hard assertion-reason, matching, chronological, statement-conclusion and code-based questions (200 marks) and 60-minute timer on ToolShala." />
+    <meta property="og:url" content="https://toolshala.in/mock-test/central-govt-exams/ssc-chsl-mock-test-7.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SSC CHSL Tier 1 Mock Test 7 | ToolShala" />
+    <meta name="twitter:description" content="Hard syllabus-based SSC CHSL Tier 1 Mock Test 7 (100 Qs, 200 Marks, 60 Min) with timer, pause/resume and detailed explanations." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./question-content-renderer.js"></script>
+    <link rel="stylesheet" href="../../styles.css" />
+    <style>
+      .question-card { border: 1px solid rgb(226 232 240); border-radius: 1rem; padding: 1rem; background: #fff; }
+      .question-title { font-weight: 700; font-size: 1.08rem; line-height: 1.7; color: rgb(15 23 42); word-break: break-word; white-space: normal; }
+      .question-structured { display: grid; gap: .75rem; font-size: 1.08rem; line-height: 1.75; word-break: break-word; }
+      .question-block { border: 1px solid rgb(226 232 240); border-radius: .75rem; padding: .75rem; background: rgb(248 250 252); }
+      .question-block-title { display: block; font-weight: 700; margin-bottom: .4rem; }
+      .question-lines { margin: 0; padding-left: 1.1rem; }
+      .question-lines li { margin: .2rem 0; }
+      .section-chip { display: inline-flex; align-items: center; border-radius: 9999px; background: rgb(224 231 255); color: rgb(55 48 163); padding: .35rem .75rem; font-size: .75rem; font-weight: 700; letter-spacing: .01em; }
+      .option-item { display:block; border:1px solid rgb(203 213 225); border-radius:.85rem; padding:.85rem .95rem; font-size:1.08rem; line-height:1.65; background:#fff; }
+      .option-item.selected { border-color: rgb(99 102 241); background: rgb(238 242 255); }
+      .option-item .option-code { font-weight:700; color: rgb(51 65 85); }
+      .result-block { border:1px solid rgb(226 232 240); border-radius:.9rem; padding:1rem; background:#fff; }
+      .summary-card { border:1px solid rgb(226 232 240); border-radius:.9rem; padding:1rem; background:#fff; transition:all .2s ease; text-align:left; width:100%; }
+      .summary-card.is-clickable { cursor:pointer; }
+      .summary-card.is-clickable:hover { border-color: rgb(148 163 184); }
+      .summary-card.active { border-color: rgb(79 70 229); background: rgb(238 242 255); }
+      .review-card { border:1px solid rgb(226 232 240); border-radius:1rem; padding:1rem; font-size:1.08rem; background:#fff; }
+      .status-badge { display:inline-flex; padding:.2rem .6rem; border-radius:9999px; font-size:.75rem; font-weight:700; }
+      .status-correct { background:rgb(220 252 231); color:rgb(22 101 52); }
+      .status-wrong { background:rgb(254 226 226); color:rgb(153 27 27); }
+      .status-attempted { background:rgb(254 243 199); color:rgb(146 64 14); }
+      .answer-pill { display:inline-block; margin-right:.4rem; margin-top:.3rem; padding:.2rem .55rem; border-radius:.5rem; font-size:.82rem; border:1px solid rgb(203 213 225); }
+      .answer-pill.user-wrong { border-color:rgb(239 68 68); background:rgb(254 226 226); color:rgb(153 27 27); }
+      .answer-pill.correct { border-color:rgb(34 197 94); background:rgb(220 252 231); color:rgb(22 101 52); }
+      .answer-pill.skipped { border-color:rgb(245 158 11); background:rgb(254 243 199); color:rgb(146 64 14); }
+      .empty-review { border:1px dashed rgb(203 213 225); border-radius:.9rem; padding:1rem; color:rgb(71 85 105); background:rgb(248 250 252); }
+      .matching-grid { display:grid; gap:.75rem; margin-top:.75rem; }
+      .matching-list { border:1px solid rgb(226 232 240); border-radius:.75rem; padding:.75rem; font-size:1.08rem; background:rgb(248 250 252); }
+      .matching-options-label { margin:.75rem 0 .35rem; font-weight:700; font-size:1.08rem; color:rgb(51 65 85); }
+      .matching-list-content { display:block; }
+      .matching-item { margin:.2rem 0; line-height:1.75; }
+      .matching-code { margin-top:.75rem; border:1px solid rgb(226 232 240); border-radius:.75rem; padding:.75rem; background:#fff; }
+      .math-inline { white-space:nowrap; }
+      .math-fraction { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; line-height:1.1; margin:0 .08rem; }
+      .math-fraction .math-num { border-bottom:1px solid currentColor; padding:0 .16rem .05rem; }
+      .math-fraction .math-den { padding:.05rem .16rem 0; }
+      .math-root { display:inline-flex; align-items:flex-start; vertical-align:middle; white-space:nowrap; margin:0 .08rem; }
+      .math-radical { font-size:1.12em; line-height:1; padding-right:.02rem; }
+      .math-radicand { border-top:1px solid currentColor; padding:.02rem .08rem 0 .08rem; line-height:1.25; }
+      .math-overline { text-decoration: overline; text-decoration-thickness: 1px; }
+      .math-display { display:block; overflow-x:auto; margin:.45rem 0; padding:.4rem .55rem; border-radius:.55rem; background:rgb(248 250 252); white-space:nowrap; }
+      .math-array { display:inline-table; border-collapse:collapse; vertical-align:middle; margin:.1rem .2rem; }
+      .math-array-row { display:table-row; }
+      .math-array-cell { display:table-cell; padding:.08rem .35rem; text-align:center; }
+      .math-array-row.math-hline .math-array-cell { border-top:1px solid currentColor; }
+      #test-intro { display:block; visibility:visible; opacity:1; position:relative; z-index:1; }
+      #main-content > .section-wrap { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+      #intro-area.section-wrap { padding-top: clamp(1rem, 3vw, 1.75rem); }
+      #result-area.section-wrap { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+      @media (min-width: 640px) { .matching-grid { grid-template-columns: 1fr 1fr; } }
+      #test-area .question-card, #test-area #question-text, #test-area #question-text :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #matching-block, #test-area #matching-block :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #options .option-item, #test-area #options .option-item :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #options .matching-options-label, #result-area .review-card, #result-area .review-card :not(.status-badge):not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #result-area .answer-pill { font-size: 1.08rem !important; line-height: 1.7 !important; }
+    </style>
+  </head>
+  <body class="bg-white text-slate-800">
+    <header class="top-nav sticky top-0 z-50"><nav class="nav-shell" aria-label="Main navigation"><a href="../../index.html" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a><div class="hidden items-center gap-2 md:flex"><a class="nav-link" href="../../index.html">Home</a><a class="nav-link nav-active" href="../../mock-test.html">Mock Test</a><a class="nav-link" href="../../about.html">About</a><a class="nav-link" href="../../contact.html">Contact</a></div></nav></header>
+    <main id="main-content">
+      <section class="page-hero border-b border-slate-200">
+        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">SSC CHSL (10+2) Tier 1 — 2026 Official Syllabus</p>
+          <h1 class="text-4xl font-extrabold tracking-tight md:text-5xl">SSC CHSL Tier 1 Mock Test 7</h1>
+          <p class="mt-4 max-w-3xl text-slate-600">SSC CHSL Tier 1 Mock Test 7 कर्मचारी चयन आयोग (SSC) के Combined Higher Secondary Level (10+2) Tier-I आधिकारिक सिलेबस (100 प्रश्न, 200 अंक, 60 मिनट, -0.50 नकारात्मक अंकन) के अनुसार कठिन स्तर (अभिकथन-कारण, मिलान, कालानुक्रम, कथन-निष्कर्ष, कूट व विश्लेषणात्मक MCQ) पर तैयार फुल-लेंथ प्रैक्टिस सेट है।</p>
+          <div class="mt-6 flex flex-wrap gap-3"><a href="./ssc-chsl.html" class="btn-secondary">Back to SSC CHSL Mock Tests</a><a href="#intro-area" class="btn-primary">Read Instructions</a></div>
+          <div class="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-2 lg:grid-cols-4">
+            <p class="feature-card !m-0 !p-4"><strong>Total Questions:</strong> 100</p><p class="feature-card !m-0 !p-4"><strong>Total Marks:</strong> 200</p><p class="feature-card !m-0 !p-4"><strong>Duration:</strong> 60 मिनट (1 घंटा)</p><p class="feature-card !m-0 !p-4"><strong>Type:</strong> SSC CHSL Tier 1 (CBT)</p>
+          </div>
+        </div>
+      </section>
+      <section class="section-wrap" id="intro-area">
+        <article id="test-intro" class="feature-card reveal visible">
+          <h2 class="text-2xl font-bold">निर्देश / Instructions</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-700">
+            <li><strong>Test Start</strong> पर क्लिक करते ही timer शुरू होगा और आप प्रश्न हल कर पाएंगे।</li>
+            <li>Navigation के लिए <strong>Previous / Next</strong> इस्तेमाल करें और question palette से सीधे किसी भी प्रश्न पर जाएँ।</li>
+            <li>हर प्रश्न का केवल एक सही विकल्प है। Scoring: कुल 100 प्रश्न = 200 अंक (प्रत्येक सही उत्तर पर +2.00 अंक), प्रत्येक गलत उत्तर पर 0.50 अंक की नकारात्मक अंकन (Negative Marking) लागू है, और unattempted पर 0 marks मिलेंगे।</li>
+            <li><strong>Submit Test</strong> करने पर score, section summary, answer key और विस्तृत explanations दिखेंगे।</li>
+          </ul>
+          <div class="template-actions mt-6 flex flex-wrap gap-2">
+            <button id="start-test" class="btn-primary" type="button">Start Test</button>
+            <p id="timer" class="btn-secondary !cursor-default">Time Left: 01:00:00</p>
+          </div>
+        </article>
+        <noscript><p class="mt-3 text-sm text-slate-600">JavaScript is disabled. Instructions, Start Test button, and timer are shown as static content.</p></noscript>
+      </section>
+      <section class="section-wrap hidden" id="test-area"><article class="feature-card reveal"><div class="flex flex-wrap items-center justify-between gap-3"><h2 id="question-meta" class="text-xl font-bold"></h2><p id="section-tag" class="section-chip"></p></div><div class="question-card mt-4"><p id="question-text" class="question-title"></p><div id="matching-block"></div></div><div id="options" class="mt-5 grid gap-3 sm:gap-4"></div><div class="template-actions mt-6 flex flex-wrap gap-2"><button id="prev-btn" class="btn-secondary" type="button">Previous</button><button id="next-btn" class="btn-primary" type="button">Next</button><button id="pause-mock" class="btn-secondary" type="button">Pause</button><button id="mark-mock-question" class="btn-secondary" type="button" aria-pressed="false">Mark for Review</button><button id="submit-btn" class="btn-secondary" type="button">Submit Test</button><p id="mock-pause-status" class="w-full text-sm text-slate-600 empty:hidden" role="status"></p></div></article><article class="feature-card reveal mt-6"><h3 class="text-xl font-bold">Question Palette</h3><p id="mock-review-count" class="mt-2 text-sm text-slate-600" aria-live="polite">• Marked for review: 0</p><div id="palette" class="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-12"></div></article></section>
+      
+    <dialog id="mock-submit-dialog" class="feature-card m-auto w-11/12 max-w-md hover:transform-none backdrop:bg-slate-900/50"
+            aria-labelledby="mock-submit-title" aria-describedby="mock-submit-summary">
+      <h2 id="mock-submit-title" class="text-xl font-bold">Submit Test?</h2>
+      <p id="mock-submit-summary" class="mt-3"></p>
+      <div class="template-actions mt-5 flex flex-wrap gap-2">
+        <button id="mock-submit-cancel" class="btn-secondary" type="button" autofocus>Continue Test</button>
+        <button id="mock-submit-confirm" class="btn-primary" type="button">Confirm Submit</button>
+      </div>
+    </dialog>
+    <section class="section-wrap hidden" id="result-area"><article class="feature-card reveal"><h2 class="text-2xl font-bold">Result Summary</h2><div id="result-summary" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div><div id="section-summary" class="mt-5 grid gap-3 md:grid-cols-2"></div></article><article class="feature-card reveal mt-6" id="review-panel"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold">Filtered Review</h2><p id="review-meta" class="text-sm text-slate-600"></p></div><div id="review-list" class="mt-4 space-y-4"></div></article><article class="feature-card reveal mt-6"><h2 class="text-2xl font-bold">Answer Key</h2><div id="answer-key" class="mt-4 space-y-4"></div></article></section>
+      <section class="section-wrap">
+        <div class="section-head reveal"><h2>Syllabus-based practice overview</h2><p>SSC CHSL Tier 1 Mock Test 7 को कर्मचारी चयन आयोग (SSC) के चारों आधिकारिक खंडों (सामान्य बुद्धिमत्ता एवं तर्कशक्ति: 25, सामान्य जागरूकता: 25, मात्रात्मक अभिरुचि: 25, और अंग्रेजी भाषा: 25) के अनुसार तैयार किया गया है।</p></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="feature-card reveal h-full"><p class="template-badge">Section 1 • 25 Qs (50 Marks)</p><h3 class="mt-3">General Intelligence &amp; Reasoning</h3><p>संख्या व अक्षर श्रृंखला, सादृश्य, कोडिंग-डिकोडिंग, न्याय निगमन, आव्यूह, रक्त संबंध, दिशा, पासा, घड़ी-कैलेंडर, वेन आरेख व डेटा पर्याप्तता।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Section 2 • 25 Qs (50 Marks)</p><h3 class="mt-3">General Awareness</h3><p>भारतीय इतिहास, कला-संस्कृति, संविधान व राजव्यवस्था, भूगोल, अर्थव्यवस्था, सामान्य विज्ञान, स्थैतिक GK, खेल एवं राष्ट्रीय समसामयिकी 2025–26।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Section 3 • 25 Qs (50 Marks)</p><h3 class="mt-3">Quantitative Aptitude</h3><p>संख्या पद्धति, बीजगणित, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति, प्रतिशत, लाभ-हानि, छूट, CI-SI, समय-कार्य, रेलगाड़ी व डेटा इंटरप्रिटेशन (DI)।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Section 4 • 25 Qs (50 Marks)</p><h3 class="mt-3">English Language</h3><p>Error Spotting, Active/Passive Voice, Direct/Indirect Narration, Synonyms-Antonyms, Idioms, One-Word Substitution, PQRS व Cloze Test।</p></article>
+        </div>
+      </section>
+      <section class="section-wrap border-t border-slate-200">
+        <div class="section-head reveal"><h2>Important Resources</h2><p>Syllabus guide और practice flow को साथ में उपयोग करें for focused preparation.</p></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <article class="feature-card reveal h-full"><p class="template-badge">Syllabus Guide</p><h3 class="mt-3">SSC CHSL Tier 1 Syllabus Guide</h3><p>SSC CHSL Tier 1 (100 Qs, 200 Marks, 60 Min, -0.50 Negative Marking) के सभी चारों खंडों का त्वरित रिवीजन करें।</p><div class="template-actions mt-4"><a href="./ssc-chsl-syllabus.html" class="btn-primary">View Syllabus</a></div></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Practice Set</p><h3 class="mt-3">SSC CHSL Tier 1 Mock Test 7 Practice</h3><p>ऊपर दिए गए Start Test बटन से ऑनलाइन टेस्ट शुरू करें और सबमिट करने के बाद विस्तृत व्याख्या देखें।</p><div class="template-actions mt-4"><a href="#intro-area" class="btn-primary">Start Mock Test 7</a></div></article>
+        </div>
+      </section>
+      <section class="section-wrap" id="mock-test-listing"><div class="section-head reveal"><h2>More Mock Tests</h2><p>SSC CHSL Tier 1 की तैयारी जारी रखने के लिए सिलेबस या प्रैक्टिस हब देखें।</p></div><div class="card-grid"><article class="feature-card reveal h-full"><p class="template-badge">Syllabus</p><h3 class="mt-3">SSC CHSL Tier 1 Official Syllabus</h3><p>SSC CHSL Tier 1 (100 Qs, 200 Marks) के सभी चारों विषयों का विस्तृत सिलेबस।</p><p class="template-meta">100 Questions • 60 Minutes • Hard</p><div class="template-actions mt-4"><a href="./ssc-chsl-syllabus.html" class="btn-primary">View Syllabus</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">More Practice</p><h3 class="mt-3">SSC CHSL Practice Hub</h3><p>All mock test cards and future practice sets SSC CHSL hub पर उपलब्ध रहेंगे।</p><p class="template-meta">Safe internal route • No broken links</p><div class="template-actions mt-4"><a href="./ssc-chsl.html#ssc-chsl-mocks" class="btn-secondary">Back to Hub</a></div></article></div></section>
+    </main>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "SSC CHSL Tier 1 Mock Test 7 | ToolShala", "description": "Attempt SSC CHSL Tier 1 Mock Test 7 with 100 hard syllabus-based questions (200 marks), 60-minute timer, -0.50 negative marking, pause/resume, answer key and detailed explanations.", "url": "https://toolshala.in/mock-test/central-govt-exams/ssc-chsl-mock-test-7.html", "isPartOf": {"@type": "CollectionPage", "name": "SSC CHSL Tier 1 Mock Tests", "url": "https://toolshala.in/mock-test/central-govt-exams/ssc-chsl.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolshala.in/"}, {"@type": "ListItem", "position": 2, "name": "Mock Test", "item": "https://toolshala.in/mock-test.html"}, {"@type": "ListItem", "position": 3, "name": "SSC CHSL Tier 1 Mock Tests", "item": "https://toolshala.in/mock-test/central-govt-exams/ssc-chsl.html"}, {"@type": "ListItem", "position": 4, "name": "SSC CHSL Tier 1 Mock Test 7", "item": "https://toolshala.in/mock-test/central-govt-exams/ssc-chsl-mock-test-7.html"}]}]}</script>
+    <script>
+      const testConfig = {"paperTitle": "SSC CHSL Tier 1 Mock Test 7", "examName": "SSC CHSL (10+2) Tier 1", "totalQuestions": 100, "totalMarks": 200, "marksPerQuestion": 2, "negativeMarksPerWrong": 0.5, "durationMinutes": 60, "negativeMarking": "0.50 marks deducted for each wrong answer", "difficulty": "Hard", "sections": [{"section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)", "questions": [{"id": 1, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 1. निम्नलिखित संख्या श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर कौन-सी संख्या आएगी?\n$9, 19, 40, 83, 170, ?$", "options": ["$341$", "$343$", "$345$", "$347$"], "answer": "C", "explanation": "श्रृंखला का नियम है: $\\times 2 + 1, \\times 2 + 2, \\times 2 + 3, \\times 2 + 4, \\times 2 + 5$। जाँचें: $9 \\times 2 + 1 = 19$; $19 \\times 2 + 2 = 40$; $40 \\times 2 + 3 = 83$; $83 \\times 2 + 4 = 170$। अतः अगला पद $= 170 \\times 2 + 5 = 340 + 5 = 345$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 2, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 2. एक निश्चित कूट भाषा में $\\text{CLOUD}$ को $59$ और $\\text{STORM}$ को $89$ लिखा जाता है। उसी कूट भाषा में $\\text{RAINY}$ को क्या लिखा जाएगा?", "options": ["$67$", "$71$", "$73$", "$77$"], "answer": "B", "explanation": "प्रत्येक अक्षर के अंग्रेजी वर्णमाला के स्थानीय मानों (A=1..Z=26) के योग में $4$ जोड़ा गया है: $\\text{CLOUD} = (3+12+15+21+4) + 4 = 55 + 4 = 59$; $\\text{STORM} = (19+20+15+18+13) + 4 = 85 + 4 = 89$। इसी प्रकार $\\text{RAINY} = (18+1+9+14+25) + 4 = 67 + 4 = 71$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 3, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 3. निम्नलिखित कथनों और निष्कर्षों पर विचार कीजिए:\nकथन:\n1. सभी कलम पेंसिल हैं।\n2. कोई भी पेंसिल रबर नहीं है।\n3. कुछ रबर शार्पनर हैं।\nनिष्कर्ष:\nI. कोई भी कलम रबर नहीं है।\nII. कुछ शार्पनर पेंसिल नहीं हैं।\nIII. सभी शार्पनर के कलम होने की संभावना है।\nकूट:", "options": ["केवल निष्कर्ष I और II अनुसरण करते हैं।", "केवल निष्कर्ष I और III अनुसरण करते हैं।", "केवल निष्कर्ष II और III अनुसरण करते हैं।", "सभी निष्कर्ष I, II और III अनुसरण करते हैं।"], "answer": "A", "explanation": "सभी कलम पेंसिल के अंदर हैं और कोई पेंसिल रबर नहीं है, अतः **कोई भी कलम रबर नहीं है (I सत्य)**। कुछ शार्पनर रबर हैं और कोई रबर पेंसिल नहीं है, इसलिए वे शार्पनर जो रबर हैं कभी पेंसिल नहीं हो सकते (**II सत्य**)। चूँकि रबर वाले शार्पनर पेंसिल/कलम नहीं हो सकते, इसलिए सभी शार्पनर के कलम होने की संभावना असत्य है (**III असत्य**)।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 4, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 4. सूची-I (संख्या सादृश्य / Analogy) को सूची-II (लुप्त संख्या) से सुमेलित कीजिए:\nसूची-I:\nA. $11 : 132 :: 14 : ?$\nB. $6 : 222 :: 7 : ?$\nC. $16 : 64 :: 25 : ?$\nD. $8 : 56 :: 12 : ?$\nसूची-II:\n1. $350$\n2. $132$\n3. $210$\n4. $125$\nकूट (A - B - C - D):", "options": ["3 - 4 - 1 - 2", "1 - 3 - 4 - 2", "3 - 1 - 4 - 2", "2 - 1 - 4 - 3"], "answer": "C", "explanation": "**A**: $n : n(n+1) \\Rightarrow 14 \\times 15 = 210$ (3); **B**: $n : n^3 + n \\Rightarrow 7^3 + 7 = 343 + 7 = 350$ (1); **C**: $n^2 : n^3 \\Rightarrow 5^2 : 5^3 = 125$ (4); **D**: $n : n(n-1) \\Rightarrow 12 \\times 11 = 132$ (2)।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 5, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 5. निम्नलिखित आव्यूह (Matrix) में प्रश्नवाचक चिह्न (?) के स्थान पर कौन-सी संख्या आएगी?\n$\\begin{matrix} 4 & 7 & 17 \\\\ 6 & 5 & 19 \\\\ 8 & 9 & ? \\end{matrix}$", "options": ["$53$", "$55$", "$57$", "$59$"], "answer": "B", "explanation": "प्रत्येक पंक्ति में नियम है: $(\\text{पहली संख्या} \\times \\text{दूसरी संख्या}) - (\\text{पहली संख्या} + \\text{दूसरी संख्या})$। पहली पंक्ति: $(4 \\times 7) - (4 + 7) = 28 - 11 = 17$; दूसरी पंक्ति: $(6 \\times 5) - (6 + 5) = 30 - 11 = 19$; अतः तीसरी पंक्ति: $(8 \\times 9) - (8 + 9) = 72 - 17 = 55$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 6, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 6. यदि किसी घड़ी में $7:20$ बजे हैं, तो घंटे और मिनट की सुई के बीच बनने वाला छोटा कोण (Acute/Obtuse $< 180°$) कितना होगा?", "options": ["$90°$", "$95°$", "$100°$", "$110°$"], "answer": "C", "explanation": "कोण सूत्र: $\\theta = |30H - \\frac{11}{2}M|$। यहाँ $H = 7, M = 20$। अतः $\\theta = |30(7) - \\frac{11}{2}(20)| = |210 - 110| = 100°$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 7, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 7. यदि 14 मार्च 2022 को सोमवार था, तो 14 मार्च 2028 को सप्ताह का कौन-सा दिन होगा?", "options": ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार"], "answer": "B", "explanation": "14 मार्च 2022 से 14 मार्च 2028 तक कुल $6$ वर्ष हैं। इस अवधि में $2024$ और $2028$ दो लीप वर्ष (दोनों की 29 फरवरी इस अवधि में शामिल है) आते हैं। कुल विषम दिन $= 6 + 2 = 8 \\equiv 1$ विषम दिन। सोमवार $+ 1 =$ **मंगलवार**।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 8, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 8. यदि 'A @ B' का अर्थ 'A, B का पिता है', 'A # B' का अर्थ 'A, B की माता है', 'A & B' का अर्थ 'A, B का भाई है' और 'A % B' का अर्थ 'A, B की बहन है', तो व्यंजक 'P @ Q % R # S' में P का S से क्या संबंध है?", "options": ["दादा", "नाना", "चाचा", "पिता"], "answer": "B", "explanation": "P, Q का पिता है; Q, R की बहन है (अर्थात् P, R का भी पिता है); R, S की माता है। अतः P, S की माता का पिता अर्थात् **नाना (Maternal Grandfather)** है।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 9, "questionType": "Data Sufficiency", "difficulty": "Hard", "question": "प्रश्न 9. प्रश्न: छह मित्र A, B, C, D, E और F एक सीधी पंक्ति में उत्तर की ओर मुख करके बैठे हैं। दाएँ छोर से दूसरे स्थान पर कौन बैठा है?\nकथन:\nI. C, बाएँ छोर पर बैठा है और C तथा E के बीच केवल दो व्यक्ति बैठे हैं।\nII. A, E के ठीक दाएँ बैठा है और B, दाएँ छोर पर बैठा है।\nकूट:", "options": ["केवल कथन I पर्याप्त है।", "केवल कथन II पर्याप्त है।", "दोनों कथन I और II मिलकर भी पर्याप्त नहीं हैं।", "दोनों कथन I और II मिलकर उत्तर देने के लिए पर्याप्त हैं।"], "answer": "D", "explanation": "कथन I से: C बाएँ छोर (स्थान 1) पर है और C व E के बीच 2 व्यक्ति हैं, अतः E स्थान 4 पर है। कथन II से: A, E के ठीक दाएँ अर्थात् स्थान 5 (दाएँ छोर से दूसरे स्थान) पर है और B स्थान 6 (दाएँ छोर) पर है। अतः दाएँ छोर से दूसरे स्थान पर **A** बैठा है—दोनों कथन मिलकर पर्याप्त हैं।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 10, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 10. रवि अपने कार्यालय से पूर्व की ओर $9\\text{ किमी}$ जाता है, फिर बाएँ मुड़कर $12\\text{ किमी}$ जाता है। वहाँ से वह पुनः बाएँ मुड़कर $14\\text{ किमी}$ चलता है। अब वह अपने प्रारंभिक बिंदु से कितनी न्यूनतम दूरी पर है?", "options": ["$12\\text{ किमी}$", "$13\\text{ किमी}$", "$15\\text{ किमी}$", "$17\\text{ किमी}$"], "answer": "B", "explanation": "क्षैतिज विस्थापन $= 9\\text{ पूर्व} - 14\\text{ पश्चिम} = 5\\text{ किमी}$ पश्चिम। ऊर्ध्वाधर विस्थापन $= 12\\text{ किमी}$ उत्तर। न्यूनतम दूरी $= \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13\\text{ किमी}$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 11, "questionType": "Odd-One-Out", "difficulty": "Hard", "question": "प्रश्न 11. निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित प्रकार से समान हैं और एक भिन्न (असंगत) है। उस असंगत अक्षर-समूह का चयन कीजिए:", "options": ["BDFH", "MOQS", "TVXZ", "GIKN"], "answer": "D", "explanation": "प्रथम तीन विकल्पों में प्रत्येक क्रमागत अक्षर के बीच $+2$ का अंतर है: B(+2)D(+2)F(+2)H; M(+2)O(+2)Q(+2)S; T(+2)V(+2)X(+2)Z। जबकि **GIKN** में G(+2)I(+2)K(+3)N है, अतः यह असंगत है।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 12, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 12. एक पासे (Dice) की दो स्थितियाँ दर्शाई गई हैं: स्थिति 1 में फलक $(2, 4, 6)$ और स्थिति 2 में फलक $(4, 5, 1)$ दिखाई देते हैं। यदि अंक $6$ निचले फलक पर हो, तो ऊपरी फलक पर कौन-सा अंक होगा? (दक्षिणावर्त घूर्णन क्रम: स्थिति 1 में $4 \\to 6 \\to 2$ और स्थिति 2 में $4 \\to 1 \\to 5$)", "options": ["$5$", "$2$", "$3$", "$1$"], "answer": "D", "explanation": "उभयनिष्ठ अंक $4$ से दक्षिणावर्त (Clockwise) लिखने पर: स्थिति 1: $4 \\to 6 \\to 2$; स्थिति 2: $4 \\to 1 \\to 5$। इससे विपरीत युग्म प्राप्त होते हैं: $6 \\leftrightarrow 1$, $2 \\leftrightarrow 5$, और $4 \\leftrightarrow 3$। अतः $6$ के विपरीत **$1$** होगा।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 13, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 13. यदि '+' और '$\\div$' को आपस में बदल दिया जाए तथा '$-$' और '$\\times$' को आपस में बदल दिया जाए, तो निम्नलिखित समीकरण का मान क्या होगा?\n$48 + 6 - 4 \\div 12 \\times 5 = ?$", "options": ["$35$", "$37$", "$39$", "$41$"], "answer": "C", "explanation": "चिह्न बदलने पर: $48 \\div 6 \\times 4 + 12 - 5$। BODMAS से: $(48 \\div 6) \\times 4 + 12 - 5 = 8 \\times 4 + 12 - 5 = 32 + 12 - 5 = 39$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 14, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 14. निम्नलिखित अक्षर श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर कौन-सा पद आएगा?\n$\\text{AEG, FJJ, KOM, PTP, ?}$", "options": ["$\\text{UZS}$", "$\\text{UXS}$", "$\\text{VYS}$", "$\\text{UYS}$"], "answer": "D", "explanation": "प्रत्येक स्थान का पैटर्न: पहला अक्षर $+5$ ($A(1), F(6), K(11), P(16), U(21)$); दूसरा अक्षर $+5$ ($E(5), J(10), O(15), T(20), Y(25)$); तीसरा अक्षर $+3$ ($G(7), J(10), M(13), P(16), S(19)$)। अतः लुप्त पद **UYS** है।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 15, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 15. एक वर्ग के भीतर दोनों विकर्ण और भुजाओं के मध्य-बिंदुओं को मिलाने वाली दोनों रेखाएँ (कुल 4 रेखाएँ केंद्र से गुजरती हुई) खींची गई हैं। इस आकृति में कुल कितने त्रिभुज हैं?", "options": ["$12$", "$16$", "$20$", "$24$"], "answer": "B", "explanation": "एक वर्ग के अंदर $8$ छोटे मूल त्रिभुज बनते हैं। मानक सूत्र के अनुसार, जब किसी वर्ग में दोनों विकर्ण तथा क्षैतिज-ऊर्ध्वाधर मध्य रेखाएँ खींची जाती हैं, तो कुल त्रिभुज $= 8 \\times 2 = 16$ (8 छोटे + 4 दो-भाग वाले + 4 बड़े आधे वर्ग वाले) होते हैं।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 16, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 16. निम्नलिखित शब्दों को अंग्रेजी शब्दकोश (Dictionary) के क्रम में व्यवस्थित कीजिए:\n1. Preach\n2. Praise\n3. Precaution\n4. Practice\n5. Precarious\nकूट:", "options": ["2 - 4 - 1 - 5 - 3", "4 - 2 - 1 - 3 - 5", "4 - 2 - 1 - 5 - 3", "4 - 1 - 2 - 5 - 3"], "answer": "C", "explanation": "अंग्रेजी शब्दकोश क्रम: **Practice** (4: Prac...), **Praise** (2: Prai...), **Preach** (1: Prea...), **Precarious** (5: Precar...), **Precaution** (3: Precau...)। अतः सही क्रम 4 - 2 - 1 - 5 - 3 है।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 17, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 17. एक पंक्ति में 50 विद्यार्थी खड़े हैं। अनुज का स्थान ऊपर से 18वाँ है और विक्रम का स्थान नीचे से 21वाँ है। अनुज और विक्रम के ठीक बीच में कितने विद्यार्थी खड़े हैं?", "options": ["$9$", "$10$", "$11$", "$12$"], "answer": "C", "explanation": "चूँकि $18 + 21 = 39 < 50$ (नॉन-ओवरलैपिंग स्थिति), इसलिए दोनों के बीच विद्यार्थियों की संख्या $= 50 - (18 + 21) = 50 - 39 = 11$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 18, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 18. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): किसी भी लीप वर्ष (अधिवर्ष) के जनवरी और जुलाई महीनों का कैलेंडर एक समान होता है।\nकारण (R): लीप वर्ष में जनवरी से जून तक के कुल दिनों (182 दिन) को 7 से भाग देने पर शेषफल शून्य प्राप्त होता है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "लीप वर्ष में जनवरी (31) + फरवरी (29) + मार्च (31) + अप्रैल (30) + मई (31) + जून (30) $= 182$ दिन। चूँकि $182 \\div 7 = 26$ सप्ताह (शेषफल $0$), इसलिए 1 जनवरी और 1 जुलाई को एक ही दिन पड़ता है (और दोनों में 31 दिन होते हैं)।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 19, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 19. उस वेन आरेख संबंध की पहचान कीजिए जो निम्नलिखित तीन वर्गों के बीच संबंध को सर्वोत्तम रूप से दर्शाता है:\n**चिकित्सक (Doctors), सर्जन (Surgeons), महिलाएँ (Women)**", "options": ["सभी सर्जन चिकित्सक के अंदर हैं, और महिलाएँ दोनों वृत्तों को आंशिक रूप से काटती हैं।", "तीनों वृत्त एक-दूसरे से पूर्णतः अलग हैं।", "तीनों वृत्त एक के अंदर एक संकेंद्रित हैं।", "सर्जन और चिकित्सक अलग हैं, तथा महिलाएँ दोनों को काटती हैं।"], "answer": "A", "explanation": "प्रत्येक **सर्जन** अनिवार्य रूप से एक **चिकित्सक** होता है (अतः सर्जन का वृत्त चिकित्सक के अंदर होगा), और **महिलाएँ** सर्जन भी हो सकती हैं, सामान्य चिकित्सक भी, या गैर-चिकित्सक भी—इसलिए महिलाओं का वृत्त दोनों को आंशिक रूप से काटेगा।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 20, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 20. किसी संख्या-समुच्चय $(14, 18, 256)$ में जो तर्क लागू है, वही तर्क निम्नलिखित में से किस समुच्चय में लागू होता है?", "options": ["$(12, 17, 225)$", "$(9, 15, 196)$", "$(11, 19, 256)$", "$(13, 15, 196)$"], "answer": "D", "explanation": "दिए गए समुच्चय $(14, 18, 256)$ में नियम है: $\\left(\\frac{14 + 18}{2}\\right)^2 = 16^2 = 256$। विकल्प D जाँचें: $\\left(\\frac{13 + 15}{2}\\right)^2 = 14^2 = 196$। अन्य किसी विकल्प में यह नियम लागू नहीं होता।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 21, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 21. यदि एक दर्पण को रेखा MN पर क्षैतिज (नीचे की ओर — जल प्रतिबिंब) रखा जाए, तो अंग्रेजी के बड़े अक्षरों **M, A, T, H, S** में से कितने अक्षरों का जल प्रतिबिंब (Water Image) अपरिवर्तित (मूल अक्षर जैसा ही) रहेगा?", "options": ["$1$", "$2$", "$3$", "$4$"], "answer": "A", "explanation": "जल प्रतिबिंब (क्षैतिज सममिति) में केवल **H** अपरिवर्तित रहता है। **M** उल्टा होकर W जैसा, **A** व **T** उल्टे, तथा **S** का रूप बदल जाता है। अतः केवल **$1$** अक्षर (H) अपरिवर्तित रहेगा।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 22, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 22. एक $5\\text{ सेमी}$ भुजा वाले बड़े ठोस घन की सभी 6 सतहों को नीले रंग से रंगने के बाद इसे $1\\text{ सेमी}$ भुजा वाले छोटे घनों में काटा जाता है। ऐसे कितने छोटे घन होंगे जिनकी **एक भी सतह रंगी हुई न हो** (रंगहीन घन)?", "options": ["$8$", "$64$", "$36$", "$27$"], "answer": "D", "explanation": "यहाँ $n = \\frac{5}{1} = 5$। रंगहीन (0 सतह रंगे) घनों की संख्या $= (n - 2)^3 = (5 - 2)^3 = 3^3 = 27$।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 23, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 23. कथन और पूर्वधारणा (Statement & Assumption) पर विचार कीजिए:\nकथन: \"शहर में बढ़ते वायु प्रदूषण को नियंत्रित करने के लिए नगर निगम ने अगले महीने से 15 वर्ष से अधिक पुराने डीजल वाहनों के प्रवेश पर पूर्ण प्रतिबंध लगाने की घोषणा की है।\"\nपूर्वधारणाएँ:\nI. 15 वर्ष से अधिक पुराने डीजल वाहन शहर के वायु प्रदूषण में महत्वपूर्ण योगदान देते हैं।\nII. नगर निगम के पास शहर के प्रवेश बिंदुओं पर इस प्रतिबंध को लागू करने का तंत्र उपलब्ध है।\nकूट:", "options": ["केवल पूर्वधारणा I अंतर्निहित है।", "केवल पूर्वधारणा II अंतर्निहित है।", "दोनों पूर्वधारणाएँ I और II अंतर्निहित हैं।", "न तो पूर्वधारणा I और न ही II अंतर्निहित है।"], "answer": "C", "explanation": "कोई भी प्रशासनिक प्रतिबंध तभी घोषित किया जाता है जब संबंधित कारक (पुराने डीजल वाहन) समस्या (वायु प्रदूषण) में योगदान देता हो (I अंतर्निहित) और प्राधिकरण उसे लागू करने की क्षमता रखता हो (II अंतर्निहित)।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 24, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 24. निम्नलिखित अक्षर-श्रृंखला में रिक्त स्थानों को क्रम से भरने पर कौन-सा विकल्प एक सार्थक पुनरावृत्ति पैटर्न बनाएगा?\na _ b c a _ b _ a a b _", "options": ["a, a, c, c", "b, a, c, b", "a, b, c, a", "c, a, b, c"], "answer": "A", "explanation": "पैटर्न **aabc / aabc / aabc** (4-4 अक्षरों का समूह तीन बार) बनता है। अतः रिक्त स्थानों में क्रमशः **a, a, c, c** आएँगे।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}, {"id": 25, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 25. एक परिवार में 6 सदस्य P, Q, R, S, T और U हैं। T, P के भाई की पत्नी है। Q, T का एकमात्र पुत्र है। R, U की बहन है और U, P का पुत्र है। S, P की पत्नी है। तो Q का R से क्या संबंध है?", "options": ["भाई", "चाचा", "चचेरा भाई (Cousin)", "भतीजा"], "answer": "C", "explanation": "T, P के भाई की पत्नी है और Q, T का पुत्र है—अर्थात् Q, P का भतीजा है। U और R, P की संतानें हैं। अतः Q (चाचा/ताऊ का बेटा) और R आपस में **चचेरे भाई-बहन (Cousin)** हैं।", "section": "1. सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning)"}]}, {"section": "2. सामान्य जागरूकता (General Awareness)", "questions": [{"id": 26, "questionType": "Chronological", "difficulty": "Hard", "question": "प्रश्न 26. भारतीय राष्ट्रीय आंदोलन की निम्नलिखित घटनाओं को सही कालक्रमानुसार व्यवस्थित कीजिए:\n1. क्रिप्स मिशन का भारत आगमन\n2. भारत छोड़ो आंदोलन की शुरुआत\n3. कैबिनेट मिशन योजना\n4. व्यक्तिगत सत्याग्रह का प्रारंभ\nकूट:", "options": ["4 - 1 - 2 - 3", "1 - 4 - 2 - 3", "4 - 2 - 1 - 3", "1 - 2 - 4 - 3"], "answer": "A", "explanation": "सही कालक्रम: **व्यक्तिगत सत्याग्रह** (अक्टूबर 1940 — प्रथम सत्याग्रही विनोबा भावे), **क्रिप्स मिशन** (मार्च 1942), **भारत छोड़ो आंदोलन** (अगस्त 1942), और **कैबिनेट मिशन** (मार्च 1946 — पैथिक लॉरेंस, स्टैफोर्ड क्रिप्स व ए. वी. अलेक्जेंडर)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 27, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 27. सूची-I (भारतीय शास्त्रीय नृत्य) को सूची-II (प्रमुख प्रतिपादक / कलाकार) से सुमेलित कीजिए:\nसूची-I:\nA. भरतनाट्यम\nB. कथक\nC. ओडिसी\nD. कुचिपुड़ी\nसूची-II:\n1. केलुचरण महापात्र\n2. यामिनी कृष्णमूर्ति / वेम्पति चिन्ना सत्यम\n3. रुक्मिणी देवी अरुंडेल\n4. पंडित बिरजू महाराज\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "4 - 3 - 1 - 2", "3 - 1 - 4 - 2", "3 - 4 - 1 - 2"], "answer": "D", "explanation": "**भरतनाट्यम** (तमिलनाडु — रुक्मिणी देवी अरुंडेल — 3), **कथक** (उत्तर भारत — पं. बिरजू महाराज, लखनऊ घराना — 4), **ओडिसी** (ओडिशा — केलुचरण महापात्र — 1), और **कुचिपुड़ी** (आंध्र प्रदेश — वेम्पति चिन्ना सत्यम / यामिनी कृष्णमूर्ति — 2)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 28, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 28. भारतीय संविधान के नीति निदेशक तत्वों (DPSP - भाग IV) के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए:\n1. अनुच्छेद 40 — ग्राम पंचायतों का गठन\n2. अनुच्छेद 44 — नागरिकों के लिए एकसमान सिविल संहिता (UCC)\n3. अनुच्छेद 48A — पर्यावरण का संरक्षण तथा वन एवं वन्यजीवों की रक्षा\n4. अनुच्छेद 50 — अंतर्राष्ट्रीय शांति और सुरक्षा की अभिवृद्धि\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?", "options": ["केवल एक युग्म", "केवल दो युग्म", "केवल तीन युग्म", "सभी चार युग्म"], "answer": "C", "explanation": "प्रथम तीन युग्म सही हैं (अनुच्छेद 48A को 42वें संशोधन 1976 द्वारा जोड़ा गया)। **अनुच्छेद 50** कार्यपालिका से न्यायपालिका के पृथक्करण से संबंधित है, जबकि अंतर्राष्ट्रीय शांति व सुरक्षा **अनुच्छेद 51** में है। अतः युग्म 4 गलत है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 29, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 29. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): भारत के पश्चिमी तट पर स्थित नदियाँ (जैसे नर्मदा और तापी) डेल्टा के स्थान पर ज्वारनदमुख (Estuary) का निर्माण करती हैं।\nकारण (R): ये नदियाँ कठोर चट्टानी भ्रंश घाटियों से होकर तीव्र ढाल के साथ बहती हैं और अपने साथ अपेक्षाकृत कम अवसाद (गाद) लाती हैं।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "नर्मदा और तापी विंध्य व सतपुड़ा के बीच की कठोर भ्रंश घाटियों में बहने के कारण कम गाद जमा करती हैं और पश्चिमी तट का ढाल तीव्र होने से इनका जल सीधे अरब सागर में मिलकर **ज्वारनदमुख (Estuary)** बनाता है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 30, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 30. विजयनगर साम्राज्य के प्रसिद्ध शासक कृष्णदेव राय (तुलुव वंश) द्वारा तेलुगु भाषा में रचित शासनकला विषयक ग्रंथ कौन-सा है?", "options": ["जाम्बवती कल्याणम्", "आमुक्तमाल्यद", "मनुचरितम्", "पांडुरंग माहात्म्यम्"], "answer": "B", "explanation": "**आमुक्तमाल्यद** की रचना कृष्णदेव राय ने **तेलुगु** भाषा में की थी, जिसमें राजधर्म और वैष्णव भक्ति का वर्णन है। ('जाम्बवती कल्याणम्' उनकी संस्कृत रचना है; 'मनुचरितम्' अल्लासानी पेद्दन्ना की रचना है)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 31, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 31. भारतीय संसद में 'धन विधेयक' (Money Bill - अनुच्छेद 110) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. कोई विधेयक धन विधेयक है या नहीं, इसका अंतिम निर्णय लोकसभा अध्यक्ष करता है।\n2. धन विधेयक केवल लोकसभा में राष्ट्रपति की पूर्व अनुमति से ही पेश किया जा सकता है।\n3. राज्यसभा धन विधेयक को अधिकतम 14 दिनों तक रोक सकती है और इसमें संशोधन नहीं कर सकती (केवल सिफारिश कर सकती है)।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "तीनों कथन पूर्णतः सत्य हैं। अनुच्छेद 109 व 110 के अनुसार धन विधेयक पर लोकसभा अध्यक्ष का प्रमाणन अंतिम होता है, इस पर संयुक्त बैठक (अनुच्छेद 108) का प्रावधान नहीं है, और राज्यसभा इसे 14 दिनों से अधिक नहीं रोक सकती।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 32, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 32. सूची-I (प्रमुख राष्ट्रीय उद्यान / जैवमंडल आरक्षित क्षेत्र) को सूची-II (राज्य) से सुमेलित कीजिए:\nसूची-I:\nA. काजीरंगा राष्ट्रीय उद्यान\nB. केबुल लामजाओ राष्ट्रीय उद्यान\nC. सिमलीपाल राष्ट्रीय उद्यान\nD. साइलेंट वैली राष्ट्रीय उद्यान\nसूची-II:\n1. मणिपुर\n2. केरल\n3. असम\n4. ओडिशा\nकूट (A - B - C - D):", "options": ["3 - 4 - 1 - 2", "1 - 3 - 4 - 2", "3 - 1 - 4 - 2", "2 - 1 - 4 - 3"], "answer": "C", "explanation": "**काजीरंगा** (एक सींग वाला गैंडा — असम — 3), **केबुल लामजाओ** (विश्व का एकमात्र तैरता राष्ट्रीय उद्यान, लोकटक झील, संगाई हिरण — मणिपुर — 1), **सिमलीपाल** (ओडिशा — 4), और **साइलेंट वैली** (नीलगिरि पहाड़ियाँ, केरल — 2)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 33, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 33. भारत की पंचवर्षीय योजनाओं के इतिहास में किस योजना को 'महालनोबिस मॉडल' पर आधारित माना जाता है, जिसमें तीव्र औद्योगीकरण और भारी उद्योगों (भिलाई, दुर्गापुर, राउरकेला इस्पात संयंत्र) पर विशेष बल दिया गया था?", "options": ["प्रथम पंचवर्षीय योजना (1951–56)", "द्वितीय पंचवर्षीय योजना (1956–61)", "तृतीय पंचवर्षीय योजना (1961–66)", "चौथी पंचवर्षीय योजना (1969–74)"], "answer": "B", "explanation": "**द्वितीय पंचवर्षीय योजना (1956–61)** सांख्यिकीविद् **पी. सी. महालनोबिस** के मॉडल पर आधारित थी। इसमें भिलाई (रूस), दुर्गापुर (ब्रिटेन) और राउरकेला (जर्मनी) इस्पात संयंत्र स्थापित किए गए। (प्रथम योजना हैरड-डोमर मॉडल पर थी)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 34, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 34. मानव शरीर की अंतःस्रावी ग्रंथियों (Endocrine Glands) और उनसे स्रावित हॉर्मोनों के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए:\n1. अग्न्याशय (लैंगरहैंस की द्वीपिकाएँ) — इंसुलिन एवं ग्लूकागॉन\n2. अधिवृक्क (Adrenal) ग्रंथि — एड्रेनालाईन ('लड़ो या उड़ो' हॉर्मोन)\n3. पीयूष (Pituitary) ग्रंथि — थायरॉक्सिन हॉर्मोन\n4. पीनियल ग्रंथि — मेलाटोनिन (निद्रा-जागरण चक्र का नियमन)\nउपर्युक्त में से कौन-से युग्म सही सुमेलित हैं?", "options": ["केवल 1, 2 और 4", "केवल 1, 2 और 3", "केवल 2 और 4", "1, 2, 3 और 4"], "answer": "A", "explanation": "युग्म 1, 2 व 4 सही हैं। **थायरॉक्सिन** हॉर्मोन **थायरॉइड (अवटु) ग्रंथि** से स्रावित होता है, न कि पीयूष ग्रंथि से (पीयूष ग्रंथि TSH, GH, ऑक्सीटोसिन आदि स्रावित करती है)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 35, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 35. आधुनिक आवर्त सारणी (Modern Periodic Table) में निम्नलिखित में से कौन-सी प्रवृत्ति (Trend) सही नहीं है?", "options": ["एक आवर्त (Period) में बाएँ से दाएँ जाने पर परमाणु त्रिज्या सामान्यतः घटती है।", "एक वर्ग (Group) में ऊपर से नीचे जाने पर धात्विक गुण (Metallic character) बढ़ता है।", "एक आवर्त में बाएँ से दाएँ जाने पर विद्युत ऋणात्मकता (Electronegativity) घटती है।", "वर्ग 18 के तत्वों को उत्कृष्ट गैसें (Noble Gases) कहा जाता है क्योंकि इनका बाह्यतम कोष पूर्ण होता है।"], "answer": "C", "explanation": "एक आवर्त में बाएँ से दाएँ जाने पर प्रभावी नाभिकीय आवेश बढ़ने के कारण **विद्युत ऋणात्मकता (Electronegativity) बढ़ती है** (फ्लोरीन सर्वाधिक विद्युत ऋणात्मक तत्व है), घटती नहीं। अतः कथन C असत्य है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 36, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 36. सूची-I (वाद्ययंत्र) को सूची-II (प्रसिद्ध वादक) से सुमेलित कीजिए:\nसूची-I:\nA. संतूर\nB. शहनाई\nC. सरोद\nD. बाँसुरी\nसूची-II:\n1. उस्ताद अमजद अली खाँ\n2. पंडित हरिप्रसाद चौरसिया\n3. पंडित शिवकुमार शर्मा\n4. उस्ताद बिस्मिल्लाह खाँ\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "4 - 3 - 1 - 2", "3 - 1 - 4 - 2", "3 - 4 - 1 - 2"], "answer": "D", "explanation": "**संतूर** (पं. शिवकुमार शर्मा — 3), **शहनाई** (उस्ताद बिस्मिल्लाह खाँ, भारत रत्न 2001 — 4), **सरोद** (उस्ताद अमजद अली खाँ — 1), और **बाँसुरी** (पं. हरिप्रसाद चौरसिया — 2)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 37, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 37. भारत के प्रमुख संवैधानिक संशोधनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 42वें संविधान संशोधन (1976) द्वारा प्रस्तावना में 'समाजवादी', 'पंथनिरपेक्ष' और 'अखंडता' शब्द जोड़े गए।\n2. 61वें संविधान संशोधन (1988) द्वारा मतदान की न्यूनतम आयु 21 वर्ष से घटाकर 18 वर्ष कर दी गई।\n3. 86वें संविधान संशोधन (2002) द्वारा अनुच्छेद 21A के तहत 6–14 वर्ष के बच्चों के लिए निःशुल्क एवं अनिवार्य शिक्षा को मौलिक अधिकार बनाया गया।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "तीनों कथन सत्य हैं। 42वें संशोधन को 'लघु संविधान' कहा जाता है; 61वाँ संशोधन (अनुच्छेद 326 में बदलाव) 1989 से लागू हुआ; 86वें संशोधन ने अनुच्छेद 21A व 11वाँ मौलिक कर्तव्य (51A(k)) जोड़ा।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 38, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 38. भौतिकी में 'डॉप्लर प्रभाव' (Doppler Effect) किस परिघटना की व्याख्या करता है?", "options": ["प्रकाश का किसी छोटे अवरोध के किनारों से मुड़ना", "स्रोत और श्रोता (प्रेक्षक) के बीच सापेक्ष गति के कारण तरंग की आभासी आवृत्ति में परिवर्तन", "कम दाब पर द्रव के क्वथनांक का कम हो जाना", "चुंबकीय क्षेत्र में विद्युत धारावाही चालक पर लगने वाला बल"], "answer": "B", "explanation": "**डॉप्लर प्रभाव** स्रोत और प्रेक्षक के बीच सापेक्ष गति के कारण ध्वनि या प्रकाश की आभासी आवृत्ति में होने वाले परिवर्तन को दर्शाता है। इसका उपयोग रडार, सोनार और खगोल विज्ञान (रेडशिफ्ट द्वारा ब्रह्मांड के विस्तार के अध्ययन) में होता है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 39, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 39. बौद्ध संगीतियों के संदर्भ में निम्नलिखित में से कौन-सा युग्म (संगीति — स्थान — शासक) सही सुमेलित **नहीं** है?", "options": ["प्रथम बौद्ध संगीति — राजगृह — अजातशत्रु", "द्वितीय बौद्ध संगीति — वैशाली — कालाशोक", "तृतीय बौद्ध संगीति — पाटलिपुत्र — अशोक", "चतुर्थ बौद्ध संगीति — कौशांबी — कनिष्क"], "answer": "D", "explanation": "**चतुर्थ बौद्ध संगीति** प्रथम शताब्दी ईस्वी में कनिष्क के शासनकाल में **कुंडलवन (कश्मीर)** में आयोजित हुई थी (अध्यक्ष: वसुमित्र, उपाध्यक्ष: अश्वघोष), न कि कौशांबी में। इसी में बौद्ध धर्म हीनयान व महायान में विभाजित हुआ।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 40, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 40. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): समताप मंडल (Stratosphere) वाणिज्यिक जेट विमानों के उड़ने के लिए आदर्श परत मानी जाती है।\nकारण (R): इस परत में बादलों और मौसम संबंधी विक्षोभों का प्रायः अभाव होता है तथा ऊँचाई के साथ ओजोन परत द्वारा UV किरणों के अवशोषण से तापमान बढ़ता है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "मौसम संबंधी सभी घटनाएँ (वर्षा, आंधी, बादल) क्षोभमंडल (Troposphere) में सीमित रहती हैं। समताप मंडल शांत व बादल-रहित होने के कारण जेट विमानों की उड़ान के लिए सर्वाधिक उपयुक्त होता है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 41, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 41. 'भारत के चुनाव आयोग' (Election Commission of India - अनुच्छेद 324) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह एक स्थायी एवं स्वतंत्र संवैधानिक निकाय है।\n2. यह संसद, राज्य विधानमंडलों, राष्ट्रपति और उपराष्ट्रपति के चुनावों का संचालन करता है।\n3. राज्य में पंचायतों और नगर पालिकाओं के चुनाव भी भारत के चुनाव आयोग द्वारा ही कराए जाते हैं।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "A", "explanation": "कथन 1 व 2 सत्य हैं। पंचायतों (अनुच्छेद 243K) और नगर पालिकाओं (अनुच्छेद 243ZA) के चुनाव संबंधित **राज्य निर्वाचन आयोग (State Election Commission)** द्वारा कराए जाते हैं, न कि केंद्रीय चुनाव आयोग द्वारा।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 42, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 42. अर्थव्यवस्था में 'स्टैगफ्लेशन' (Stagflation) की स्थिति किसे दर्शाती है?", "options": ["उच्च आर्थिक वृद्धि और निम्न मुद्रास्फीति", "मंदी (धीमी आर्थिक वृद्धि), उच्च बेरोजगारी और उच्च मुद्रास्फीति का एक साथ होना", "मुद्रास्फीति की दर में निरंतर गिरावट (अवस्फीति)", "केवल कृषि क्षेत्र में उत्पादन का ठहर जाना"], "answer": "B", "explanation": "**स्टैगफ्लेशन** (Stagnation + Inflation) एक जटिल आर्थिक स्थिति है जिसमें अर्थव्यवस्था में **गतिहीनता/मंदी, उच्च बेरोजगारी और उच्च महँगाई (मुद्रास्फीति)** तीनों एक साथ विद्यमान होते हैं।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 43, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 43. सूची-I (प्रमुख खेल शब्दावली) को सूची-II (संबंधित खेल) से सुमेलित कीजिए:\nसूची-I:\nA. गैंबिट (Gambit) और चेकमेट\nB. चाइनामैन (Chinaman) और सिली पॉइंट\nC. ड्यूस (Deuce) और ग्रैंड स्लैम\nD. बटरफ्लाई (Butterfly) और ब्रेस्टस्ट्रोक\nसूची-II:\n1. लॉन टेनिस\n2. तैराकी (Swimming)\n3. शतरंज (Chess)\n4. क्रिकेट\nकूट (A - B - C - D):", "options": ["3 - 1 - 4 - 2", "4 - 3 - 1 - 2", "3 - 4 - 1 - 2", "2 - 4 - 1 - 3"], "answer": "C", "explanation": "**गैंबिट/चेकमेट** शतरंज (3), **चाइनामैन/सिली पॉइंट** क्रिकेट (4), **ड्यूस/ग्रैंड स्लैम** लॉन टेनिस (1), और **बटरफ्लाई/ब्रेस्टस्ट्रोक** तैराकी (2) से संबंधित शब्दावलियाँ हैं।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 44, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 44. कोशिका विज्ञान (Cell Biology) में निम्नलिखित में से किन दो कोशिकांगों (Organelles) में केंद्रक के अतिरिक्त स्वयं का **DNA और राइबोसोम** पाया जाता है?", "options": ["गॉल्जीकाय और लाइसोसोम", "माइटोकॉन्ड्रिया और क्लोरोप्लास्ट (लवक)", "अंतःप्रद्रव्यी जालिका और रिक्तिका", "तारककाय और परऑक्सीसोम"], "answer": "B", "explanation": "**माइटोकॉन्ड्रिया** (कोशिका का पावरहाउस) और **क्लोरोप्लास्ट** (पादप कोशिकाओं में) अर्ध-स्वायत्त (Semi-autonomous) कोशिकांग हैं क्योंकि इनमें अपना वृत्ताकार DNA तथा 70S राइबोसोम मौजूद होते हैं।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 45, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 45. भारत की प्रमुख झीलों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. चिल्का झील (ओडिशा) भारत की सबसे बड़ी खारे पानी की लैगून झील है।\n2. वुलर झील (जम्मू-कश्मीर) भारत की सबसे बड़ी मीठे पानी की प्राकृतिक झील है, जिसका निर्माण विवर्तनिक क्रिया से हुआ है।\n3. लोनार झील (महाराष्ट्र) एक उल्कापिंड प्रभाव (क्रेटर) से निर्मित झील है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "तीनों कथन पूर्णतः सत्य हैं। चिल्का भारत की पहली रामसर साइट (1981) भी थी; वुलर झील झेलम नदी से पोषित होती है; लोनार झील महाराष्ट्र के बुलढाणा जिले में बेसाल्ट चट्टानों पर उल्कापिंड गिरने से बनी है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 46, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 46. रसायन विज्ञान में 'एक्वा रेजिया' (अम्लराज), जो सोने और प्लैटिनम जैसी उत्कृष्ट धातुओं को भी घोल सकता है, किसका ताजा तैयार मिश्रण है?", "options": ["सांद्र $\\text{H}_2\\text{SO}_4$ और सांद्र $\\text{HNO}_3$ का $1:1$ अनुपात", "सांद्र $\\text{HNO}_3$ और सांद्र $\\text{HCl}$ का $3:1$ अनुपात", "सांद्र $\\text{H}_2\\text{SO}_4$ और सांद्र $\\text{HCl}$ का $3:1$ अनुपात", "सांद्र $\\text{HCl}$ और सांद्र $\\text{HNO}_3$ का $3:1$ अनुपात"], "answer": "D", "explanation": "**एक्वा रेजिया (अम्लराज)** 3 भाग सांद्र हाइड्रोक्लोरिक अम्ल ($\\text{HCl}$) तथा 1 भाग सांद्र नाइट्रिक अम्ल ($\\text{HNO}_3$) का मिश्रण होता है ($3\\text{HCl} : 1\\text{HNO}_3$)।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 47, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 47. भारतीय शास्त्रीय साहित्य एवं प्रसिद्ध पुस्तकों के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए:\n1. मुद्राराक्षस — विशाखदत्त\n2. मृच्छकटिकम् — शूद्रक\n3. राजतरंगिणी — कल्हण\n4. हर्षचरित — कालिदास\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?", "options": ["केवल दो युग्म", "केवल तीन युग्म", "सभी चार युग्म", "केवल एक युग्म"], "answer": "B", "explanation": "प्रथम तीन युग्म सही हैं। **हर्षचरित** (और कादंबरी) की रचना हर्षवर्धन के दरबारी कवि **बाणभट्ट** ने की थी, न कि कालिदास ने। अतः केवल तीन युग्म सही हैं।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 48, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 48. भारत में 'मुद्रा आपूर्ति' (Money Supply) के मापों में किस समुच्चय को सबसे अधिक तरल (Most Liquid) माना जाता है और इसे 'संकीर्ण मुद्रा' (Narrow Money) भी कहा जाता है?", "options": ["$M_3$", "$M_2$", "$M_1$", "$M_4$"], "answer": "C", "explanation": "**$M_1$** ($=$ जनता के पास करेंसी $+$ बैंकों में मांग जमाएँ $+$ RBI के पास अन्य जमाएँ) सबसे अधिक तरल माप है और इसे **संकीर्ण मुद्रा** कहते हैं। **$M_3$** को **व्यापक मुद्रा (Broad Money)** कहा जाता है।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 49, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 49. समसामयिक राष्ट्रीय एवं अंतर्राष्ट्रीय पुरस्कारों व नियुक्तियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. वर्ष 2024 में भारत सरकार ने कर्पूरी ठाकुर, लालकृष्ण आडवाणी, पी. वी. नरसिम्हा राव, चौधरी चरण सिंह और एम. एस. स्वामीनाथन को 'भारत रत्न' से सम्मानित किया।\n2. 16वें वित्त आयोग का अध्यक्ष डॉ. अरविंद पनगढ़िया को नियुक्त किया गया है, जिसकी सिफारिशें 2026–2031 की अवधि के लिए होंगी।\n3. संयुक्त राष्ट्र (UN) का मुख्यालय न्यूयॉर्क में और अंतर्राष्ट्रीय न्यायालय (ICJ) का मुख्यालय द हेग (नीदरलैंड्स) में स्थित है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "तीनों कथन सत्य हैं। 2024 में पाँच विभूतियों को भारत रत्न मिला। **16वें वित्त आयोग** (अनुच्छेद 280) के अध्यक्ष **डॉ. अरविंद पनगढ़िया** हैं, जो 1 अप्रैल 2026 से शुरू होने वाली 5 वर्ष की अवधि के लिए कर वितरण की सिफारिशें देगा।", "section": "2. सामान्य जागरूकता (General Awareness)"}, {"id": 50, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 50. भारत के संविधान में 'समानता का अधिकार' (अनुच्छेद 14–18) के अंतर्गत **'उपाधियों का अंत'** (Abolition of Titles) किस अनुच्छेद में उपबंधित है?", "options": ["अनुच्छेद 15", "अनुच्छेद 16", "अनुच्छेद 17", "अनुच्छेद 18"], "answer": "D", "explanation": "**अनुच्छेद 18** सेना और विद्या संबंधी सम्मानों (जैसे डॉक्टरेट, सैन्य अलंकरण) को छोड़कर अन्य सभी उपाधियों का अंत करता है। (अनुच्छेद 17 = अस्पृश्यता का अंत; अनुच्छेद 16 = लोक नियोजन में अवसर की समता)।", "section": "2. सामान्य जागरूकता (General Awareness)"}]}, {"section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)", "questions": [{"id": 51, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 51. यदि $9$-अंकीय संख्या $789x531y4$ संख्या $72$ से पूर्णतः विभाज्य है, तो $(5x - 3y)$ का अधिकतम संभव मान क्या होगा?", "options": ["$21$", "$31$", "$37$", "$40$"], "answer": "D", "explanation": "$72 = 8 \\times 9$। $8$ से विभाज्यता हेतु अंतिम 3 अंक $1y4$ संख्या $8$ से कटने चाहिए, जिससे $y = 0, 4, 8$ संभव हैं। अंकों का योग $= 37 + x + y$ जो $9$ का गुणज होना चाहिए। $(5x - 3y)$ अधिकतम तब होगा जब $y$ न्यूनतम ($y = 0$) और $x$ अधिकतम हो: $37 + x + 0 = 45 \\Rightarrow x = 8$। अतः अधिकतम मान $= 5(8) - 3(0) = 40$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 52, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 52. यदि $a + b + c = 11$ और $ab + bc + ca = 38$ हो, तो $a^3 + b^3 + c^3 - 3abc$ का मान क्या होगा?", "options": ["$121$", "$88$", "$99$", "$77$"], "answer": "D", "explanation": "सूत्र: $a^3 + b^3 + c^3 - 3abc = (a+b+c)\\left[(a+b+c)^2 - 3(ab+bc+ca)\\right] = 11 \\times [11^2 - 3(38)] = 11 \\times [121 - 114] = 11 \\times 7 = 77$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 53, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 53. यदि $x^2 - 4x + 1 = 0$ हो, तो $x^4 + \\frac{1}{x^4}$ का मान ज्ञात कीजिए:", "options": ["$190$", "$192$", "$194$", "$196$"], "answer": "C", "explanation": "समीकरण को $x$ से भाग देने पर $x + \\frac{1}{x} = 4$। अतः $x^2 + \\frac{1}{x^2} = 4^2 - 2 = 14$। पुनः वर्ग करने पर $x^4 + \\frac{1}{x^4} = 14^2 - 2 = 196 - 2 = 194$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 54, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 54. $\\triangle ABC$ में, $DE \\parallel BC$ है जहाँ $D$ भुजा $AB$ पर और $E$ भुजा $AC$ पर स्थित है। यदि $AD : DB = 3 : 4$ है और $\\triangle ADE$ का क्षेत्रफल $27\\text{ सेमी}^2$ है, तो समलंब चतुर्भुज $BDEC$ का क्षेत्रफल कितना होगा?", "options": ["$108\\text{ सेमी}^2$", "$120\\text{ सेमी}^2$", "$147\\text{ सेमी}^2$", "$174\\text{ सेमी}^2$"], "answer": "B", "explanation": "चूँकि $DE \\parallel BC$, $\\triangle ADE \\sim \\triangle ABC$। भुजाओं का अनुपात $\\frac{AD}{AB} = \\frac{3}{3+4} = \\frac{3}{7}$। क्षेत्रफलों का अनुपात $= \\left(\\frac{3}{7}\\right)^2 = \\frac{9}{49}$। यदि $9$ इकाई $= 27\\text{ सेमी}^2$ ($\\times 3$), तो समलंब $BDEC$ का क्षेत्रफल $= (49 - 9) \\times 3 = 40 \\times 3 = 120\\text{ सेमी}^2$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 55, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 55. एक वृत्त के बाह्य बिंदु $P$ से दो स्पर्श रेखाएँ $PA$ और $PB$ खींची गई हैं, जहाँ $O$ वृत्त का केंद्र है। यदि $\\angle APB = 56°$ हो, तो $\\angle OAB$ का मान कितना होगा?", "options": ["$56°$", "$34°$", "$28°$", "$62°$"], "answer": "C", "explanation": "चतुर्भुज $OAPB$ में $\\angle AOB = 180° - 56° = 124°$। समद्विबाहु त्रिभुज $OAB$ ($OA = OB = r$) में $\\angle OAB = \\frac{180° - 124°}{2} = \\frac{56°}{2} = 28°$। (प्रत्यक्ष प्रमेय: $\\angle OAB = \\frac{1}{2}\\angle APB$)।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 56, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 56. यदि $\\csc\\theta + \\cot\\theta = 5$ हो, तो $\\cos\\theta$ का मान क्या होगा?", "options": ["$\\frac{5}{13}$", "$\\frac{12}{13}$", "$\\frac{13}{12}$", "$\\frac{7}{13}$"], "answer": "B", "explanation": "$\\csc\\theta + \\cot\\theta = 5 \\Rightarrow \\csc\\theta - \\cot\\theta = \\frac{1}{5}$। दोनों को जोड़ने पर $2\\csc\\theta = \\frac{26}{5} \\Rightarrow \\csc\\theta = \\frac{13}{5} \\Rightarrow \\sin\\theta = \\frac{5}{13}$। अतः $\\cos\\theta = \\sqrt{1 - \\left(\\frac{5}{13}\\right)^2} = \\frac{12}{13}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 57, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 57. व्यंजक $\\sin^2 15° + \\sin^2 25° + \\sin^2 65° + \\sin^2 75° + \\tan 20° \\tan 70°$ का मान ज्ञात कीजिए:", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": "B", "explanation": "पूरक कोण नियम ($\\sin(90°-\\theta)=\\cos\\theta$): $(\\sin^2 15° + \\cos^2 15°) + (\\sin^2 25° + \\cos^2 25°) + (\\tan 20° \\cot 20°) = 1 + 1 + 1 = 3$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 58, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 58. एक मीनार के पाद से $16\\text{ मीटर}$ और $36\\text{ मीटर}$ की दूरी पर एक ही सीधी रेखा में स्थित दो बिंदुओं से मीनार के शीर्ष के उन्नयन कोण परस्पर पूरक (Complementary) हैं। मीनार की ऊँचाई कितनी है?", "options": ["$20\\text{ मीटर}$", "$28\\text{ मीटर}$", "$26\\text{ मीटर}$", "$24\\text{ मीटर}$"], "answer": "D", "explanation": "जब उन्नयन कोण पूरक ($\\theta$ व $90°-\\theta$) हों, तो मीनार की ऊँचाई $h = \\sqrt{a \\times b} = \\sqrt{16 \\times 36} = 4 \\times 6 = 24\\text{ मीटर}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 59, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 59. एक ठोस धात्विक गोले की त्रिज्या $6\\text{ सेमी}$ है। इसे पिघलाकर $2\\text{ मिमी}$ ($0.2\\text{ सेमी}$) त्रिज्या वाला एक लंबा बेलनाकार तार खींचा जाता है। तार की लंबाई (मीटर में) क्या होगी?", "options": ["$36\\text{ मीटर}$", "$54\\text{ मीटर}$", "$72\\text{ मीटर}$", "$108\\text{ मीटर}$"], "answer": "C", "explanation": "आयतन संरक्षण: $\\frac{4}{3}\\pi R^3 = \\pi r^2 h \\Rightarrow \\frac{4}{3} \\times 6^3 = (0.2)^2 \\times h \\Rightarrow \\frac{4}{3} \\times 216 = 0.04 h \\Rightarrow 288 = 0.04 h \\Rightarrow h = \\frac{288}{0.04} = 7200\\text{ सेमी} = 72\\text{ मीटर}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 60, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 60. एक शंकु (Cone) के आधार की त्रिज्या $7\\text{ सेमी}$ और ऊँचाई $24\\text{ सेमी}$ है। इसका कुल पृष्ठीय क्षेत्रफल (Total Surface Area) ज्ञात कीजिए ($\\pi = \\frac{22}{7}$):", "options": ["$550\\text{ सेमी}^2$", "$682\\text{ सेमी}^2$", "$704\\text{ सेमी}^2$", "$748\\text{ सेमी}^2$"], "answer": "C", "explanation": "तिर्यक ऊँचाई $l = \\sqrt{r^2 + h^2} = \\sqrt{7^2 + 24^2} = 25\\text{ सेमी}$। कुल पृष्ठीय क्षेत्रफल $= \\pi r (l + r) = \\frac{22}{7} \\times 7 \\times (25 + 7) = 22 \\times 32 = 704\\text{ सेमी}^2$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 61, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 61. एक दुकानदार दो वस्तुओं में से प्रत्येक को $₹9,900$ में बेचता है। पहली वस्तु पर उसे $10\\%$ का लाभ और दूसरी वस्तु पर $10\\%$ की हानि होती है। इस पूरे लेन-देन में उसका शुद्ध लाभ या हानि (रुपयों में) क्या है?", "options": ["$₹100$ हानि", "$₹200$ हानि", "$₹200$ लाभ", "न लाभ न हानि"], "answer": "B", "explanation": "समान विक्रय मूल्य पर $x\\%$ लाभ व $x\\%$ हानि होने पर सदैव $\\frac{x^2}{100}\\% = 1\\%$ की हानि होती है। कुल विक्रय मूल्य $= 9900 \\times 2 = ₹19,800$, जो $99\\%$ के बराबर है। अतः $1\\%$ हानि $= \\frac{19800}{99} = ₹200$ हानि।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 62, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 62. एक बेईमान व्यापारी वस्तु को क्रय मूल्य पर बेचने का दावा करता है, परंतु $1\\text{ किग्रा}$ के स्थान पर केवल $800\\text{ ग्राम}$ बाट का उपयोग करता है। उसका वास्तविक लाभ प्रतिशत कितना है?", "options": ["$20\\%$", "$22.5\\%$", "$25\\%$", "$30\\%$"], "answer": "C", "explanation": "लाभ प्रतिशत $= \\frac{1000 - 800}{800} \\times 100 = \\frac{200}{800} \\times 100 = 25\\%$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 63, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 63. किसी धनराशि पर $5\\%$ वार्षिक ब्याज दर से 3 वर्षों के चक्रवृद्धि ब्याज (CI) और साधारण ब्याज (SI) का अंतर $₹122$ है। वह मूलधन (Principal) कितना है?", "options": ["$₹12,000$", "$₹15,000$", "$₹16,000$", "$₹18,000$"], "answer": "C", "explanation": "3 वर्षों के लिए सूत्र: $\\text{अंतर} = P\\left(\\frac{R}{100}\\right)^2\\left(\\frac{300+R}{100}\\right)$। यहाँ $122 = P \\times \\frac{1}{400} \\times \\frac{305}{100} \\Rightarrow 122 = P \\times \\frac{61}{8000} \\Rightarrow P = 2 \\times 8000 = ₹16,000$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 64, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 64. दो नल A और B एक टंकी को क्रमशः 15 घंटे और 20 घंटे में भर सकते हैं, जबकि एक निकासी नल C भरी हुई टंकी को 12 घंटे में खाली कर सकता है। यदि तीनों नलों को एक साथ खोल दिया जाए, तो खाली टंकी कितने घंटे में भरेगी?", "options": ["24 घंटे", "40 घंटे", "36 घंटे", "30 घंटे"], "answer": "D", "explanation": "कुल क्षमता $= \\text{LCM}(15, 20, 12) = 60$ इकाई। A की दर $= +4$, B की दर $= +3$, C की दर $= -5$। संयुक्त दर $= 4 + 3 - 5 = +2$ इकाई/घंटा। समय $= \\frac{60}{2} = 30\\text{ घंटे}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 65, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 65. एक कार किसी दूरी के आधे भाग को $40\\text{ किमी/घंटा}$ की चाल से तथा शेष आधे भाग को $60\\text{ किमी/घंटा}$ की चाल से तय करती है। पूरी यात्रा के दौरान कार की औसत चाल क्या थी?", "options": ["$45\\text{ किमी/घंटा}$", "$48\\text{ किमी/घंटा}$", "$50\\text{ किमी/घंटा}$", "$52\\text{ किमी/घंटा}$"], "answer": "B", "explanation": "समान दूरियों के लिए औसत चाल $= \\frac{2xy}{x+y} = \\frac{2 \\times 40 \\times 60}{40 + 60} = \\frac{4800}{100} = 48\\text{ किमी/घंटा}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 66, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 66. चीनी के मूल्य में $25\\%$ की वृद्धि हो जाने पर एक गृहिणी को अपनी खपत में कितने प्रतिशत की कमी करनी चाहिए ताकि चीनी पर होने वाला कुल व्यय अपरिवर्तित रहे?", "options": ["$16.67\\%$", "$25\\%$", "$20\\%$", "$30\\%$"], "answer": "C", "explanation": "खपत में आवश्यक कमी $= \\frac{R}{100+R} \\times 100 = \\frac{25}{125} \\times 100 = 20\\%$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 67, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 67. 12 पुरुष या 18 महिलाएँ किसी कार्य को 14 दिनों में पूरा कर सकते हैं। उसी कार्य को 8 पुरुष और 16 महिलाएँ मिलकर कितने दिनों में पूरा करेंगे?", "options": ["8 दिन", "9 दिन", "10 दिन", "12 दिन"], "answer": "B", "explanation": "$12M = 18W \\Rightarrow 2M = 3W \\Rightarrow 8M = 12W$। अतः $8M + 16W = 12W + 16W = 28W$। चूँकि $18W$ को $14$ दिन लगते हैं, इसलिए $28W$ को समय $= \\frac{18 \\times 14}{28} = 9\\text{ दिन}$ लगेंगे।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 68, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 68. दो बर्तनों A और B में अम्ल तथा पानी का अनुपात क्रमशः $4:3$ और $2:3$ है। दोनों बर्तनों के मिश्रणों को किस अनुपात में मिलाया जाए कि नए मिश्रण में अम्ल और पानी बराबर ($1:1$) हो जाएँ?", "options": ["$4 : 5$", "$5 : 7$", "$7 : 3$", "$7 : 5$"], "answer": "D", "explanation": "मिश्रण नियम (Alligation) अम्ल के अंश पर लगाने पर: A में $\\frac{4}{7}$, B में $\\frac{2}{5}$, और औसत $\\frac{1}{2}$। अनुपात $= \\left(\\frac{1}{2} - \\frac{2}{5}\\right) : \\left(\\frac{4}{7} - \\frac{1}{2}\\right) = \\frac{1}{10} : \\frac{1}{14} = 14 : 10 = 7 : 5$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 69, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 69. सूची-I (ज्यामितीय / बीजगणितीय सूत्र व मान) को सूची-II (सही परिणाम) से सुमेलित कीजिए:\nसूची-I:\nA. $n = 8$ भुजाओं वाले समबहुभुज के अंतःकोणों का योग\nB. $n = 10$ भुजाओं वाले बहुभुज में विकर्णों की संख्या\nC. $\\cos 60° + \\sin 30° + \\tan 45°$\nD. प्रथम $10$ प्राकृत संख्याओं के वर्गों का योग\nसूची-II:\n1. $35$\n2. $385$\n3. $1080°$\n4. $2$\nकूट (A - B - C - D):", "options": ["3 - 4 - 1 - 2", "1 - 3 - 4 - 2", "3 - 1 - 4 - 2", "2 - 1 - 4 - 3"], "answer": "C", "explanation": "**A**: $(8-2) \\times 180° = 1080°$ (3); **B**: $\\frac{10(10-3)}{2} = 35$ (1); **C**: $0.5 + 0.5 + 1 = 2$ (4); **D**: $\\frac{10 \\times 11 \\times 21}{6} = 385$ (2)।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 70, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 70. एक व्यक्ति ने $₹12,000$ का कुछ भाग $10\\%$ वार्षिक साधारण ब्याज पर और शेष भाग $12\\%$ वार्षिक साधारण ब्याज पर उधार दिया। 2 वर्ष बाद उसे कुल $₹2,640$ ब्याज प्राप्त हुआ। $12\\%$ की दर पर उधार दी गई राशि कितनी थी?", "options": ["$₹4,000$", "$₹5,000$", "$₹6,000$", "$₹7,000$"], "answer": "C", "explanation": "1 वर्ष का कुल ब्याज $= \\frac{2640}{2} = ₹1,320$। प्रभावी औसत दर $= \\frac{1320}{12000} \\times 100 = 11\\%$। चूँकि $11\\%$, $10\\%$ और $12\\%$ का ठीक मध्य मान है, अतः दोनों राशियाँ $1:1$ अनुपात में अर्थात् $₹6,000$ और $₹6,000$ थीं।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 71, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 71. यदि $P : Q = 3 : 4$, $Q : R = 5 : 6$ और $R : S = 8 : 9$ हो, तो $P : S$ का मान क्या होगा?", "options": ["$4 : 9$", "$5 : 9$", "$5 : 8$", "$7 : 12$"], "answer": "B", "explanation": "$\\frac{P}{S} = \\frac{P}{Q} \\times \\frac{Q}{R} \\times \\frac{R}{S} = \\frac{3}{4} \\times \\frac{5}{6} \\times \\frac{8}{9} = \\frac{120}{216} = \\frac{5}{9}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 72, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 72. 13 संख्याओं का औसत $42$ है। यदि प्रथम 7 संख्याओं का औसत $40$ और अंतिम 7 संख्याओं का औसत $45$ है, तो सातवीं संख्या ज्ञात कीजिए:", "options": ["$47$", "$48$", "$49$", "$51$"], "answer": "C", "explanation": "सातवीं संख्या $= (7 \\times 40 + 7 \\times 45) - (13 \\times 42) = (280 + 315) - 546 = 595 - 546 = 49$। (विचलन विधि: $42 + 7(-2) + 7(+3) = 42 + 7 = 49$)।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 73, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 73. एक कंपनी के पाँच विभागों (A, B, C, D, E) में कर्मचारियों का पाई-चार्ट वितरण क्रमशः $72°$, $90°$, $54°$, $108°$ और $36°$ है। यदि कुल कर्मचारी $1800$ हैं, तो विभाग D और विभाग E के कर्मचारियों की संख्या के बीच कितना अंतर है?", "options": ["$270$", "$320$", "$360$", "$400$"], "answer": "C", "explanation": "विभाग D और E के केंद्रीय कोणों का अंतर $= 108° - 36° = 72°$। चूँकि $360° = 1800$ कर्मचारी ($1° = 5$ कर्मचारी), अतः अभीष्ट अंतर $= 72 \\times 5 = 360$ कर्मचारी।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 74, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 74. दो वृत्त जिनकी त्रिज्याएँ क्रमशः $10\\text{ सेमी}$ और $6\\text{ सेमी}$ हैं, एक-दूसरे को बाह्य रूप से स्पर्श करते हैं। उनकी उभयनिष्ठ अनुस्पर्श रेखा (Direct Common Tangent) की लंबाई कितनी होगी?", "options": ["$4\\sqrt{10}\\text{ सेमी}$", "$8\\sqrt{3}\\text{ सेमी}$", "$2\\sqrt{15}\\text{ सेमी}$", "$4\\sqrt{15}\\text{ सेमी}$"], "answer": "D", "explanation": "बाह्य स्पर्श करने वाले दो वृत्तों की उभयनिष्ठ अनुस्पर्श रेखा की लंबाई $= 2\\sqrt{R \\times r} = 2\\sqrt{10 \\times 6} = 2\\sqrt{60} = 4\\sqrt{15}\\text{ सेमी}$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}, {"id": 75, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 75. $20\\%$, $10\\%$ और $5\\%$ की तीन क्रमिक छूटों (Successive Discounts) के समतुल्य एकल छूट (Single Equivalent Discount) कितनी होगी?", "options": ["$33.2\\%$", "$32.4\\%$", "$31.6\\%$", "$35.0\\%$"], "answer": "C", "explanation": "अंतिम मूल्य गुणांक $= 0.80 \\times 0.90 \\times 0.95 = 0.72 \\times 0.95 = 0.684$। अतः समतुल्य एकल छूट $= (1 - 0.684) \\times 100 = 31.6\\%$।", "section": "3. मात्रात्मक अभिरुचि (Quantitative Aptitude)"}]}, {"section": "4. अंग्रेजी भाषा (English Language)", "questions": [{"id": 76, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 76. Identify the segment in the sentence that contains a grammatical error:\n\"Scarcely had the chief guest arrived at the venue (A) / than the audience burst into (B) / thunderous applause (C) / No error (D)\"", "options": ["(A)", "(B)", "(C)", "(D)"], "answer": "B", "explanation": "**Hardly / Scarcely** के साथ हमेशा **when** (या before) का सहसंबंधी युग्म प्रयुक्त होता है, न कि *than* (*than* का प्रयोग *No sooner* के साथ होता है)। अतः भाग **(B)** में *than* के स्थान पर **when** आएगा।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 77, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 77. Identify the segment that contains a grammatical error:\n\"The jury was divided (A) / in their opinions regarding (B) / the final verdict (C) / No error (D)\"", "options": ["(A)", "(B)", "(C)", "(D)"], "answer": "A", "explanation": "जब सामूहिक संज्ञा (Collective Noun — जैसे *jury, committee, team*) के सदस्यों में **मतभेद (division)** हो, तो वह बहुवचन (Plural) मानी जाती है। चूँकि आगे *their opinions* प्रयुक्त है, अतः भाग **(A)** में *was* के स्थान पर **were** आएगा।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 78, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 78. Select the option that expresses the given sentence in **Passive Voice**:\n\"Who taught you French in college?\"", "options": ["By whom had you been taught French in college?", "By whom was you taught French in college?", "Who were you taught French by in college?", "By whom were you taught French in college?"], "answer": "D", "explanation": "Simple Past Interrogative (**Who + V2**) का मानक Passive रूपांतरण **By whom + was/were + Subject + V3** होता है। चूँकि Subject *you* है, इसलिए **By whom were you taught French in college?** सही है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 79, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 79. Select the option that expresses the given sentence in **Indirect Speech**:\nThe officer said to the soldiers, \"Do not fire until I give the signal.\"", "options": ["The officer ordered the soldiers not to fire until he gave the signal.", "The officer told the soldiers do not fire until he gives the signal.", "The officer forbade the soldiers not to fire until he gave the signal.", "The officer ordered the soldiers to not fire until I gave the signal."], "answer": "A", "explanation": "नकारात्मक आज्ञावाचक (Negative Imperative) वाक्य को **ordered + Object + not to + V1** में बदला जाता है और Simple Present (*give*) को Simple Past (*gave*) में। (विकल्प C में *forbade* के साथ *not* का प्रयोग दोहरा नकारात्मक होने से अशुद्ध है)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 80, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 80. Match सूची-I (Words) with सूची-II (Exact Synonyms):\nसूची-I:\nA. LOQUACIOUS\nB. OBSTINATE\nC. MAGNANIMOUS\nD. PRAGMATIC\nसूची-II:\n1. Generous / Noble\n2. Practical / Realistic\n3. Talkative / Garrulous\n4. Stubborn / Adamant\nकूट (A - B - C - D):", "options": ["3 - 1 - 4 - 2", "4 - 3 - 1 - 2", "3 - 4 - 1 - 2", "2 - 4 - 1 - 3"], "answer": "C", "explanation": "**Loquacious** = बातूनी / Talkative (3); **Obstinate** = जिद्दी / Stubborn (4); **Magnanimous** = उदार / Generous (1); **Pragmatic** = व्यावहारिक / Practical (2)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 81, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 81. Select the most appropriate **Antonym** of the word **CANDID**:", "options": ["Frank", "Outspoken", "Devious", "Sincere"], "answer": "C", "explanation": "**Candid** का अर्थ होता है 'स्पष्टवादी / निष्कपट'। इसके पर्यायवाची Frank, Outspoken और Sincere हैं, जबकि इसका सही विलोम **Devious** (कपटी / छली) है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 82, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 82. Select the most appropriate **Synonym** of the word **UBIQUITOUS**:", "options": ["Scarce", "Omnipresent", "Obsolete", "Clandestine"], "answer": "B", "explanation": "**Ubiquitous** का अर्थ है 'सर्वव्यापी' (जो हर जगह मौजूद हो), जिसका सटीक पर्यायवाची **Omnipresent** है। (Scarce = दुर्लभ, Obsolete = अप्रचलित, Clandestine = गुप्त)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 83, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 83. Choose the most appropriate meaning of the idiom: **\"To spill the beans\"**", "options": ["To waste food carelessly", "To reveal a secret unintentionally or prematurely", "To create unnecessary chaos in a meeting", "To apologize for a serious blunder"], "answer": "B", "explanation": "**To spill the beans** एक प्रचलित मुहावरा है जिसका अर्थ होता है— **किसी गुप्त बात या रहस्य को उजागर कर देना**।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 84, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 84. Choose the correct **One-Word Substitution** for: \"A person who is indifferent to pleasure or pain\"", "options": ["Cynic", "Altruist", "Ascetic", "Stoic"], "answer": "D", "explanation": "**Stoic** (स्थितप्रज्ञ / उदासीन) वह व्यक्ति है जो सुख और दुःख दोनों में समान व निर्विकार रहता है। (**Cynic** = दोषदर्शी, **Ascetic** = तपस्वी, **Altruist** = परोपकारी)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 85, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 85. Spot the word that is **MISSPELT** among the four alternatives given below:", "options": ["Questionnaire", "Supercede", "Maintenance", "Conscientious"], "answer": "B", "explanation": "विकल्प B की वर्तनी अशुद्ध है। सही वर्तनी **Supersede** (न कि Supercede) होती है, जिसका अर्थ है 'किसी का स्थान लेना / प्रतिस्थापित करना'। शेष तीनों शब्द पूर्णतः शुद्ध हैं।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 86, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 86. Rearrange the following four jumbled sentences (P, Q, R, S) to form a coherent paragraph:\nP. Consequently, coastal cities around the world face a heightened risk of frequent flooding.\nQ. Rising global temperatures have accelerated the melting of polar ice caps and glaciers.\nR. Governments must therefore invest urgently in resilient infrastructure and renewable energy.\nS. This rapid melting directly contributes to a steady rise in average global sea levels.\nकूट:", "options": ["Q - S - P - R", "Q - P - S - R", "S - Q - P - R", "P - Q - S - R"], "answer": "A", "explanation": "**Q** विषय की शुरुआत करता है (वैश्विक तापमान से बर्फ पिघलना), **S** उसका प्रत्यक्ष प्रभाव (*This rapid melting... sea levels*), **P** उसका परिणाम (*Consequently... flooding*), और **R** निष्कर्ष/समाधान (*therefore invest...*) देता है। सही क्रम: **Q - S - P - R**।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 87, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 87. Select the most appropriate option to improve the bracketed part of the sentence:\n\"If he **(would have worked)** harder, he would have cleared the Tier 1 examination.\"", "options": ["worked", "had worked", "has worked", "No improvement required"], "answer": "B", "explanation": "Third Conditional (अपूर्ण भूतकालीन शर्त) का मानक नियम है: **If + Subject + had + V3, Subject + would have + V3**। *If*-clause में *would have* का प्रयोग नहीं होता; अतः **had worked** सही है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 88, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 88. Fill in the blank with the most appropriate phrasal verb:\n\"Due to the heavy downpour, the cricket match had to be _____ until the next morning.\"", "options": ["put off", "put out", "put up with", "put across"], "answer": "A", "explanation": "**Put off** का अर्थ है 'स्थगित करना (postpone)'। (**Put out** = बुझाना, **Put up with** = सहन करना, **Put across** = स्पष्ट रूप से समझाना)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 89, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 89. Select the grammatically accurate verb form to complete the sentence:\n\"It is about time the authorities _____ concrete steps to curb urban flooding.\"", "options": ["take", "have taken", "took", "will take"], "answer": "C", "explanation": "**It is time / It is about time / It is high time + Subject** के पश्चात सदैव **Simple Past Tense (V2)** का प्रयोग होता है। अतः **took** सही उत्तर है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 90, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 90. Match सूची-I (One-Word Phrases) with सूची-II (Exact Substitutions):\nसूची-I:\nA. Murder of a king\nB. Fear of confined spaces\nC. A speech delivered without prior preparation\nD. A remedy for all diseases\nसूची-II:\n1. Extempore\n2. Panacea\n3. Regicide\n4. Claustrophobia\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "4 - 3 - 1 - 2", "3 - 1 - 4 - 2", "3 - 4 - 1 - 2"], "answer": "D", "explanation": "**Regicide** = राजहत्या (3); **Claustrophobia** = बंद स्थानों का भय (4); **Extempore** = आशुभाषण / बिना तैयारी का भाषण (1); **Panacea** = रामबाण औषधि (2)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 91, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 91. Fill in the blank with the correct preposition:\n\"The manager insisted _____ verifying all original documents before issuing the appointment letter.\"", "options": ["for", "at", "on", "with"], "answer": "C", "explanation": "क्रिया **insist** के साथ सदैव **on** (तथा उसके बाद Gerund: *V-ing*) का प्रयोग होता है—**insisted on verifying**।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 92, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 92. Choose the most appropriate meaning of the idiom: **\"To cut corners\"**", "options": ["To take a shorter physical route while driving", "To trim the edges of a document neatly", "To eliminate unnecessary expenses without losing quality", "To do something in the easiest or cheapest way, often sacrificing quality"], "answer": "D", "explanation": "**To cut corners** का अर्थ है समय या पैसा बचाने के चक्कर में **गुणवत्ता से समझौता करते हुए काम को सस्ते या जल्दबाजी के तरीके से निपटाना**।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 93, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 93. Select the most appropriate **Antonym** of **METICULOUS**:", "options": ["Thorough", "Fastidious", "Careless", "Punctilious"], "answer": "C", "explanation": "**Meticulous** का अर्थ है 'अत्यंत सावधानीपूर्वक व सूक्ष्मता से कार्य करने वाला'। Thorough, Fastidious व Punctilious इसके पर्यायवाची हैं, जबकि **Careless** (लापरवाह) इसका सही विलोम है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 94, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 94. Identify the segment that contains a grammatical error:\n\"Each of the candidates who appeared (A) / for the interview were asked (B) / to submit a brief portfolio (C) / No error (D)\"", "options": ["(A)", "(B)", "(C)", "(D)"], "answer": "B", "explanation": "**Each of + Plural Noun** के साथ मुख्य क्रिया (Main Verb) हमेशा **एकवचन (Singular)** होती है। अतः **(B)** में *were asked* के स्थान पर **was asked** का प्रयोग होगा।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 95, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 95. Identify the **ONLY** word with the correct English spelling:", "options": ["Priviledge", "Privelege", "Privilege", "Previlage"], "answer": "C", "explanation": "सही वर्तनी **Privilege** (विशेषाधिकार) है। इसमें 'd' नहीं आता तथा क्रम i - i - e - e रहता है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 96, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 96. [Cloze Test — Q96 to Q100] Read the passage carefully and select the most appropriate option for **Blank (1)**:\n\"Digital literacy has become an __(1)__ skill in the twenty-first century. As banking, healthcare, and public services rapidly __(2)__ to online platforms, citizens who lack basic digital access risk being left __(3)__. Bridging this digital divide requires not only affordable internet connectivity __(4)__ also structured training programmes that __(5)__ people of all age groups to navigate technology safely.\"\nChoose the best word for **Blank (1)**:", "options": ["trivial", "obsolete", "redundant", "indispensable"], "answer": "D", "explanation": "प्रसंग के अनुसार 21वीं सदी में डिजिटल साक्षरता एक **अपरिहार्य / अत्यावश्यक (indispensable)** कौशल बन गई है। (Obsolete = अप्रचलित, Redundant = अनावश्यक, Trivial = तुच्छ)।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 97, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 97. [Cloze Test] Choose the best word for **Blank (2)** in the passage above:\n\"As banking, healthcare, and public services rapidly __(2)__ to online platforms...\"", "options": ["stagnate", "migrate", "hesitate", "deteriorate"], "answer": "B", "explanation": "सेवाओं के ऑनलाइन प्लेटफ़ॉर्म पर स्थानांतरित होने के संदर्भ में **migrate** (स्थानांतरित होना / शिफ्ट होना) सबसे सटीक क्रिया है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 98, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 98. [Cloze Test] Choose the best word for **Blank (3)** in the passage above:\n\"...citizens who lack basic digital access risk being left __(3)__.\"", "options": ["ahead", "aside", "behind", "beyond"], "answer": "C", "explanation": "**Left behind** एक मानक वाक्यांश है जिसका अर्थ है 'पीछे छूट जाना / विकास की दौड़ से बाहर रह जाना'।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 99, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 99. [Cloze Test] Choose the best word for **Blank (4)** in the passage above:\n\"Bridging this digital divide requires not only affordable internet connectivity __(4)__ also structured training programmes...\"", "options": ["and", "yet", "but", "or"], "answer": "C", "explanation": "सहसंबंधी समुच्चयबोधक (Correlative Conjunction) का मानक युग्म **not only ... but also** होता है। अतः **but** सही है।", "section": "4. अंग्रेजी भाषा (English Language)"}, {"id": 100, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 100. [Cloze Test] Choose the best word for **Blank (5)** in the passage above:\n\"...structured training programmes that __(5)__ people of all age groups to navigate technology safely.\"", "options": ["hinder", "restrict", "discourage", "empower"], "answer": "D", "explanation": "सकारात्मक संदर्भ के अनुसार प्रशिक्षण कार्यक्रम सभी आयु वर्ग के लोगों को तकनीक का सुरक्षित उपयोग करने हेतु **सशक्त (empower)** बनाते हैं।", "section": "4. अंग्रेजी भाषा (English Language)"}]}]};
+      const data=testConfig.sections.flatMap((s)=>s.questions.map((q)=>({...q,section:q.section||s.section})));
+      const sections=[...new Set(data.map((q)=>q.section))];
+      const letters=['A','B','C','D'];
+      const state={started:false,current:0,answers:{},timerId:null,remaining:testConfig.durationMinutes*60,activeFilter:'all'};
+      const filterLabels={all:'All',attempted:'Attempted',correct:'Correct',wrong:'Wrong'};
+      const startBtn=document.getElementById('start-test'), timerEl=document.getElementById('timer'), testArea=document.getElementById('test-area'), resultArea=document.getElementById('result-area'), questionMeta=document.getElementById('question-meta'), sectionTag=document.getElementById('section-tag'), questionText=document.getElementById('question-text'), optionsWrap=document.getElementById('options'), palette=document.getElementById('palette'), matchingBlock=document.getElementById('matching-block');
+      const escapeHtml=(v='')=>String(v).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const formatTime=(seconds)=>{const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor((seconds%3600)/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');return `${h}:${m}:${s}`;};
+      function readBrace(source,start){
+        if(source[start]!=='{') return {content:'',end:start};
+        let depth=0,content='';
+        for(let i=start;i<source.length;i+=1){
+          const char=source[i];
+          if(char==='{' && source[i-1] !== '\\'){if(depth>0) content+=char;depth+=1;continue;}
+          if(char==='}' && source[i-1] !== '\\'){depth-=1;if(depth===0) return {content,end:i+1};content+=char;continue;}
+          if(depth>0) content+=char;
+        }
+        return {content,end:source.length};
+      }
+      function renderArrayEnvironment(content){
+        const rows=content.replace(/^\{[^}]*\}/,'').split(/\\\\/).map((row)=>row.trim()).filter(Boolean);
+        return `<span class="math-array">${rows.map((row)=>{
+          const hasLine=/^\\hline\s*/.test(row);
+          const cells=row.replace(/^\\hline\s*/,'').split(/\s*&\s*/).map((cell)=>`<span class="math-array-cell">${renderLatexMath(cell.trim())}</span>`).join('');
+          return `<span class="math-array-row ${hasLine?'math-hline':''}">${cells}</span>`;
+        }).join('')}</span>`;
+      }
+      function renderLatexMath(source=''){
+        let html='';
+        for(let i=0;i<source.length;i+=1){
+          if(source.startsWith('\\begin{array}',i)){
+            const end=source.indexOf('\\end{array}',i);
+            if(end>=0){html+=renderArrayEnvironment(source.slice(i+'\\begin{array}'.length,end));i=end+'\\end{array}'.length-1;continue;}
+          }
+          if(source.startsWith('\\frac',i)){
+            const num=readBrace(source,i+5), den=readBrace(source,num.end);
+            if(num.end>i+5 && den.end>num.end){html+=`<span class="math-inline math-fraction"><span class="math-num">${renderLatexMath(num.content)}</span><span class="math-den">${renderLatexMath(den.content)}</span></span>`;i=den.end-1;continue;}
+          }
+          if(source.startsWith('\\sqrt',i)){
+            const rad=readBrace(source,i+5);
+            if(rad.end>i+5){html+=`<span class="math-root"><span class="math-radical">√</span><span class="math-radicand">${renderLatexMath(rad.content)}</span></span>`;i=rad.end-1;continue;}
+          }
+          if(source.startsWith('\\overline',i)){
+            const over=readBrace(source,i+9);
+            if(over.end>i+9){html+=`<span class="math-overline">${renderLatexMath(over.content)}</span>`;i=over.end-1;continue;}
+          }
+          const commands={"\\times":"×","\\div":"÷","\\cdot":"·","\\quad":"&nbsp;&nbsp;","\\propto":"∝","\\pi":"π","\\circ":"°","\\cric":"°","\\implies":"⇒","\\hline":""};
+          const command=Object.keys(commands).find((key)=>source.startsWith(key,i));
+          if(command){html+=commands[command];i+=command.length-1;continue;}
+          if(source[i]==='^' || source[i]==='_'){
+            const isSup=source[i]==='^', next=source[i+1]==='{'?readBrace(source,i+1):{content:source[i+1]||'',end:i+2};
+            html+=`<${isSup?'sup':'sub'}>${renderLatexMath(next.content)}</${isSup?'sup':'sub'}>`;i=next.end-1;continue;
+          }
+          if(source[i]==='\\'){
+            const match=source.slice(i).match(/^\\([a-zA-Z]+)/);
+            if(match){html+=escapeHtml(source.slice(i, i+match[0].length));i+=match[0].length-1;continue;}
+          }
+          if(source[i]==='<'){
+            const tagMatch=source.slice(i).match(/^<\/?(?:b|i|u|strong|em|br|hr|p|div|span|ul|ol|li|sup|sub)(?:\s+[^>]*)?>/i);
+            if(tagMatch){html+=tagMatch[0];i+=tagMatch[0].length-1;continue;}
+          }
+          html+=escapeHtml(source[i]);
+        }
+        return html;
+      }
+      if (!window.ToolshalaQuestionContentRenderer) {
+(() => {
+  const escapeHtml = (value = '') => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const readArgument = (source, start) => {
+    let index = start;
+    while (/\s/.test(source[index] || '')) index += 1;
+    if (source[index] !== '{') return null;
+    let depth = 0;
+    let content = '';
+    for (let cursor = index; cursor < source.length; cursor += 1) {
+      const character = source[cursor];
+      if (character === '{') {
+        if (depth) content += character;
+        depth += 1;
+      } else if (character === '}') {
+        depth -= 1;
+        if (!depth) return { content, end: cursor + 1 };
+        content += character;
+      } else {
+        content += character;
+      }
+    }
+    return null;
+  };
+
+  const symbols = {
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
+    theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
+    phi: 'φ', omega: 'ω',
+    Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
+    Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω',
+    times: '×', cdot: '·', div: '÷',
+    pm: '±', mp: '∓', leq: '≤', le: '≤', geq: '≥', ge: '≥',
+    neq: '≠', ne: '≠', approx: '≈',
+    propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
+    Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔',
+    to: '→', circ: '°', degree: '°',
+    angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
+    cup: '∪', cap: '∩', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
+    in: '∈', notin: '∉', emptyset: '∅', varnothing: '∅',
+    forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
+    equiv: '≡', cong: '≅', sim: '∼', therefore: '∴', because: '∵',
+    ldots: '…', dots: '…', cdots: '⋯',
+    log: 'log', ln: 'ln', lg: 'lg', exp: 'exp',
+    sin: 'sin', cos: 'cos', tan: 'tan', cot: 'cot', sec: 'sec', csc: 'csc', cosec: 'cosec',
+    arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
+    sinh: 'sinh', cosh: 'cosh', tanh: 'tanh',
+    lim: 'lim', max: 'max', min: 'min', sup: 'sup', inf: 'inf',
+    det: 'det', gcd: 'gcd', lcm: 'LCM', deg: 'deg', mod: 'mod',
+    quad: ' ', qquad: '  ', space: ' ', comma: ',',
+    ';': ' ', ',': ' ', ':': ' ', '!': ''
+  };
+
+  const renderMatrixEnv = (envName, body) => {
+    const rows = body
+      .trim()
+      .split(/\\\\/)
+      .map((r) => r.trim())
+      .filter((r) => r.length > 0);
+    const rowsHtml = rows
+      .map((row) => {
+        const cells = row.split('&').map((cell) => renderMath(cell.trim()));
+        return `<tr>${cells.map((c) => `<td style="padding:0.28rem 0.7rem;text-align:center;border:1px solid #cbd5e1;font-weight:600;">${c}</td>`).join('')}</tr>`;
+      })
+      .join('');
+    const tableHtml = `<table class="math-matrix" style="display:inline-table;vertical-align:middle;border-collapse:collapse;margin:0.25rem 0.35rem;background:#f8fafc;"><tbody>${rowsHtml}</tbody></table>`;
+    if (envName === 'pmatrix') return `(${tableHtml})`;
+    if (envName === 'bmatrix') return `[${tableHtml}]`;
+    if (envName === 'vmatrix') return `|${tableHtml}|`;
+    return tableHtml;
+  };
+
+  const recoverControlEscapes = (value = '') => String(value)
+    .replace(/\t(?=(?:imes|ext|heta|au|riangle|herefore|anh?|o\b))/g, '\\t')
+    .replace(/\f(?=(?:rac|orall))/g, '\\f')
+    .replace(/\u0008(?=(?:eta|inom|ar\b|egin|ullet|oldsymbol))/g, '\\b')
+    .replace(/\r(?!\n)(?=(?:ightarrow|ight|angle|ho\b))/g, '\\r');
+
+  const renderMath = (value = '') => {
+    const source = recoverControlEscapes(value)
+      .replace(/\\left\b/g, '')
+      .replace(/\\right\b/g, '')
+      .replace(/\\textstyle\b/g, '')
+      .replace(/\\displaystyle\b/g, '');
+    let html = '';
+    for (let index = 0; index < source.length;) {
+      if (source.startsWith('\\begin', index)) {
+        const envArg = readArgument(source, index + 6);
+        if (envArg) {
+          const envName = envArg.content.trim();
+          const endTag = `\\end{${envName}}`;
+          const endIdx = source.indexOf(endTag, envArg.end);
+          if (endIdx !== -1) {
+            const body = source.slice(envArg.end, endIdx);
+            if (/^(?:p|b|v|B|V|small)?matrix$|^array$|^cases$|^aligned$/.test(envName)) {
+              html += renderMatrixEnv(envName, body);
+            } else {
+              html += renderMath(body);
+            }
+            index = endIdx + endTag.length;
+            continue;
+          }
+        }
+      }
+      if (source.startsWith('\\frac', index)) {
+        const numerator = readArgument(source, index + 5);
+        const denominator = numerator && readArgument(source, numerator.end);
+        if (numerator && denominator) {
+          html += `<span class="math-fraction" style="display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle;line-height:1.15;margin:0 0.14rem;text-align:center;"><span class="math-num" style="display:block;width:100%;text-align:center;border-bottom:1.5px solid currentColor;padding:0 0.2rem 0.08rem;box-sizing:border-box;">${renderMath(numerator.content)}</span><span class="math-den" style="display:block;width:100%;text-align:center;padding:0.08rem 0.2rem 0;box-sizing:border-box;">${renderMath(denominator.content)}</span></span>`;
+          index = denominator.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\binom', index)) {
+        const nArg = readArgument(source, index + 6);
+        const kArg = nArg && readArgument(source, nArg.end);
+        if (nArg && kArg) {
+          html += `C(${renderMath(nArg.content)}, ${renderMath(kArg.content)})`;
+          index = kArg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\sqrt', index)) {
+        let pos = index + 5;
+        while (pos < source.length && /\s/.test(source[pos])) pos += 1;
+        let rootDegree = '';
+        if (source[pos] === '[') {
+          const closeBracket = source.indexOf(']', pos + 1);
+          if (closeBracket !== -1) {
+            rootDegree = source.slice(pos + 1, closeBracket).trim();
+            pos = closeBracket + 1;
+          }
+        }
+        const radicand = readArgument(source, pos);
+        if (radicand) {
+          const degreeHtml = rootDegree ? `<sup style="font-size:0.65em;line-height:0;vertical-align:0.42em;margin-right:-0.12em;">${renderMath(rootDegree)}</sup>` : '';
+          html += `<span class="math-root" style="display:inline;white-space:nowrap;">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
+          index = radicand.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\pmod', index)) {
+        const modArg = readArgument(source, index + 5);
+        if (modArg) {
+          html += ` (mod ${renderMath(modArg.content)})`;
+          index = modArg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\text', index) && !/^\\text(?:bf|it|rm)\b/.test(source.slice(index))) {
+        const text = readArgument(source, index + 5);
+        if (text) {
+          html += escapeHtml(text.content);
+          index = text.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mathbf|textbf)\b/.test(source.slice(index))) {
+        const cmdLen = 7;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<strong>${renderMath(arg.content)}</strong>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mathrm|textrm)\b/.test(source.slice(index))) {
+        const arg = readArgument(source, index + 7);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\operatorname\*?/.test(source.slice(index))) {
+        const cmdMatch = /^\\operatorname\*?/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:left|right)(?![A-Za-z])/.test(source.slice(index))) {
+        const lrMatch = /^\\(?:left|right)\s*(\.|\\[{}|]|\[|\]|\(|\)|\|)?/.exec(source.slice(index));
+        if (lrMatch) {
+          const delim = lrMatch[1] || '';
+          if (delim && delim !== '.') {
+            html += escapeHtml(delim.startsWith('\\') ? delim.slice(1) : delim);
+          }
+          index += lrMatch[0].length;
+          continue;
+        }
+      }
+      if (/^\\(?:textit|emph)\b/.test(source.slice(index))) {
+        const cmdLen = source.startsWith('\\textit', index) ? 7 : 5;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<em>${renderMath(arg.content)}</em>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\overline', index)) {
+        const arg = readArgument(source, index + 9);
+        if (arg) {
+          html += `<span style="text-decoration:overline">${renderMath(arg.content)}</span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source[index] === '^') {
+        const degMatch = /^\^(?:\{\s*\\(?:circ|degree)\s*\}|\\(?:circ|degree)\b)/.exec(source.slice(index));
+        if (degMatch) {
+          html += '°';
+          index += degMatch[0].length;
+          continue;
+        }
+      }
+      const suffix = source[index] === '^' || source[index] === '_' ? source[index] : '';
+      if (suffix) {
+        const argument = readArgument(source, index + 1);
+        const simple = argument || (/^(?:\\[A-Za-z]+|[A-Za-z0-9+-])/.exec(source.slice(index + 1)) || [])[0];
+        if (simple) {
+          const content = typeof simple === 'string' ? simple : simple.content;
+          const end = typeof simple === 'string' ? index + 1 + simple.length : simple.end;
+          html += `<${suffix === '^' ? 'sup' : 'sub'}>${renderMath(content)}</${suffix === '^' ? 'sup' : 'sub'}>`;
+          index = end;
+          continue;
+        }
+      }
+      if (source[index] === '\\') {
+        const command = /^\\([A-Za-z]+|.)/.exec(source.slice(index));
+        if (command) {
+          const symbol = symbols[command[1]];
+          html += escapeHtml(symbol ?? (command[1].length === 1 ? command[1] : ''));
+          index += command[0].length;
+          continue;
+        }
+      }
+      if (source[index] === '{') {
+        const group = readArgument(source, index);
+        if (group) {
+          html += renderMath(group.content);
+          index = group.end;
+          continue;
+        }
+      }
+      html += escapeHtml(source[index]);
+      index += 1;
+    }
+    return html;
+  };
+
+  const renderMathInText = (value = '') => {
+    const mathPlaceholders = [];
+    let source = recoverControlEscapes(value)
+      .replace(/(\$\$[\s\S]*?\$\$|\$[^$]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+        const token = `@@MATH_${mathPlaceholders.length}@@`;
+        mathPlaceholders.push(m);
+        return token;
+      })
+      .replace(/&lt;br\s*\/?&gt;/gi, '\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/&lt;\/?(?:b|i|u|strong|em|br|p|div|span|ul|ol|li|sup|sub)(?:\s+[^&]*?)?&gt;/gi, '')
+      .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
+      .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
+      .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt(?:\s*\[[^\]]*\])?|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|operatorname\*?|mbox|hbox|mathit|mathsf|mathcal|mathbb|begin)\s*\{|\\[A-Za-z]+)/g;
+    const renderedMath = [];
+    const pushMath = (html) => {
+      const token = `@@RMATH_${renderedMath.length}@@`;
+      renderedMath.push(html);
+      return token;
+    };
+    let result = '';
+    let last = 0;
+    let match;
+    while ((match = pattern.exec(source))) {
+      result += escapeHtml(source.slice(last, match.index));
+      if (match[1].endsWith('{')) {
+        const argument = readArgument(source, match.index + match[1].length - 1);
+        if (!argument) {
+          result += escapeHtml(match[1]);
+          last = pattern.lastIndex;
+          continue;
+        }
+        const command = match[1].slice(1, match[1].indexOf('{')).trim();
+        if (command === 'frac' || command === 'binom') {
+          const denominator = readArgument(source, argument.end);
+          if (denominator) {
+            result += pushMath(renderMath(`\\${command}{${argument.content}}{${denominator.content}}`));
+            last = denominator.end;
+            pattern.lastIndex = denominator.end;
+            continue;
+          }
+        }
+        result += pushMath(renderMath(`\\${command}{${argument.content}}`));
+        last = argument.end;
+        pattern.lastIndex = argument.end;
+        continue;
+      }
+      result += pushMath(renderMath(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[1]));
+      last = pattern.lastIndex;
+    }
+    result += escapeHtml(source.slice(last));
+    return result
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+      .replace(/(^|\n)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(>'"&#;])\*(?!\s)([^*\n]+?)(?<!\s)\*(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<em>$2</em>')
+      .replace(/@@RMATH_(\d+)@@/g, (_, idx) => renderedMath[Number(idx)])
+      .replace(/\r?\n/g, '<br>');
+  };
+
+  window.ToolshalaQuestionContentRenderer = {
+    render: renderMathInText,
+    renderMath
+  };
+})();
+      }
+      function formatText(value=''){return window.ToolshalaQuestionContentRenderer.render(value);}
+      const formatMatchingLines=(value='')=>String(value).split(/\r?\n/).filter((line)=>line.trim()).map((line)=>`<div class="matching-item">${formatText(line.trim())}</div>`).join('');
+      const renderLabelBlock=(title,content='')=>`<div class="question-block"><span class="question-block-title">${title}</span><div>${formatText(content)}</div></div>`;
+      const parseAssertionReason=(q='')=>{const cleanQ=String(q).replace(/\*\*/g,'').replace(/^\s*\*\s*/gm,'');const m=cleanQ.match(/(.*?)(कथन|अभिकथन)\s*\(A\)\s*[:：](.*?)(कारण|तर्क)\s*\(R\)\s*[:：](.*)$/is);if(!m) return null;return {intro:m[1].trim(),statementLabel:`${m[2].trim()} (A):`,statement:m[3].trim(),reasonLabel:`${m[4].trim()} (R):`,reason:m[5].trim()};};
+      const parseStatementConclusion=(q='')=>{const cleanQ=String(q).replace(/\*\*/g,'').replace(/^\s*\*\s*/gm,'');const m=cleanQ.match(/(.*?)(कथन\s*[:：])(.*?)(निष्कर्ष\s*[:：])(.*)$/is);if(!m) return null;return {intro:m[1].trim(),statements:m[3].trim(),conclusions:m[5].trim()};};
+      const splitMatchingCode=(content='')=>{const matchPattern=/([\s\S]*?)(?:^|\n)\s*((?:(?:कदम\s*)?कूट(?:म्)?|Options?))\s*[-–—:：]?\s*([\s\S]*)$/im;const m=String(content).match(matchPattern);if(!m) return {main:String(content).trim(),code:'',codeLabel:'कूट'};return {main:m[1].trim(),code:m[3].trim(),codeLabel:m[2].trim()};};
+      const isMatchingHeading=(line,side)=>new RegExp(String.raw`^\s*(?:सूची|list|pool)\s*[-–—]?\s*(?:${side})(?:\s*\([^\n]*\))?\s*[:：]?\s*$`,'i').test(line);
+      const parseMatching=(q='')=>{const lines=String(q).replace(/<br\s*\/?>/gi, '\n').split(/\r?\n/);let first=-1,second=-1;for(let i=0;i<lines.length;i+=1){if(first<0&&isMatchingHeading(lines[i],'1|I+')){first=i;continue;}if(first>=0&&isMatchingHeading(lines[i],'2|II')){second=i;break;}}if(first<0||second<0) return null;const intro=lines.slice(0,first).join('\n').trim();const title1=lines[first].replace(/[:：]\s*$/,'').trim();const title2=lines[second].replace(/[:：]\s*$/,'').trim();const l1=lines.slice(first+1,second).join('\n').trim();const right=splitMatchingCode(lines.slice(second+1).join('\n'));return {intro,title1,l1,title2,l2:right.main,code:right.code,codeLabel:right.codeLabel};};
+      function renderStructuredQuestion(q){const questionRaw=String(q.question||'');const normalizedQuestionType=String(q.questionType||'').toLowerCase();const assertionData=normalizedQuestionType.includes('assertion-reason')?parseAssertionReason(questionRaw):null;if(assertionData){questionText.innerHTML=`<div class="question-structured">${assertionData.intro?`<div>${formatText(assertionData.intro)}</div>`:''}${renderLabelBlock(assertionData.statementLabel||'कथन (A):',assertionData.statement)}${renderLabelBlock(assertionData.reasonLabel||'कारण (R):',assertionData.reason)}</div>`;matchingBlock.innerHTML='';return;}const statementData=normalizedQuestionType.includes('statement-conclusion')?parseStatementConclusion(questionRaw):null;if(statementData){questionText.innerHTML=`<div class="question-structured">${statementData.intro?`<div>${formatText(statementData.intro)}</div>`:''}${renderLabelBlock('कथन:',statementData.statements)}${renderLabelBlock('निष्कर्ष:',statementData.conclusions)}</div>`;matchingBlock.innerHTML='';return;}const matching=normalizedQuestionType.includes('matching')?parseMatching(questionRaw):null;if(matching){questionText.innerHTML=matching.intro?formatText(matching.intro):'';matchingBlock.innerHTML=`<div class="matching-grid"><div class="matching-list"><strong>${formatText(matching.title1)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l1)}</div></div><div class="matching-list"><strong>${formatText(matching.title2)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l2)}</div></div></div>`;return;}questionText.innerHTML=formatText(questionRaw);matchingBlock.innerHTML='';}
+      // Shared controls for the standalone numbered mock tests. Question data,
+      // scoring and result rendering stay in each paper.
+      const createMockTestControls = function ({ state, formatTime, submit, attempted, total, renderPalette }) {
+        const byId = id => document.getElementById(id);
+        const pause = byId('pause-mock');
+        const mark = byId('mark-mock-question');
+        const timer = byId('timer');
+        const dialog = byId('mock-submit-dialog');
+        const palette = byId('palette');
+        const options = byId('options');
+        const quizButtons = ['prev-btn', 'next-btn', 'submit-btn'].map(byId);
+        const marked = new Set();
+        let remainingMs = 0;
+        let deadline = null;
+        let finished = false;
+        let started = false;
+
+        function syncQuestion() {
+          const flagged = marked.has(state.current);
+          mark.setAttribute('aria-pressed', String(flagged));
+          mark.textContent = flagged ? 'Unmark Review' : 'Mark for Review';
+        }
+
+        function syncPalette() {
+          for (const button of palette.querySelectorAll('button[data-idx]')) {
+            const flagged = marked.has(Number(button.dataset.idx));
+            if (!flagged) continue;
+            button.setAttribute('aria-label', `Question ${button.textContent}, marked for review`);
+            const dot = document.createElement('span');
+            dot.className = 'text-indigo-700 font-bold';
+            dot.setAttribute('aria-hidden', 'true');
+            dot.textContent = ' •';
+            button.append(dot);
+          }
+          byId('mock-review-count').textContent = `• Marked for review: ${marked.size}`;
+        }
+
+        function display(paused = false) {
+          state.remaining = Math.ceil(remainingMs / 1000);
+          const label = `Time Left: ${formatTime(state.remaining)}`;
+          if (paused) timer.textContent = label + ' (Paused)';
+          else if (timer.textContent !== label) timer.textContent = label;
+        }
+
+        function tick() {
+          remainingMs = Math.max(0, deadline - performance.now());
+          display();
+          if (!remainingMs) submit();
+        }
+
+        function runClock() {
+          deadline = performance.now() + remainingMs;
+          state.timerId = setInterval(tick, 250);
+        }
+
+        function stopClock() {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          deadline = null;
+        }
+
+        function setPaused(paused) {
+          options.inert = palette.inert = paused;
+          mark.disabled = paused;
+          for (const button of quizButtons) button.disabled = paused;
+          pause.textContent = paused ? 'Resume' : 'Pause';
+          byId('mock-pause-status').textContent = paused ? 'Test paused. Select Resume to continue.' : '';
+        }
+
+        pause.addEventListener('click', () => {
+          if (!started || finished) return;
+          if (deadline === null) {
+            runClock();
+            display();
+            setPaused(false);
+            return;
+          }
+          tick(); // Account for elapsed time even between timer callbacks.
+          if (finished) return;
+          stopClock();
+          display(true);
+          setPaused(true);
+        });
+
+        mark.addEventListener('click', () => {
+          if (!started || finished || deadline === null) return;
+          if (marked.has(state.current)) marked.delete(state.current);
+          else marked.add(state.current);
+          syncQuestion();
+          renderPalette();
+        });
+
+        byId('mock-submit-cancel').addEventListener('click', () => dialog.close());
+        byId('mock-submit-confirm').addEventListener('click', () => {
+          if (!dialog.open || finished) return;
+          tick(); // If time expired while the dialog was open, submit only once.
+          if (!finished) submit();
+        });
+
+        return {
+          syncQuestion,
+          syncPalette,
+          start() {
+            if (started) return;
+            started = true;
+            remainingMs = state.remaining * 1000;
+            runClock();
+            tick();
+          },
+          requestSubmit() {
+            if (!started || finished || deadline === null || dialog.open) return;
+            tick();
+            if (finished) return;
+            const count = attempted();
+            byId('mock-submit-summary').textContent =
+              `Answered: ${count} of ${total()}. Unanswered: ${total() - count}. Marked for review: ${marked.size}.`;
+            dialog.showModal();
+          },
+          finish() {
+            if (finished) return false;
+            finished = true;
+            if (dialog.open) dialog.close();
+            stopClock();
+            return true;
+          }
+        };
+      };
+      const mockControls = createMockTestControls({
+        state, formatTime, submit: submitTest, total: () => data.length,
+        attempted: () => data.filter(q => state.answers[q.id]).length,
+        renderPalette
+      });
+      function renderPalette(){palette.innerHTML=data.map((q,idx)=>`<button type="button" data-idx="${idx}" class="rounded-md border px-2 py-1 text-xs ${state.answers[q.id]?'bg-indigo-100 border-indigo-400':'border-slate-200'}">${q.id}</button>`).join('');palette.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{state.current=Number(b.dataset.idx)||0;renderQuestion();}));mockControls.syncPalette();}
+      function renderQuestion(){mockControls.syncQuestion();const q=data[state.current];if(!q) return false;questionMeta.textContent=`प्रश्न / Question ${q.id} of ${data.length}`;sectionTag.textContent=`${q.section} • ${q.difficulty} • ${q.questionType}`;renderStructuredQuestion(q);const isMatchingQuestion=String(q.questionType||'').toLowerCase().includes('matching');optionsWrap.innerHTML=`${isMatchingQuestion?'<div class="matching-options-label">कूट:</div>':''}`+(q.options||[]).map((opt,idx)=>{const k=letters[idx];return `<label class="option-item cursor-pointer ${state.answers[q.id]===k?'selected':''}"><input class="mr-2 mt-1 align-top" type="radio" name="option" value="${k}" ${state.answers[q.id]===k?'checked':''}/> ${/^\s*(?:\[[A-D]\]|\([A-D]\))/.test(opt)?'':`<span class="option-code">${k}.</span> `}<span>${formatText(opt)}</span></label>`;}).join('');optionsWrap.querySelectorAll('input').forEach((i)=>i.addEventListener('change',(e)=>{state.answers[q.id]=e.target.value;renderPalette();renderQuestion();}));return true;}
+      function startTestFlow(){if(state.started) return;state.started=true;state.current=0;state.answers={};state.remaining=testConfig.durationMinutes*60;startBtn.disabled=true;timerEl.textContent=`Time Left: ${formatTime(state.remaining)}`;resultArea.classList.add('hidden');testArea.classList.remove('hidden');testArea.scrollIntoView({behavior:'smooth',block:'start'});renderQuestion();renderPalette();mockControls.start();}
+      function answerText(question,answer){if(!answer) return 'Skipped / Not answered';const optionText=question.options?.[letters.indexOf(answer)]||'';return optionText?`${answer}. ${optionText}`:answer;}
+      function normalizeReviewItem(q){const selectedAnswer=state.answers[q.id]||null,attempted=Boolean(selectedAnswer),isCorrect=attempted&&selectedAnswer===q.answer,status=isCorrect?'correct':(attempted?'wrong':'unattempted');return {...q,selectedAnswer,attempted,isCorrect,status,correctAnswer:q.answer,explanation:q.explanation||'Explanation available नहीं है।'};}
+      function getReviewItems(){return data.map(normalizeReviewItem);}
+      function getFilteredReviewItems(items,filter){if(filter==='correct') return items.filter((i)=>i.isCorrect);if(filter==='wrong') return items.filter((i)=>i.attempted&&!i.isCorrect);if(filter==='attempted') return items.filter((i)=>i.attempted);return items;}
+      function reviewCardHtml(item){const statusClass=item.isCorrect?'status-correct':(item.attempted?'status-wrong':'status-attempted'),statusLabel=item.isCorrect?'Correct':(item.attempted?'Wrong':'Skipped'),userPillClass=item.isCorrect?'correct':(item.attempted?'user-wrong':'skipped');return `<article class="review-card"><div class="flex flex-wrap items-center justify-between gap-2"><p class="font-bold">Q${item.id}</p><span class="status-badge ${statusClass}">${statusLabel}</span></div><p class="mt-2">${formatText(item.question)}</p><div class="mt-3 grid gap-2">${item.options.map((opt,idx)=>`<p class="answer-pill ${letters[idx]===item.correctAnswer?'correct':(letters[idx]===item.selectedAnswer&&!item.isCorrect?'user-wrong':'')}"><strong>${letters[idx]}.</strong> ${formatText(opt)}</p>`).join('')}</div><p class="mt-3 text-sm"><strong>Your Answer:</strong> <span class="answer-pill ${userPillClass}">${formatText(answerText(item,item.selectedAnswer))}</span></p><p class="mt-2 text-sm"><strong>Correct Answer:</strong> <span class="answer-pill correct">${formatText(answerText(item,item.correctAnswer))}</span></p><p class="mt-3 text-sm"><strong>Explanation:</strong> ${formatText(item.explanation)}</p></article>`;}
+      function renderReview(filter='all',shouldScroll=false){const items=getReviewItems(),filtered=getFilteredReviewItems(items,filter);state.activeFilter=filter;document.getElementById('review-meta').textContent=`${filterLabels[filter]||'All'} Review • ${filtered.length} question(s)`;document.getElementById('review-list').innerHTML=filtered.length?filtered.map(reviewCardHtml).join(''):`<div class="empty-review">No questions found in <strong>${filterLabels[filter]||'All'}</strong> filter.</div>`;document.querySelectorAll('[data-filter-card]').forEach((card)=>card.classList.toggle('active',card.dataset.filterCard===filter));if(shouldScroll) document.getElementById('review-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}
+      function bindSummaryFilters(){document.querySelectorAll('[data-filter-card]').forEach((card)=>{if(card.dataset.bound==='1') return;card.dataset.bound='1';card.addEventListener('click',()=>renderReview(card.dataset.filterCard||'all',true));});}
+      function renderAnswerKey(){document.getElementById('answer-key').innerHTML=getReviewItems().map(reviewCardHtml).join('');}
+      const formatMarks=(value)=>{const rounded=Math.round((Number(value)||0)*100)/100;return Number.isInteger(rounded)?String(rounded):rounded.toFixed(2);};
+      const calculateScore=(questions)=>{const marksPerCorrect=Number(testConfig.marksPerQuestion)||1,negativePerWrong=Number(testConfig.negativeMarksPerWrong)||0;const attempted=questions.filter((q)=>state.answers[q.id]).length,correct=questions.filter((q)=>state.answers[q.id]===q.answer).length,wrong=attempted-correct,score=(correct*marksPerCorrect)-(wrong*negativePerWrong),maxMarks=questions.length*marksPerCorrect;return {attempted,correct,wrong,score,maxMarks};};
+      function submitTest(){if(!mockControls.finish()) return;testArea.classList.add('hidden');resultArea.classList.remove('hidden');const totals=calculateScore(data),totalMarks=Number(testConfig.totalMarks)||totals.maxMarks;document.getElementById('result-summary').innerHTML=[['Total',data.length,'all'],['Attempted',totals.attempted,'attempted'],['Correct',totals.correct,'correct'],['Wrong',totals.wrong,'wrong']].map(([k,v,f])=>`<button type="button" data-filter-card="${f}" class="summary-card is-clickable ${f==='all'?'active':''}"><strong>${k}:</strong> ${v}</button>`).join('')+`<p class="summary-card"><strong>Marks:</strong> ${formatMarks(totals.score)}/${formatMarks(totalMarks)}</p>`;document.getElementById('section-summary').innerHTML=sections.map((section)=>{const list=data.filter((q)=>q.section===section),sectionScore=calculateScore(list);return `<p class="feature-card !m-0 !p-4"><strong>${section}</strong><br>${formatMarks(sectionScore.score)}/${formatMarks(sectionScore.maxMarks)} marks • ${sectionScore.correct}/${list.length} correct</p>`;}).join('');bindSummaryFilters();renderReview('all',false);renderAnswerKey();resultArea.scrollIntoView({behavior:'smooth',block:'start'});}
+      document.addEventListener('DOMContentLoaded',()=>{const prevBtn=document.getElementById('prev-btn'),nextBtn=document.getElementById('next-btn'),submitBtn=document.getElementById('submit-btn');prevBtn.addEventListener('click',()=>{if(state.current>0){state.current-=1;renderQuestion();}});nextBtn.addEventListener('click',()=>{if(state.current<data.length-1){state.current+=1;renderQuestion();}});submitBtn.addEventListener('click',mockControls.requestSubmit);testArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));resultArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));startBtn.addEventListener('click',startTestFlow);});
+    </script>
+  </body>
+  </html>
