@@ -21,51 +21,6 @@
     canonicalNode.setAttribute('href', absoluteUrl);
     setSeoMetaContent('meta[property="og:url"]', absoluteUrl);
   };
-  const teachingExamHighlights = {
-    bstc: 'BSTC aspirants ke liye foundational pedagogy + Rajasthan-focused MCQ practice sets.',
-    ptet: 'PTET ke liye teaching aptitude, reasoning aur exam pattern based mock practice.',
-    reet: 'REET level-1/2 pattern aligned pedagogy aur subject-mix practice tests.',
-    ctet: 'CTET paper-wise practice with classroom pedagogy and child development topics.',
-    kvs: 'KVS PRT Tier-1 ke liye General Reasoning, Numeric Ability, Computer Literacy, GK, English aur Hindi mock tests.',
-    dsssb: 'DSSSB PRT (Assistant Teacher Primary) ke liye Section A (100 Qs) aur Section B Teaching Methodology (100 Qs) par aadharit mock tests.',
-    '2nd-grade': '2nd Grade teacher exam pattern ke saath high-yield revision mock tests.',
-    '3rd-grade': '3rd Grade recruitment prep ke liye easy-to-start progressive mocks.',
-    '1st-grade': '1st Grade lecturer level depth ke liye advanced mock-test sequence.',
-    pti: 'Rajasthan PTI 3rd Grade (RSMSSB) ke liye Paper-I (GK & Psychology, 200 Marks) aur Paper-II (Physical Education, 260 Marks) par aadharit mock test practice.',
-    'assistant-professor': 'RPSC Assistant Professor (College Education) Paper-III ke liye Rajasthan History, Culture, Geography, Polity, Economy aur Current Affairs par aadharit 100 Qs (50 Marks) mock practice.',
-    'ugc-net': 'UGC NET (JRF & Assistant Professor) ke liye Paper-1 Teaching/Research Aptitude aur Paper-2 subject-wise practice sets.'
-  };
-  const rajasthanExamHighlights = {
-    ras: 'RAS prelims-focused mock tests with GS coverage, reasoning, and exam-time strategy.',
-    'sub-inspector': 'Sub Inspector prep ke liye reasoning, law-order basics aur mixed-practice sets.',
-    'cet-12th': 'CET 12th level ke liye foundational aptitude + Rajasthan-specific mock practice.',
-    'cet-graduation': 'CET Graduation aspirants ke liye balanced aptitude, GK, and speed practice.',
-    vdo: 'VDO exam pattern aligned village administration + aptitude oriented mock tests.',
-    patwar: 'Patwar preparation ke liye Rajasthan GK, math, and practical objective practice.',
-    'jail-prahari': 'Jail Prahari recruitment style scoring mock tests for consistent practice flow.',
-    'lab-assistant': 'Lab Assistant exams ke liye topic-wise and full-length mixed mock tests.',
-    'woman-supervisor': 'Woman Supervisor role focused section-wise and full exam simulation mocks.',
-    librarian: 'Librarian recruitment pattern ke according objective practice and revision support.',
-    stenographer: 'Stenographer exam practice with aptitude and role-focused objective coverage.',
-    ldc: 'LDC exams ke liye speed, accuracy aur repeated practice-ready mock sets.',
-    constable: 'Constable recruitment ke liye level-based MCQ practice and timed test flow.'
-  };
-  const centralExamHighlights = {
-    'ssc-cgl': 'SSC CGL ke liye tier-wise aptitude, reasoning, English aur GK aligned practice mocks.',
-    'ssc-gd': 'SSC GD aspirants ke liye constable recruitment pattern based speed-focused mock tests.',
-    'delhi-police': 'Delhi Police exam-oriented practice with mixed-difficulty objective question sets.',
-    'ssc-chsl': 'SSC CHSL prep ke liye section-balanced mock tests and progressive revision practice.',
-    mts: 'MTS exams ke liye straightforward mock flow for accuracy and question selection speed.',
-    ntpc: 'NTPC recruitment focused mock tests with aptitude and logic-oriented practice coverage.',
-    'technician-grade-3': 'Technician Grade 3 candidates ke liye level-based exam simulation practice.',
-    'technician-grade-1': 'Technician Grade 1 preparation with structured mixed-topic mock questions.',
-    'crpf-constable': 'CRPF Constable prep ke liye role-specific objective and timed practice support.',
-    army: 'Army recruitment style practice tests with foundational aptitude and general awareness.',
-    nda: 'NDA-oriented mock practice for speed, precision, and exam confidence building.',
-    'airforce-x': 'Airforce X group pattern-focused objective mock tests for consistent preparation.',
-    'airforce-y': 'Airforce Y group exam practice with balanced and accessible question coverage.',
-    'airforce-x-y': 'Combined Airforce X & Y preparation path with broad mock test exposure.'
-  };
   const civilExamHighlights = {
     upsc: 'UPSC aspirants ke liye prelims-focused GS, CSAT and current-affairs aligned mock tests.',
     bpsc: 'BPSC preparation ke liye state + national topic mix ke saath structured mock practice.',
@@ -193,11 +148,11 @@
     if (categoryTitleEl) categoryTitleEl.textContent = category.title;
     const categoryIntroEl = document.getElementById('category-intro');
     if (categoryIntroEl) categoryIntroEl.textContent = category.slug === 'teaching-exams'
-      ? 'Teaching Exams ke liye exam-wise preparation hub. Apna exam select karo aur BSTC, PTET, REET, CTET, 3rd Grade, 2nd Grade, 1st Grade, KVS PRT, UGC NET aur other tracks par smart practice start karo.'
+      ? 'Teaching Exams ke liye exam-wise preparation hub. Apna exam select karo aur BSTC, PTET, REET Level 1, CTET Paper 1, 3rd Grade Level 1, 2nd Grade Paper 1, 1st Grade Paper 1, KVS PRT Tier 1, UGC NET Paper 1 aur other tracks par smart practice start karo.'
       : category.slug === 'rajasthan-govt-exams'
-        ? 'Rajasthan Govt Exams ke liye exam-wise preparation hub. RAS, Sub Inspector, CET 12th, CET Graduation, VDO, Patwar, Jail Prahari aur other tracks par structured practice start karo.'
+        ? 'Rajasthan Govt Exams ke liye exam-wise preparation hub. RAS Prelims, SI Paper 1 (General Hindi), CET 12th, CET Graduation, VDO, Patwari, Jail Prahari aur other tracks par structured practice start karo.'
         : category.slug === 'central-govt-exams'
-          ? 'Central Govt Exams ke liye exam-wise preparation hub. SSC CGL, SSC GD, Delhi Police, SSC CHSL, MTS aur other tracks par structured mock practice start karo.'
+          ? 'Central Govt Exams ke liye exam-wise preparation hub. SSC CGL Tier 1, SSC GD Constable, Delhi Police Constable, SSC CHSL Tier 1, MTS Session 1, RRB NTPC CBT 1 aur other exam tracks explore karo.'
           : category.slug === 'civil-services-exams'
             ? 'Civil Services Exams ke liye exam-wise preparation hub. UPSC, BPSC, UPPCS, EO & RO, NCERT aur other tracks par structured mock practice start karo.'
             : category.slug === 'nursing-exams'
@@ -233,14 +188,11 @@
 
         const examLink = toSitePath(exam.ctaLink);
 
-        const examDescription = categorySlug === 'teaching-exams'
-          ? (teachingExamHighlights[exam.slug] || exam.description)
-          : categorySlug === 'rajasthan-govt-exams'
-            ? (rajasthanExamHighlights[exam.slug] || exam.description)
-            : categorySlug === 'central-govt-exams'
-              ? (centralExamHighlights[exam.slug] || exam.description)
-              : categorySlug === 'civil-services-exams'
-                ? (civilExamHighlights[exam.slug] || exam.description)
+        const specificSection = data.renderCategoryExamSection(exam, idx, examLink);
+        if (specificSection) return specificSection;
+
+        const examDescription = categorySlug === 'civil-services-exams'
+              ? (civilExamHighlights[exam.slug] || exam.description)
                 : categorySlug === 'nursing-exams'
                   ? (nursingExamHighlights[exam.slug] || exam.description)
                   : categorySlug === 'other-state-govt-exams'

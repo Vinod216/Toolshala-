@@ -275,5 +275,77 @@ window.mockTestData = (() => {
           </article>`;
   }
 
-  return { exams, categories, numberedPapers, renderNumberedPaperCard, examHubSeo };
+  // Category-page copy reflects the papers actually provided in each exam hub.
+  // Keep the underlying exam IDs and routes unchanged.
+  const categoryProfiles = {
+    bstc: ['BSTC (Pre D.El.Ed)', 'Mental Ability, Rajasthan GK, Teaching Aptitude, Hindi and English.', 200, 600, 180],
+    ptet: ['PTET', 'Mental Ability, Teaching Attitude and Aptitude, General Awareness and Language Proficiency.', 200, 600, 180],
+    reet: ['REET Level 1', 'Child Development & Pedagogy, Languages I–II, Mathematics and Environmental Studies.', 150, 150, 150],
+    ctet: ['CTET Paper 1', 'Child Development & Pedagogy, Languages I–II, Mathematics and Environmental Studies for primary classes.', 150, 150, 150],
+    '3rd-grade': ['3rd Grade Level 1 (REET Mains)', 'Rajasthan GK, school subjects, pedagogy, educational psychology and information technology.', 150, 300, 150],
+    '2nd-grade': ['2nd Grade Paper 1 (RPSC Senior Teacher)', 'Rajasthan GK and current affairs, India and World GK, and educational psychology.', 100, 200, 120],
+    '1st-grade': ['1st Grade Paper 1 (RPSC School Lecturer)', 'History, mental ability, mathematics, Hindi/English, current affairs, science, polity, geography and educational management.', 75, 150, 90],
+    kvs: ['KVS PRT Tier 1', 'General Reasoning, Numeric Ability, Computer Literacy, GK and current affairs, English and Hindi.', 100, 300, 120],
+    dsssb: ['DSSSB PRT', 'Section A: general awareness, reasoning, arithmetic, Hindi and English; Section B: teaching methodology and pedagogy.', 200, 200, 120],
+    pti: ['PTI 3rd Grade Paper 1', 'Rajasthan, India and World GK, current affairs and educational psychology.', 100, 200, 120],
+    'assistant-professor': ['RPSC Assistant Professor Paper 3', 'General Studies of Rajasthan: history, art, culture, geography, polity, economy and current affairs.', 100, 50, 120],
+    'ugc-net': ['UGC NET Paper 1', 'Teaching and research aptitude, communication, reasoning, data interpretation, ICT, environment and higher education.', 50, 100, 60],
+    ras: ['RPSC RAS Prelims', 'Rajasthan and Indian history, culture, geography, polity, economy, science, reasoning and current affairs.', 150, 200, 180],
+    'sub-inspector': ['Rajasthan Police SI Paper 1 (General Hindi)', 'Hindi grammar: Sandhi, Samas, prefixes and suffixes, word and sentence correction, terminology and idioms.', 100, 200, 120],
+    constable: ['Rajasthan Police Constable', 'Reasoning, computer knowledge, general knowledge, science, current affairs, women and child rights, and Rajasthan GK.', 150, 150, 120],
+    'cet-12th': ['Rajasthan CET 12th Level', 'Rajasthan and India GK, science, public health, reasoning, mathematics, Hindi, English and computer knowledge.', 120, 240, 150],
+    'cet-graduation': ['Rajasthan CET Graduation Level', 'Rajasthan and India GK, science, reasoning, mathematics, Hindi, English and computer knowledge.', 150, 300, 180],
+    vdo: ['Rajasthan VDO (Gram Vikas Adhikari)', 'Hindi, English, mathematics, GK, geography, Rajasthan agriculture, economy, history, culture and computer knowledge.', 160, 200, 180],
+    patwar: ['Rajasthan Patwari', 'General science, India and Rajasthan GK, Hindi, English, reasoning, mathematics and computer knowledge.', 150, 300, 180],
+    'jail-prahari': ['Rajasthan Jail Prahari (Jail Warder)', 'Reasoning, general science, general studies, current affairs and Rajasthan GK.', 100, 400, 120],
+    'lab-assistant': ['Rajasthan Lab Assistant Paper 1', 'Rajasthan history, art, culture, geography, current affairs, India and World GK, and educational psychology.', 100, 200, 120],
+    'woman-supervisor': ['Rajasthan Woman Supervisor (Mahila Paryavekshak)', 'Hindi, English, maths, reasoning, Rajasthan GK, managerial qualities, nutrition, health, ICDS and child development.', 200, 200, 180],
+    librarian: ['Rajasthan Librarian Grade 3 Paper 1', 'Rajasthan history, culture, geography, current affairs, India and World GK, and educational psychology.', 100, 200, 120],
+    stenographer: ['Rajasthan Stenographer & PA Grade II Paper 1', 'Current affairs, Indian geography, everyday science and Rajasthan geography, agriculture, economy, history and culture.', 150, 100, 180],
+    ldc: ['Rajasthan LDC / Junior Assistant Paper 1', 'Rajasthan GK, current affairs, everyday science and mathematics.', 150, 100, 180],
+    'ssc-cgl': ['SSC CGL Tier 1', 'General Intelligence & Reasoning, General Awareness, Quantitative Aptitude and English Comprehension.', 100, 200, 60],
+    'ssc-gd': ['SSC GD Constable', 'General Intelligence & Reasoning, GK and General Awareness, Elementary Mathematics and language practice.', 80, 160, 60],
+    'delhi-police': ['SSC Delhi Police Constable (Executive)', 'General knowledge and current affairs, reasoning, numerical ability and computer fundamentals.', 100, 100, 90],
+    'ssc-chsl': ['SSC CHSL Tier 1', 'English Language, General Intelligence, Quantitative Aptitude and General Awareness.', 100, 200, 60],
+    mts: ['SSC MTS Session 1', 'Numerical and Mathematical Ability, Reasoning Ability and Problem Solving.', 40, 120, 45],
+    ntpc: ['RRB NTPC CBT 1', 'General Awareness (40 questions), Mathematics (30) and General Intelligence & Reasoning (30).', 100, 100, 90],
+    'technician-grade-3': ['RRB Technician Grade 3 CBT', 'General Science, Mathematics, General Intelligence & Reasoning, and General Awareness.', 100, 100, 90, 'planned'],
+    'technician-grade-1': ['RRB Technician Grade 1', 'Railway Technician Grade 1 recruitment preparation.'],
+    'crpf-constable': ['CRPF Constable', 'Central Reserve Police Force Constable recruitment preparation.'],
+    army: ['Indian Army Recruitment', 'Indian Army recruitment exam preparation.'],
+    nda: ['NDA Entrance Exam', 'National Defence Academy entrance exam preparation.'],
+    'airforce-x': ['Indian Air Force Group X', 'Indian Air Force technical group recruitment preparation.'],
+    'airforce-y': ['Indian Air Force Group Y', 'Indian Air Force non-technical group recruitment preparation.'],
+    'airforce-x-y': ['Indian Air Force Group X & Y', 'Combined Indian Air Force technical and non-technical group recruitment preparation.']
+  };
+  const topicPracticeExams = new Set(['bstc', 'ptet', 'reet']);
+
+  function renderCategoryExamSection(exam, index, href, { reveal = true } = {}) {
+    const profile = categoryProfiles[exam.slug];
+    if (!profile) return null;
+    const [name, topics, questions, marks, minutes, status] = profile;
+    const available = questions !== undefined && status !== 'planned';
+    const format = questions === undefined
+      ? 'Mock tests not yet published'
+      : `${status === 'planned' ? 'Planned format: ' : ''}${questions} questions • ${marks} marks • ${minutes} min`;
+    const hasTopicPractice = topicPracticeExams.has(exam.slug);
+    const title = escapeCardText(name);
+    const desc = escapeCardText(topics);
+    const url = escapeCardText(href);
+    const meta = escapeCardText(format);
+    const sectionIntro = available
+      ? `Practice ${title} with ${meta.toLowerCase()}. Review the subject coverage and choose a mock test.`
+      : `Explore the ${title} exam track. Mock tests are not yet published.`;
+    const practiceDescription = available
+      ? `Revise ${title} topics and practise the ${hasTopicPractice ? 'topic-wise and full-length sets' : 'timed full-length paper'} available in the exam hub.`
+      : `View the ${title} exam hub for preparation updates and future mock tests.`;
+    const practiceMeta = available
+      ? (hasTopicPractice ? 'Topic-wise practice + full-length mocks' : 'Timed full-length mocks • Answer review')
+      : 'Mock tests not yet published';
+    const revealClass = reveal ? ' reveal' : '';
+    const cta = available ? 'Practice Now' : 'View Exam';
+    return `<section class="mb-8" id="exam-${escapeCardText(exam.slug)}"><div class="section-head${revealClass}"><h3>${index + 1}. ${title}</h3><p>${sectionIntro}</p></div><div class="grid gap-5 lg:grid-cols-2"><article class="feature-card${revealClass} h-full"><p class="template-badge">${available ? escapeCardText(exam.difficulty || 'All levels') : 'Exam Track'}</p><h3 class="mt-3">${title}</h3><p>${desc}</p><p class="template-meta">${meta}</p><div class="template-actions mt-4"><a href="${url}" class="btn-primary" aria-label="Explore ${title}">Explore ${title}</a></div></article><article class="feature-card${revealClass} h-full"><p class="template-badge">${available ? 'Practice Sets' : 'Exam Overview'}</p><h3 class="mt-3">${title} ${available ? 'Practice Sets' : 'Exam Overview'}</h3><p>${practiceDescription}</p><p class="template-meta">${practiceMeta}</p><div class="template-actions mt-4"><a href="${url}" class="btn-primary" aria-label="${cta} for ${title}">${cta}</a></div></article></div></section>`;
+  }
+
+  return { exams, categories, numberedPapers, renderNumberedPaperCard, examHubSeo, renderCategoryExamSection };
 })();
