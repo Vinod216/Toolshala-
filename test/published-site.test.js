@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { build } from '../scripts/prepare-site.mjs';
+import { build, socialPreview } from '../scripts/prepare-site.mjs';
 
 test('published pages have one canonical and are reachable from home without JS', async t => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshala-public-'));
@@ -27,6 +27,22 @@ test('published pages have one canonical and are reachable from home without JS'
     }
   }
   assert.deepEqual([...urls].filter(url => !reached.has(url)), []);
+  const shareImage = origin + '/og-cover.jpg';
+  const previewImage = fs.readFileSync(path.join(output, 'og-cover.jpg'));
+  assert.equal(previewImage.readUInt16BE(0), 0xffd8, 'shared asset must be a JPEG');
+  assert.ok(previewImage.length < 300_000, 'keep the preview lightweight for social crawlers');
+  for (const url of urls) {
+    const head = read(new URL(url).pathname.slice(1) || 'index.html').split('</head>')[0];
+    for (const [key, value] of Object.entries({
+      'og:image': shareImage, 'og:image:type': 'image/jpeg', 'og:image:width': '1200',
+      'og:image:height': '630', 'twitter:image': shareImage, 'twitter:card': 'summary_large_image'
+    })) {
+      assert.deepEqual([...head.matchAll(new RegExp(`(?:name|property)="${key}"\\s+content="([^"]+)"`, 'g'))].map(m => m[1]), [value], `${url} ${key}`);
+    }
+    for (const key of ['og:title', 'og:description', 'twitter:title', 'twitter:description']) {
+      assert.equal([...head.matchAll(new RegExp(`(?:name|property)="${key}"\\s+content="([^"]+)"`, 'g'))].length, 1, `${url} ${key}`);
+    }
+  }
   const home = read('index.html');
   assert.doesNotMatch(home, /search_term_string/);
   assert.match(home, /id="home-faq"/);
@@ -205,4 +221,19 @@ test('every exam hub links its ten slots; only real papers appear in the sitemap
     const references = [...html.matchAll(new RegExp(`href="\\./${slug}-mock-test-(\\d+)\\.html"`, 'g'))].map(([, n]) => Number(n));
     assert.deepEqual([...new Set(references)].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], slug);
   }
+});
+
+
+test('social previews preserve exam metadata and custom images and are idempotent', () => {
+  const html = '<html><head><title>Exam &amp; test</title><meta name="description" content="Specific practice set" />' +
+    '<meta property="og:image" content="https://toolshala.in/custom.png" /><meta property="og:image:type" content="image/png" />' +
+    '</head><body>Unchanged questions</body></html>';
+  const result = socialPreview(html);
+  assert.match(result, /property="og:title" content="Exam &amp; test"/);
+  assert.match(result, /name="twitter:description" content="Specific practice set"/);
+  assert.match(result, /property="og:image" content="https:\/\/toolshala.in\/custom.png"/);
+  assert.match(result, /property="og:image:type" content="image\/png"/);
+  assert.match(result, /name="twitter:image" content="https:\/\/toolshala.in\/custom.png"/);
+  assert.match(result, /<body>Unchanged questions<\/body>/);
+  assert.equal(socialPreview(result), result);
 });
