@@ -14,7 +14,7 @@ const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname.slice(1) || 'index.html'));
 const { window } = vm.createContext({ window: {} });
 vm.runInNewContext(read('data/mock-test-categories.js'), { window });
-const { categories, exams, numberedPapers, renderNumberedPaperCard, examHubSeo } = window.mockTestData;
+const { categories, exams, numberedPapers, renderNumberedPaperCard, examHubSeo, renderCategoryExamSection } = window.mockTestData;
 
 function link(file, title) {
   if (!routes.has(file)) throw new Error(`Missing directory target: ${file}`);
@@ -58,7 +58,11 @@ function renderHub(html, file) {
   if (category) {
     html = fill(html, 'category-title', escape(category.title));
     html = fill(html, 'category-intro', escape(category.description));
-    const links = category.exams.map(key => link(exams[key].ctaLink.slice(1), exams[key].title));
+    const links = category.exams.map((key, idx) => {
+      const exam = exams[key];
+      const fallback = link(exam.ctaLink.slice(1), exam.title);
+      return renderCategoryExamSection(exam, idx, exam.ctaLink, { reveal: false }) ?? fallback;
+    });
     return fill(html, 'category-exam-sections', links.join('\n'));
   }
   const match = html.match(/<body [^>]*data-(mock|rajasthan)-exam="([^"]+)"/);

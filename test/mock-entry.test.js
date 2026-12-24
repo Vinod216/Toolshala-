@@ -159,3 +159,55 @@ test('branch-based GitHub Pages renders ten future links on a generated exam hub
 
   assert.match(cards, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl-mock-test-10\.html"/);
 });
+
+test('three category pages use exam-specific paper scopes and verified formats', () => {
+  const examples = {
+    'teaching-exams': [
+      ['reet', 'REET Level 1', '150 questions • 150 marks • 150 min'],
+      ['ctet', 'CTET Paper 1', '150 questions • 150 marks • 150 min'],
+      ['3rd-grade', '3rd Grade Level 1', '150 questions • 300 marks • 150 min'],
+      ['2nd-grade', '2nd Grade Paper 1', '100 questions • 200 marks • 120 min'],
+      ['assistant-professor', 'RPSC Assistant Professor Paper 3', '100 questions • 50 marks • 120 min'],
+      ['ugc-net', 'UGC NET Paper 1', '50 questions • 100 marks • 60 min']
+    ],
+    'rajasthan-govt-exams': [
+      ['ras', 'RPSC RAS Prelims', '150 questions • 200 marks • 180 min'],
+      ['sub-inspector', 'Rajasthan Police SI Paper 1 (General Hindi)', '100 questions • 200 marks • 120 min'],
+      ['jail-prahari', 'Rajasthan Jail Prahari', '100 questions • 400 marks • 120 min'],
+      ['ldc', 'Rajasthan LDC / Junior Assistant Paper 1', '150 questions • 100 marks • 180 min']
+    ],
+    'central-govt-exams': [
+      ['ssc-cgl', 'SSC CGL Tier 1', '100 questions • 200 marks • 60 min'],
+      ['ssc-gd', 'SSC GD Constable', '80 questions • 160 marks • 60 min'],
+      ['mts', 'SSC MTS Session 1', '40 questions • 120 marks • 45 min'],
+      ['ntpc', 'RRB NTPC CBT 1', '100 questions • 100 marks • 90 min'],
+      ['technician-grade-3', 'RRB Technician Grade 3 CBT', 'Planned format: 100 questions • 100 marks • 90 min'],
+      ['nda', 'NDA Entrance Exam', 'Mock tests not yet published']
+    ]
+  };
+  for (const [slug, rows] of Object.entries(examples)) {
+    const sections = {};
+    const document = {
+      body: { getAttribute: key => key === 'data-mock-category' ? slug : null },
+      getElementById: id => id === 'category-exam-sections' ? sections : undefined
+    };
+    const context = vm.createContext({ window: { location: { search: '' } }, document, URLSearchParams, URL });
+    vm.runInContext(read('data/mock-test-categories.js'), context);
+    vm.runInContext(read('mock-test-data-renderer.js'), context);
+    const { categories, exams, renderCategoryExamSection } = context.window.mockTestData;
+    const category = categories.find(cat => cat.slug === slug);
+    for (const [index, key] of category.exams.entries()) {
+      const exam = exams[key];
+      const expected = renderCategoryExamSection(exam, index, exam.ctaLink);
+      assert.ok(expected && sections.innerHTML.includes(expected), key);
+      assert.equal([...expected.matchAll(/href="([^"]+)"/g)].length, 2);
+      for (const match of expected.matchAll(/href="([^"]+)"/g)) assert.equal(match[1], exam.ctaLink);
+      assert.ok(!expected.includes('Topic-wise + full-length • Exam-focused preparation'));
+    }
+    for (const [key, title, format] of rows) {
+      const card = renderCategoryExamSection(exams[key], category.exams.indexOf(key), exams[key].ctaLink);
+      assert.ok(card.includes(title), key);
+      assert.ok(card.includes(format), key);
+    }
+  }
+});
