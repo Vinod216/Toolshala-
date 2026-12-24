@@ -200,6 +200,51 @@ function writePagesExamForwards(output) {
   }
 }
 
+// Social crawlers read static head markup; they may not render JavaScript or SVG.
+// Use one branded JPEG for the shared image without changing page-specific SEO.
+export function socialPreview(html) {
+  return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head => {
+    const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'is'))?.[2];
+    const key = tag => (attr(tag, 'property') || attr(tag, 'name') || '').toLowerCase();
+    const tags = () => [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
+    const get = name => attr(tags().find(tag => key(tag) === name) || '', 'content');
+    const image = origin + '/og-cover.jpg';
+    const alt = 'ToolShala — free mock tests, AI and study tools, and career guides';
+    const set = (name, value, replace = false) => {
+      const tag = tags().find(tag => key(tag) === name);
+      if (tag && !replace) return;
+      const markup = `<meta ${name.startsWith('og:') ? 'property' : 'name'}="${name}" content="${value}" />`;
+      head = tag ? head.replace(tag, () => markup) : head.replace('</head>', () => `  ${markup}\n  </head>`);
+    };
+    const title = head.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim().replaceAll('"', '&quot;');
+    if (title) set('og:title', title);
+    const description = get('og:description') || get('description') || (title && `Explore ${title} on ToolShala.`);
+    if (description) set('og:description', description.replaceAll('"', '&quot;'));
+    const canonical = head.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
+    if (canonical) set('og:url', canonical);
+    set('og:type', 'website');
+    set('og:site_name', 'ToolShala');
+    const oldImage = get('og:image');
+    const shared = !oldImage || oldImage === origin + '/og-cover.svg' || oldImage === image;
+    if (shared) {
+      set('og:image', image, true);
+      set('og:image:type', 'image/jpeg', true);
+      set('og:image:width', '1200', true);
+      set('og:image:height', '630', true);
+      set('og:image:alt', alt, true);
+    }
+    const twitterImage = get('twitter:image');
+    if (!twitterImage || twitterImage === origin + '/og-cover.svg' || twitterImage === image) {
+      set('twitter:image', shared ? image : oldImage, true);
+      if (shared) set('twitter:image:alt', alt, true);
+    }
+    set('twitter:card', 'summary_large_image', true);
+    if (get('og:title')) set('twitter:title', get('og:title').replaceAll('"', '&quot;'));
+    if (get('og:description')) set('twitter:description', get('og:description').replaceAll('"', '&quot;'));
+    return head;
+  });
+}
+
 // Static markup must stay within a GitHub Pages project path. Use portable
 // relative URLs rather than guessing the repository name. Never alter inline
 // scripts, production canonicals, protocol-relative URLs, or Netlify APIs.
@@ -253,7 +298,16 @@ export function build(output, { pages = false } = {}) {
       html = html.replace('<article class="feature-card"><h3>Loading guide topics...</h3></article>', () => directory(guides.slice(0, 6)));
       html = html.replace('<article class="item-card"><h3>Loading guides...</h3></article>', () => directory(guides.slice(6)));
     }
+    html = socialPreview(html);
     save(file, pages ? portablePageLinks(html, file) : html);
+  }
+  // Newly added mock papers can exist before they are included in the sitemap.
+  // Give them the same preview without changing indexing or canonical policy.
+  for (const file of fs.readdirSync(output, { recursive: true })) {
+    const relative = file.split(path.sep).join('/');
+    if (routes.has(relative) || !/^mock-test\/.+-mock-test-\d+\.html$/i.test(relative)) continue;
+    const html = fs.readFileSync(path.join(output, file), 'utf8');
+    if (/<title>[^<]+<\/title>/i.test(html)) save(file, socialPreview(html));
   }
   if (pages) {
     for (const shell of ['404.html', 'guide.html', 'tool.html', 'mock-test/exam.html']) {
