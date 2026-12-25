@@ -79,7 +79,10 @@
     .replace(/\t(?=(?:imes|ext|heta|au|riangle|herefore|anh?|o\b))/g, '\\t')
     .replace(/\f(?=(?:rac|orall))/g, '\\f')
     .replace(/\u0008(?=(?:eta|inom|ar\b|egin|ullet|oldsymbol))/g, '\\b')
-    .replace(/\r(?!\n)(?=(?:ightarrow|ight|angle|ho\b))/g, '\\r');
+    .replace(/\r(?!\n)(?=(?:ightarrow|ight|angle|ho\b))/g, '\\r')
+    .replace(/([A-Za-z0-9])\u20d7/g, '\\vec{$1}')
+    .replace(/([A-Za-z0-9])\u0302/g, '\\hat{$1}')
+    .replace(/([A-Za-z0-9])\u0304/g, '\\bar{$1}');
 
   const renderMath = (value = '') => {
     const source = recoverControlEscapes(value)
@@ -215,10 +218,29 @@
           continue;
         }
       }
-      if (source.startsWith('\\overline', index)) {
-        const arg = readArgument(source, index + 9);
+      if (/^\\(?:overline|bar)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:overline|bar)/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
         if (arg) {
           html += `<span style="text-decoration:overline">${renderMath(arg.content)}</span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:overrightarrow|vec)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:overrightarrow|vec)/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += `<span class="math-vec" style="position:relative;display:inline-block;padding-top:0.22em;"><span aria-hidden="true" style="position:absolute;left:50%;top:-0.28em;transform:translateX(-50%);font-size:0.68em;line-height:1;pointer-events:none;">→</span>${renderMath(arg.content)}</span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:widehat|hat)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:widehat|hat)/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += `<span class="math-hat" style="position:relative;display:inline-block;padding-top:0.18em;"><span aria-hidden="true" style="position:absolute;left:50%;top:-0.26em;transform:translateX(-50%);font-size:0.72em;line-height:1;pointer-events:none;">^</span>${renderMath(arg.content)}</span>`;
           index = arg.end;
           continue;
         }
@@ -265,14 +287,6 @@
     }
     return html;
   };
-
-  const renderClozeBlank = (label) => (
-    `<span class="cloze-blank" style="display:inline-block;min-width:52px;text-align:center;border-bottom:1.5px solid currentColor;padding:0 6px;margin:0 3px;line-height:1.25;font-weight:600;color:inherit;">(${label})</span>`
-  );
-
-  const renderPlainBlank = () => (
-    '<span class="cloze-blank" style="display:inline-block;min-width:48px;border-bottom:1.5px solid currentColor;margin:0 3px;vertical-align:baseline;">&nbsp;</span>'
-  );
 
   const renderMathInText = (value = '') => {
     const mathPlaceholders = [];
@@ -336,10 +350,8 @@
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
       .replace(/(^|\n)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
       .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-      .replace(/_{2,}\s*\(\s*([0-9A-Za-z]+)\s*\)\s*_{2,}/g, (_, label) => pushBlank(renderClozeBlank(label)))
-      .replace(/_{2,}\s*\(\s*([0-9A-Za-z]+)\s*\)/g, (_, label) => pushBlank(renderClozeBlank(label)))
-      .replace(/\(\s*([0-9A-Za-z]+)\s*\)\s*_{2,}/g, (_, label) => pushBlank(renderClozeBlank(label)))
-      .replace(/_{3,}/g, () => pushBlank(renderPlainBlank()))
+      .replace(/_{2,}\s*\(\s*([0-9A-Za-z]+)\s*\)\s*_{2,}/g, (_, label) => pushBlank(`<span style="display:inline-block;border-bottom:2px solid #475569;padding:0 8px;margin:0 2px;font-weight:700;color:#4f46e5;">(${label})</span>`))
+      .replace(/_{3,}/g, () => pushBlank('<span style="display:inline-block;min-width:48px;border-bottom:2px solid #475569;margin:0 3px;vertical-align:baseline;">&nbsp;</span>'))
       .replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[\s(>'"&#;])__(?!\s)([^_\n]+?)(?<!\s)__(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<strong>$2</strong>')
       .replace(/(^|[\s(>'"&#;])\*(?!\s)([^*\n]+?)(?<!\s)\*(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<em>$2</em>')
@@ -352,7 +364,6 @@
     render: renderMathInText,
     renderMath
   };
-
   // Standalone mock papers use the shared footer without the site header logic.
   const runnerScript = document.currentScript?.src;
   if (runnerScript && /-mock-test-\d+(?:\.html)?\/?$/i.test(window.location.pathname)) {
