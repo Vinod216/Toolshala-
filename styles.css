@@ -2571,17 +2571,71 @@ footer a:active {
   color: var(--brand-deep);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-  will-change: transform, opacity;
+.category-support {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.category-support-grid {
+  display: grid;
+  gap: 1rem;
 }
+
+.category-support h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  line-height: 1.3;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.category-support-steps {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.category-support-steps li + li {
+  margin-top: 0.45rem;
+}
+
+.category-link-grid {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.category-link-card {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.category-link-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.category-link-count {
+  color: var(--brand-deep);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .category-support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Page content is visible at first paint; no scroll-triggered reveal is required. */
 
 .filter-btn {
   display: inline-flex;
@@ -4164,7 +4218,6 @@ select:focus-visible {
     scroll-behavior: auto;
   }
 
-  .reveal,
   .hero-bg::before,
   .hero-bg::after,
   .page-hero::before,
