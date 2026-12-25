@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16x16.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32x32.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="/favicon-48x48.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>UPSC NDA Paper 1 (Mathematics) Mock Test 1 | 120 Questions, 300 Marks | ToolShala</title>
+    <meta name="description" content="Attempt UPSC NDA & NA Paper 1 (Mathematics) Mock Test 1 with 120 hard syllabus-based questions (300 marks, 150 min, -0.83 negative marking) covering Algebra, Matrices, Trigonometry, 2D & 3D Geometry, Calculus, Vectors, Statistics and Probability with timer, pause/resume, answer key and detailed explanations." />
+    <link rel="canonical" href="https://toolshala.in/mock-test/central-govt-exams/nda-mock-test-1.html" />
+    <meta property="og:title" content="UPSC NDA Paper 1 (Mathematics) Mock Test 1 | ToolShala" />
+    <meta property="og:description" content="Attempt UPSC NDA Paper 1 (Mathematics) Mock Test 1 with 120 hard assertion-reason, matching, order-based, statement-code and conceptual MCQs (300 marks, -0.83 negative marking) and 150-minute timer on ToolShala." />
+    <meta property="og:url" content="https://toolshala.in/mock-test/central-govt-exams/nda-mock-test-1.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="UPSC NDA Paper 1 (Mathematics) Mock Test 1 | ToolShala" />
+    <meta name="twitter:description" content="Hard syllabus-based UPSC NDA Paper 1 (Mathematics) Mock Test 1 (120 Qs, 300 Marks, 150 Min, -0.83 Negative Marking) with timer, pause/resume and detailed explanations." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./question-content-renderer.js"></script>
+    <link rel="stylesheet" href="../../styles.css" />
+    <style>
+      .question-card { border: 1px solid rgb(226 232 240); border-radius: 1rem; padding: 1rem; background: #fff; }
+      .question-title { font-weight: 700; font-size: 1.08rem; line-height: 1.7; color: rgb(15 23 42); word-break: break-word; white-space: normal; }
+      .question-structured { display: grid; gap: .75rem; font-size: 1.08rem; line-height: 1.75; word-break: break-word; }
+      .question-block { border: 1px solid rgb(226 232 240); border-radius: .75rem; padding: .75rem; background: rgb(248 250 252); }
+      .question-block-title { display: block; font-weight: 700; margin-bottom: .4rem; }
+      .question-lines { margin: 0; padding-left: 1.1rem; }
+      .question-lines li { margin: .2rem 0; }
+      .section-chip { display: inline-flex; align-items: center; border-radius: 9999px; background: rgb(224 231 255); color: rgb(55 48 163); padding: .35rem .75rem; font-size: .75rem; font-weight: 700; letter-spacing: .01em; }
+      .option-item { display:block; border:1px solid rgb(203 213 225); border-radius:.85rem; padding:.85rem .95rem; font-size:1.08rem; line-height:1.65; background:#fff; }
+      .option-item.selected { border-color: rgb(99 102 241); background: rgb(238 242 255); }
+      .option-item .option-code { font-weight:700; color: rgb(51 65 85); }
+      .result-block { border:1px solid rgb(226 232 240); border-radius:.9rem; padding:1rem; background:#fff; }
+      .summary-card { border:1px solid rgb(226 232 240); border-radius:.9rem; padding:1rem; background:#fff; transition:all .2s ease; text-align:left; width:100%; }
+      .summary-card.is-clickable { cursor:pointer; }
+      .summary-card.is-clickable:hover { border-color: rgb(148 163 184); }
+      .summary-card.active { border-color: rgb(79 70 229); background: rgb(238 242 255); }
+      .review-card { border:1px solid rgb(226 232 240); border-radius:1rem; padding:1rem; font-size:1.08rem; background:#fff; }
+      .status-badge { display:inline-flex; padding:.2rem .6rem; border-radius:9999px; font-size:.75rem; font-weight:700; }
+      .status-correct { background:rgb(220 252 231); color:rgb(22 101 52); }
+      .status-wrong { background:rgb(254 226 226); color:rgb(153 27 27); }
+      .status-attempted { background:rgb(254 243 199); color:rgb(146 64 14); }
+      .answer-pill { display:inline-block; margin-right:.4rem; margin-top:.3rem; padding:.2rem .55rem; border-radius:.5rem; font-size:.82rem; border:1px solid rgb(203 213 225); }
+      .answer-pill.user-wrong { border-color:rgb(239 68 68); background:rgb(254 226 226); color:rgb(153 27 27); }
+      .answer-pill.correct { border-color:rgb(34 197 94); background:rgb(220 252 231); color:rgb(22 101 52); }
+      .answer-pill.skipped { border-color:rgb(245 158 11); background:rgb(254 243 199); color:rgb(146 64 14); }
+      .empty-review { border:1px dashed rgb(203 213 225); border-radius:.9rem; padding:1rem; color:rgb(71 85 105); background:rgb(248 250 252); }
+      .matching-grid { display:grid; gap:.75rem; margin-top:.75rem; }
+      .matching-list { border:1px solid rgb(226 232 240); border-radius:.75rem; padding:.75rem; font-size:1.08rem; background:rgb(248 250 252); }
+      .matching-options-label { margin:.75rem 0 .35rem; font-weight:700; font-size:1.08rem; color:rgb(51 65 85); }
+      .matching-list-content { display:block; }
+      .matching-item { margin:.2rem 0; line-height:1.75; }
+      .matching-code { margin-top:.75rem; border:1px solid rgb(226 232 240); border-radius:.75rem; padding:.75rem; background:#fff; }
+      .math-inline { white-space:nowrap; }
+      .math-fraction { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; line-height:1.1; margin:0 .08rem; }
+      .math-fraction .math-num { border-bottom:1px solid currentColor; padding:0 .16rem .05rem; }
+      .math-fraction .math-den { padding:.05rem .16rem 0; }
+      .math-root { display:inline-flex; align-items:flex-start; vertical-align:middle; white-space:nowrap; margin:0 .08rem; }
+      .math-radical { font-size:1.12em; line-height:1; padding-right:.02rem; }
+      .math-radicand { border-top:1px solid currentColor; padding:.02rem .08rem 0 .08rem; line-height:1.25; }
+      .math-overline { text-decoration: overline; text-decoration-thickness: 1px; }
+      .math-display { display:block; overflow-x:auto; margin:.45rem 0; padding:.4rem .55rem; border-radius:.55rem; background:rgb(248 250 252); white-space:nowrap; }
+      .math-array { display:inline-table; border-collapse:collapse; vertical-align:middle; margin:.1rem .2rem; }
+      .math-array-row { display:table-row; }
+      .math-array-cell { display:table-cell; padding:.08rem .35rem; text-align:center; }
+      .math-array-row.math-hline .math-array-cell { border-top:1px solid currentColor; }
+      #test-intro { display:block; visibility:visible; opacity:1; position:relative; z-index:1; }
+      #main-content > .section-wrap { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+      #intro-area.section-wrap { padding-top: clamp(1rem, 3vw, 1.75rem); }
+      #result-area.section-wrap { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+      @media (min-width: 640px) { .matching-grid { grid-template-columns: 1fr 1fr; } }
+      #test-area .question-card, #test-area #question-text, #test-area #question-text :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #matching-block, #test-area #matching-block :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #options .option-item, #test-area #options .option-item :not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #test-area #options .matching-options-label, #result-area .review-card, #result-area .review-card :not(.status-badge):not(sup):not(sub):not(.math-radical):not(.math-num):not(.math-den), #result-area .answer-pill { font-size: 1.08rem !important; line-height: 1.7 !important; }
+    </style>
+  </head>
+  <body class="bg-white text-slate-800">
+    <header class="top-nav sticky top-0 z-50"><nav class="nav-shell" aria-label="Main navigation"><a href="../../index.html" class="brand-logo" aria-label="ToolShala home"><span class="brand-mark">ToolShala</span><span class="brand-dot" aria-hidden="true"></span></a><div class="hidden items-center gap-2 md:flex"><a class="nav-link" href="../../index.html">Home</a><a class="nav-link nav-active" href="../../mock-test.html">Mock Test</a><a class="nav-link" href="../../about.html">About</a><a class="nav-link" href="../../contact.html">Contact</a></div></nav></header>
+    <main id="main-content">
+      <section class="page-hero border-b border-slate-200">
+        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">UPSC NDA & NA (Paper 1 — Mathematics) — Official Syllabus</p>
+          <h1 class="text-4xl font-extrabold tracking-tight md:text-5xl">UPSC NDA Paper 1 (Mathematics) Mock Test 1</h1>
+          <p class="mt-4 max-w-3xl text-slate-600">UPSC NDA Paper 1 (Mathematics) Mock Test 1 संघ लोक सेवा आयोग (UPSC) के आधिकारिक NDA &amp; NA गणित सिलेबस (120 प्रश्न, 300 अंक, 150 मिनट, 1/3 नकारात्मक अंकन) के अनुसार Hard Level में तैयार किया गया है — जिसमें Assertion-Reason, कूट वाले, मिलान वाले, क्रम व्यवस्थीकरण और उच्च स्तरीय गणितीय प्रश्न विस्तृत व्याख्या सहित शामिल हैं।</p>
+          <div class="mt-6 flex flex-wrap gap-3"><a href="./nda.html" class="btn-secondary">Back to NDA Mock Tests</a><a href="#intro-area" class="btn-primary">Read Instructions</a></div>
+          <div class="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-2 lg:grid-cols-4">
+            <p class="feature-card !m-0 !p-4"><strong>Total Questions:</strong> 100</p><p class="feature-card !m-0 !p-4"><strong>Total Marks:</strong> 100</p><p class="feature-card !m-0 !p-4"><strong>Duration:</strong> 120 मिनट</p><p class="feature-card !m-0 !p-4"><strong>Type:</strong> UPSC NDA & NA (Paper 1 — Mathematics) CBT (Online)</p>
+          </div>
+        </div>
+      </section>
+      <section class="section-wrap" id="intro-area">
+        <article id="test-intro" class="feature-card reveal visible">
+          <h2 class="text-2xl font-bold">निर्देश / Instructions</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-700">
+            <li><strong>Test Start</strong> पर क्लिक करते ही timer शुरू होगा और आप प्रश्न हल कर पाएंगे।</li>
+            <li>Navigation के लिए <strong>Previous / Next</strong> इस्तेमाल करें और question palette से सीधे किसी भी प्रश्न पर जाएँ।</li>
+            <li>हर प्रश्न का केवल एक सही विकल्प है। Scoring: कुल 120 प्रश्न = 300 अंक (प्रत्येक सही उत्तर पर +2.50 अंक), प्रत्येक गलत उत्तर पर 1/3 (-0.83) नकारात्मक अंकन (Negative Marking) है, और unattempted पर 0 marks।</li>
+            <li><strong>Submit Test</strong> करने पर score, section summary, answer key और विस्तृत explanations दिखेंगे।</li>
+          </ul>
+          <div class="template-actions mt-6 flex flex-wrap gap-2">
+            <button id="start-test" class="btn-primary" type="button">Start Test</button>
+            <p id="timer" class="btn-secondary !cursor-default">Time Left: 02:30:00</p>
+          </div>
+        </article>
+        <noscript><p class="mt-3 text-sm text-slate-600">JavaScript is disabled. Instructions, Start Test button, and timer are shown as static content.</p></noscript>
+      </section>
+      <section class="section-wrap hidden" id="test-area"><article class="feature-card reveal"><div class="flex flex-wrap items-center justify-between gap-3"><h2 id="question-meta" class="text-xl font-bold"></h2><p id="section-tag" class="section-chip"></p></div><div class="question-card mt-4"><p id="question-text" class="question-title"></p><div id="matching-block"></div></div><div id="options" class="mt-5 grid gap-3 sm:gap-4"></div><div class="template-actions mt-6 flex flex-wrap gap-2"><button id="prev-btn" class="btn-secondary" type="button">Previous</button><button id="next-btn" class="btn-primary" type="button">Next</button><button id="pause-mock" class="btn-secondary" type="button">Pause</button><button id="mark-mock-question" class="btn-secondary" type="button" aria-pressed="false">Mark for Review</button><button id="submit-btn" class="btn-secondary" type="button">Submit Test</button><p id="mock-pause-status" class="w-full text-sm text-slate-600 empty:hidden" role="status"></p></div></article><article class="feature-card reveal mt-6"><h3 class="text-xl font-bold">Question Palette</h3><p id="mock-review-count" class="mt-2 text-sm text-slate-600" aria-live="polite">• Marked for review: 0</p><div id="palette" class="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-12"></div></article></section>
+      
+    <dialog id="mock-submit-dialog" class="feature-card m-auto w-11/12 max-w-md hover:transform-none backdrop:bg-slate-900/50"
+            aria-labelledby="mock-submit-title" aria-describedby="mock-submit-summary">
+      <h2 id="mock-submit-title" class="text-xl font-bold">Submit Test?</h2>
+      <p id="mock-submit-summary" class="mt-3"></p>
+      <div class="template-actions mt-5 flex flex-wrap gap-2">
+        <button id="mock-submit-cancel" class="btn-secondary" type="button" autofocus>Continue Test</button>
+        <button id="mock-submit-confirm" class="btn-primary" type="button">Confirm Submit</button>
+      </div>
+    </dialog>
+    <section class="section-wrap hidden" id="result-area"><article class="feature-card reveal"><h2 class="text-2xl font-bold">Result Summary</h2><div id="result-summary" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div><div id="section-summary" class="mt-5 grid gap-3 md:grid-cols-2"></div></article><article class="feature-card reveal mt-6" id="review-panel"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold">Filtered Review</h2><p id="review-meta" class="text-sm text-slate-600"></p></div><div id="review-list" class="mt-4 space-y-4"></div></article><article class="feature-card reveal mt-6"><h2 class="text-2xl font-bold">Answer Key</h2><div id="answer-key" class="mt-4 space-y-4"></div></article></section>
+      <section class="section-wrap">
+        <div class="section-head reveal"><h2>Syllabus-based practice overview</h2><p>UPSC NDA Paper 1 (Mathematics) Mock Test 1 को आधिकारिक 8 इकाइयों (Algebra: 25, Matrices &amp; Determinants: 10, Trigonometry: 20, 2D &amp; 3D Geometry: 15, Differential Calculus: 15, Integral Calculus &amp; DE: 12, Vector Algebra: 8, Statistics &amp; Probability: 15) के अनुसार तैयार किया गया है।</p></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 1 • 25 Qs</p><h3 class="mt-3">Algebra (बीजगणित)</h3><p>समुच्चय, संबंध-फलन, सम्मिश्र संख्याएँ, द्विघात समीकरण, श्रेढ़ियाँ, क्रमचय-संचय, द्विपद प्रमेय, लघुगणक व बाइनरी संख्याएँ।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 2 • 10 Qs</p><h3 class="mt-3">Matrices &amp; Determinants</h3><p>आव्यूह के प्रकार, सारणिक गुणधर्म, सहखंडज, व्युत्क्रम आव्यूह और रैखिक समीकरण निकाय।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 3 • 20 Qs</p><h3 class="mt-3">Trigonometry (त्रिकोणमिति)</h3><p>त्रिकोणमितीय सर्वसमिकाएँ, समीकरण, प्रतिलोम त्रिकोणमितीय फलन, त्रिभुज के गुणधर्म और ऊँचाई-दूरी।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 4 • 15 Qs</p><h3 class="mt-3">2D &amp; 3D Geometry</h3><p>सरल रेखा, वृत्त, परवलय, दीर्घवृत्त, अतिपरवलय, दिक-कोज्याएँ, 3D रेखा, समतल और गोला।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 5 • 15 Qs</p><h3 class="mt-3">Differential Calculus</h3><p>सीमा, सांतत्य, अवकलनीयता, उच्च कोटि अवकलज, स्पर्श-अभिलंब, वर्धमान-ह्रासमान और उच्चिष्ठ-निम्निष्ठ।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 6 • 12 Qs</p><h3 class="mt-3">Integral Calculus &amp; DE</h3><p>अनिश्चित व निश्चित समाकलन, वक्रों से परिबद्ध क्षेत्रफल, अवकल समीकरण की कोटि-घात और हल।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 7 • 8 Qs</p><h3 class="mt-3">Vector Algebra</h3><p>अदिश व सदिश गुणनफल, प्रक्षेप, त्रिभुज/समांतर चतुर्भुज क्षेत्रफल, समतलीयता और बल द्वारा कार्य।</p></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Unit 8 • 15 Qs</p><h3 class="mt-3">Statistics &amp; Probability</h3><p>माध्य, प्रसरण, मानक विचलन, सहसंबंध-समाश्रयण, सप्रतिबंध प्रायिकता, बेज़ प्रमेय और द्विपद बंटन।</p></article>
+        </div>
+      </section>
+      <section class="section-wrap border-t border-slate-200">
+        <div class="section-head reveal"><h2>Important Resources</h2><p>Syllabus guide और practice flow को साथ में उपयोग करें for focused preparation.</p></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <article class="feature-card reveal h-full"><p class="template-badge">Syllabus Guide</p><h3 class="mt-3">UPSC NDA Paper 1 Syllabus Guide</h3><p>UPSC NDA Paper 1 Mathematics (120 Qs, 300 Marks, 150 Min, -0.83 Negative Marking) के सभी आठों खंडों का त्वरित रिवीजन करें।</p><div class="template-actions mt-4"><a href="./nda-syllabus.html" class="btn-primary">View Syllabus</a></div></article>
+          <article class="feature-card reveal h-full"><p class="template-badge">Practice Set</p><h3 class="mt-3">UPSC NDA Paper 1 Mock Test 1 Practice</h3><p>ऊपर दिए गए Start Test बटन से ऑनलाइन टेस्ट शुरू करें और सबमिट करने के बाद विस्तृत व्याख्या देखें।</p><div class="template-actions mt-4"><a href="#intro-area" class="btn-primary">Start Mock Test 1</a></div></article>
+        </div>
+      </section>
+      <section class="section-wrap" id="mock-test-listing"><div class="section-head reveal"><h2>More Mock Tests</h2><p>UPSC NDA & NA (Paper 1 — Mathematics) की तैयारी जारी रखने के लिए सिलेबस या प्रैक्टिस हब देखें।</p></div><div class="card-grid"><article class="feature-card reveal h-full"><p class="template-badge">Syllabus</p><h3 class="mt-3">UPSC NDA & NA (Paper 1 — Mathematics) Official Syllabus</h3><p>UPSC NDA Paper 1 GD (50 Qs, 100 Marks, 60 Min) के चारों विषयों का विस्तृत सिलेबस।</p><p class="template-meta">50 Questions • 60 Minutes • Hard</p><div class="template-actions mt-4"><a href="./nda-syllabus.html" class="btn-primary">View Syllabus</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">More Practice</p><h3 class="mt-3">UPSC NDA Paper 1 Practice Hub</h3><p>All mock test cards and future practice sets UPSC NDA & NA (Paper 1 — Mathematics) hub पर उपलब्ध रहेंगे।</p><p class="template-meta">Safe internal route • No broken links</p><div class="template-actions mt-4"><a href="./nda.html#nda-mocks" class="btn-secondary">Back to Hub</a></div></article></div></section>
+    </main>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "UPSC NDA Paper 1 (Mathematics) Mock Test 1 | ToolShala", "description": "Attempt UPSC NDA Paper 1 (Mathematics) Mock Test 1 with 120 hard syllabus-based questions (300 marks, 150 min, -0.83 negative marking) with timer, pause/resume and detailed explanations.", "url": "https://toolshala.in/mock-test/central-govt-exams/nda-mock-test-1.html", "inLanguage": "hi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolshala.in/"}, {"@type": "ListItem", "position": 2, "name": "Mock Tests", "item": "https://toolshala.in/mock-test/"}, {"@type": "ListItem", "position": 3, "name": "UPSC NDA Mock Tests", "item": "https://toolshala.in/mock-test/central-govt-exams/nda.html"}, {"@type": "ListItem", "position": 4, "name": "NDA Paper 1 Mock Test 1", "item": "https://toolshala.in/mock-test/central-govt-exams/nda-mock-test-1.html"}]}]}</script>
+    <script>
+      const testConfig = {"paperTitle": "UPSC NDA Paper 1 (Mathematics) Mock Test 1", "examName": "UPSC NDA & NA (Paper 1 — Mathematics)", "totalQuestions": 120, "totalMarks": 300, "marksPerQuestion": 2.5, "negativeMarksPerWrong": 0.83, "durationMinutes": 150, "negativeMarking": "1/4th mark deducted per wrong answer (-0.50)", "sections": [{"section": "1. Algebra (बीजगणित)", "questions": [{"id": 1, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 1. समुच्चय $A = \\{1, 2, 3, 4\\}$ पर परिभाषित संबंध $R = \\{(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (2, 3), (3, 2)\\}$ के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. $R$ स्वतुल्य (Reflexive) है।\n2. $R$ सममित (Symmetric) है।\n3. $R$ संक्रामक (Transitive) है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["केवल 1 और 3", "केवल 2 और 3", "1, 2 और 3", "केवल 1 और 2"], "answer": "D", "explanation": "चूँकि $(1,1), (2,2), (3,3), (4,4) ∈ R$, अतः $R$ **स्वतुल्य (Reflexive)** है। प्रत्येक $(a,b) ∈ R$ के लिए $(b,a) ∈ R$ विद्यमान है (जैसे $(1,2)$ व $(2,1)$ और $(2,3)$ व $(3,2)$), अतः $R$ **सममित (Symmetric)** है। परन्तु $(1,2) ∈ R$ तथा $(2,3) ∈ R$ होने के बावजूद $(1,3) ∉ R$, इसलिए $R$ **संक्रामक (Transitive) नहीं** है। अतः केवल 1 और 2 सही हैं।", "section": "1. Algebra (बीजगणित)"}, {"id": 2, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 2. किसी विद्यालय के 100 छात्रों के सर्वेक्षण में पाया गया कि 65 छात्र गणित, 50 छात्र भौतिकी और 40 छात्र रसायन विज्ञान पसंद करते हैं। यदि 25 छात्र गणित और भौतिकी दोनों, 20 छात्र भौतिकी और रसायन दोनों, 15 छात्र गणित और रसायन दोनों पसंद करते हैं, तथा सभी छात्र कम से कम एक विषय पसंद करते हैं, तो तीनों विषय पसंद करने वाले छात्रों की संख्या क्या होगी?", "options": ["$20$", "$15$", "$5$", "$10$"], "answer": "C", "explanation": "समावेशन-अपवर्जन सिद्धांत (Inclusion-Exclusion Principle) से: $n(M ∪ P ∪ C) = n(M) + n(P) + n(C) - n(M ∩ P) - n(P ∩ C) - n(M ∩ C) + n(M ∩ P ∩ C)$। मान रखने पर: $100 = 65 + 50 + 40 - 25 - 20 - 15 + x ⇒ 100 = 155 - 60 + x ⇒ 100 = 95 + x ⇒ x = 5$।", "section": "1. Algebra (बीजगणित)"}, {"id": 3, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 3. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): फलन $f: \\mathbf{R} → \\mathbf{R}$, जो $f(x) = x^3 + 3x + 5$ द्वारा परिभाषित है, एकैकी आच्छादक (Bijective) फलन है।\nकारण (R): प्रत्येक $x ∈ \\mathbf{R}$ के लिए $f'(x) = 3x^2 + 3 > 0$ है, जिससे फलन निरंतर वर्धमान (Strictly Increasing) है और विषम घात का बहुपद होने के कारण इसका परिसर (Range) संपूर्ण $\\mathbf{R}$ है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "चूँकि $f'(x) = 3x^2 + 3 ≥ 3 > 0$ सभी वास्तविक $x$ के लिए सत्य है, अतः $f(x)$ निरंतर वर्धमान है, जिसका अर्थ है कि यह **एकैकी (One-one / Injective)** है। साथ ही $\\lim_{x → -∈fty} f(x) = -∈fty$ और $\\lim_{x → +∈fty} f(x) = +∈fty$ तथा बहुपद संतत होने से इसका परिसर $\\mathbf{R}$ है, अतः यह **आच्छादक (Onto / Surjective)** भी है। इसलिए $f$ एकैकी आच्छादक (Bijective) है और R, A की सही व्याख्या करता है।", "section": "1. Algebra (बीजगणित)"}, {"id": 4, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 4. यदि सम्मिश्र संख्या $z = \\frac{1 + 2i}{1 - 3i}$ हो, तो $z$ का मापांक ($|z|$) और मुख्य कोणांक ($\\text{arg}(z)$) क्रमशः क्या होंगे?", "options": ["$\\sqrt{2}$ और $\\frac{3π}{4}$", "$\\frac{1}{\\sqrt{2}}$ और $\\frac{3π}{4}$", "$\\frac{1}{\\sqrt{2}}$ और $\\frac{π}{4}$", "$\\frac{1}{2}$ और $\\frac{3π}{4}$"], "answer": "B", "explanation": "हर का परिमेयकरण करने पर: $z = \\frac{(1+2i)(1+3i)}{(1-3i)(1+3i)} = \\frac{1 + 3i + 2i + 6i^2}{1 + 9} = \\frac{-5 + 5i}{10} = -\\frac{1}{2} + \\frac{1}{2}i$। मापांक $|z| = \\sqrt{≤ft(-\\frac{1}{2}\\right)^2 + ≤ft(\\frac{1}{2}\\right)^2} = \\sqrt{\\frac{1}{2}} = \\frac{1}{\\sqrt{2}}$। चूँकि बिंदु $≤ft(-\\frac{1}{2}, \\frac{1}{2}\\right)$ द्वितीय चतुर्थांश में स्थित है और $\\tanα = 1 ⇒ α = \\frac{π}{4}$, अतः मुख्य कोणांक $= π - \\frac{π}{4} = \\frac{3π}{4}$।", "section": "1. Algebra (बीजगणित)"}, {"id": 5, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 5. यदि $ω$ इकाई का एक अवास्तविक घनमूल (Complex Cube Root of Unity) है, तो निम्नलिखित कथनों पर विचार कीजिए:\n1. $(1 - ω + ω^2)^5 + (1 + ω - ω^2)^5 = 32$\n2. $1 + ω^{100} + ω^{200} = 0$\n3. $ω^{3n} + ω^{3n+1} + ω^{3n+2} = 0$, प्रत्येक पूर्णांक $n$ के लिए।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "1, 2 और 3", "केवल 1 और 3"], "answer": "C", "explanation": "हम जानते हैं कि $1 + ω + ω^2 = 0$ और $ω^3 = 1$। (1) $(1+ω^2-ω)^5 + (1+ω-ω^2)^5 = (-2ω)^5 + (-2ω^2)^5 = -32(ω^5 + ω^{10}) = -32(ω^2 + ω) = -32(-1) = 32$ (सत्य)। (2) $1 + ω^{99}·ω + ω^{198}·ω^2 = 1 + ω + ω^2 = 0$ (सत्य)। (3) $ω^{3n}(1 + ω + ω^2) = 1 · 0 = 0$ (सत्य)। अतः तीनों सही हैं।", "section": "1. Algebra (बीजगणित)"}, {"id": 6, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 6. द्विघात समीकरण $x^2 - 6x + k = 0$ के मूल $α$ और $β$ इस प्रकार हैं कि $3α + 2β = 20$ है। $k$ का मान क्या होगा?", "options": ["$-16$", "$-8$", "$16$", "$8$"], "answer": "A", "explanation": "मूलों का योग $α + β = 6$ तथा गुणनफल $αβ = k$। दिए गए समीकरण से: $3α + 2β = 20 ⇒ α + 2(α + β) = 20 ⇒ α + 2(6) = 20 ⇒ α = 8$। तब $β = 6 - 8 = -2$। अतः $k = αβ = 8 × (-2) = -16$।", "section": "1. Algebra (बीजगणित)"}, {"id": 7, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 7. सूची-I (द्विघात समीकरण) को सूची-II (मूलों की प्रकृति) से सुमेलित कीजिए:\nसूची-I:\nA. $2x^2 - 5x + 3 = 0$\nB. $4x^2 - 12x + 9 = 0$\nC. $x^2 + 2x + 5 = 0$\nD. $x^2 - 4x + 1 = 0$\nसूची-II:\n1. वास्तविक, समान और परिमेय\n2. काल्पनिक (संयुग्मी सम्मिश्र)\n3. वास्तविक, असमान और अपरिमेय\n4. वास्तविक, असमान और परिमेय\nकूट (A - B - C - D):", "options": ["4 - 2 - 1 - 3", "3 - 1 - 2 - 4", "1 - 4 - 2 - 3", "4 - 1 - 2 - 3"], "answer": "D", "explanation": "विविक्तकर $D = b^2 - 4ac$ की जाँच करें: **A**: $D = 25 - 24 = 1$ (पूर्ण वर्ग, $>0$) $⇒$ वास्तविक, असमान व परिमेय (4); **B**: $D = 144 - 144 = 0 ⇒$ वास्तविक व समान (1); **C**: $D = 4 - 20 = -16 < 0 ⇒$ काल्पनिक (2); **D**: $D = 16 - 4 = 12$ (पूर्ण वर्ग नहीं, $>0$) $⇒$ वास्तविक, असमान व अपरिमेय (3)।", "section": "1. Algebra (बीजगणित)"}, {"id": 8, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 8. यदि किसी समांतर श्रेढ़ी (AP) के $p$-वें पद का मान $\\frac{1}{q}$ और $q$-वें पद का मान $\\frac{1}{p}$ है (जहाँ $p ≠ q$), तो उसके प्रथम $pq$ पदों का योगफल क्या होगा?", "options": ["$pq + 1$", "$\\frac{pq + 1}{2}$", "$\\frac{pq - 1}{2}$", "$\\frac{pq}{2}$"], "answer": "B", "explanation": "माना प्रथम पद $a$ व सार्वअंतर $d$ है। $a + (p-1)d = \\frac{1}{q}$ और $a + (q-1)d = \\frac{1}{p}$। घटाने पर: $(p-q)d = \\frac{p-q}{pq} ⇒ d = \\frac{1}{pq}$ तथा $a = \\frac{1}{pq}$। अतः $S_{pq} = \\frac{pq}{2}[2a + (pq-1)d] = \\frac{pq}{2}≤ft[\\frac{2}{pq} + \\frac{pq-1}{pq}\\right] = \\frac{pq + 1}{2}$।", "section": "1. Algebra (बीजगणित)"}, {"id": 9, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 9. अनंत गुणोत्तर श्रेढ़ी $x = 1 + a + a^2 + ... ∈fty$ (जहाँ $|a| < 1$) और $y = 1 + b + b^2 + ... ∈fty$ (जहाँ $|b| < 1$) दी गई हैं। तो श्रेढ़ी $1 + ab + a^2b^2 + ... ∈fty$ का मान $x$ और $y$ के पदों में क्या होगा?", "options": ["$\\frac{xy}{x + y + 1}$", "$\\frac{xy}{x - y + 1}$", "$\\frac{xy}{x + y - 1}$", "$\\frac{x + y}{xy - 1}$"], "answer": "C", "explanation": "$x = \\frac{1}{1-a} ⇒ a = 1 - \\frac{1}{x} = \\frac{x-1}{x}$। इसी प्रकार $b = \\frac{y-1}{y}$। अभीष्ट योग $S = \\frac{1}{1 - ab} = \\frac{1}{1 - \\frac{(x-1)(y-1)}{xy}} = \\frac{xy}{xy - (xy - x - y + 1)} = \\frac{xy}{x + y - 1}$।", "section": "1. Algebra (बीजगणित)"}, {"id": 10, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 10. दो धनात्मक संख्याओं $a$ और $b$ के समांतर माध्य ($A$), गुणोत्तर माध्य ($G$) और हरात्मक माध्य ($H$) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. $A ≥ G ≥ H$\n2. $G^2 = A · H$\n3. यदि $A = 10$ और $G = 8$ हो, तो $H = 6.4$ होगा।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 3", "केवल 2 और 3", "केवल 1 और 2", "1, 2 और 3"], "answer": "D", "explanation": "दो धनात्मक वास्तविक संख्याओं के लिए सदैव $A ≥ G ≥ H$ (समता केवल $a=b$ पर) और $A, G, H$ गुणोत्तर श्रेढ़ी में होते हैं, अर्थात् $G^2 = AH$। तीसरे कथन में $H = \\frac{G^2}{A} = \\frac{64}{10} = 6.4$। अतः तीनों कथन सत्य हैं।", "section": "1. Algebra (बीजगणित)"}, {"id": 11, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 11. शब्द $\\text{INDEPENDENCE}$ के अक्षरों को कितने विभिन्न प्रकार से व्यवस्थित किया जा सकता है कि सभी स्वर (Vowels) सदैव एक साथ आएँ?", "options": ["$16800$", "$1663200$", "$13860$", "$33600$"], "answer": "A", "explanation": "कुल 12 अक्षर: स्वर = $I, E, E, E, E$ (5 स्वर), व्यंजन = $N, N, N, D, D, P, C$ (7 व्यंजन)। पाँचों स्वरों को 1 इकाई मानने पर कुल इकाइयाँ $= 7 + 1 = 8$, जिन्हें $\\frac{8!}{3! 2!}$ तरीकों से व्यवस्थित किया जा सकता है। 5 स्वर आपस में $\\frac{5!}{4!} = 5$ तरीकों से व्यवस्थित होंगे। कुल तरीके $= \\frac{40320}{12} × 5 = 3360 × 5 = 16800$।", "section": "1. Algebra (बीजगणित)"}, {"id": 12, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 12. एक समतल में 12 बिंदु हैं, जिनमें से 5 बिंदु एक ही सरल रेखा (Collinear) पर स्थित हैं। इन बिंदुओं को मिलाकर कुल कितने त्रिभुज बनाए जा सकते हैं?", "options": ["$220$", "$215$", "$200$", "$210$"], "answer": "D", "explanation": "कुल त्रिभुजों की संख्या $= \\binom{12}{3} - \\binom{5}{3} = \\frac{12 × 11 × 10}{6} - \\frac{5 × 4 × 3}{6} = 220 - 10 = 210$।", "section": "1. Algebra (बीजगणित)"}, {"id": 13, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 13. द्विपद प्रसार $≤ft(2x^2 - \\frac{1}{x}\\right)^9$ में $x$ से स्वतंत्र पद (Term independent of $x$) का मान क्या होगा?", "options": ["$-672$", "$-5376$", "$672$", "$5376$"], "answer": "C", "explanation": "व्यापक पद $T_{r+1} = \\binom{9}{r}(2x^2)^{9-r}≤ft(-\\frac{1}{x}\\right)^r = (-1)^r \\binom{9}{r} 2^{9-r} x^{18 - 3r}$। $x$ से स्वतंत्र पद के लिए $18 - 3r = 0 ⇒ r = 6$। मान $= (-1)^6 \\binom{9}{6} 2^{3} = 1 × \\frac{9 × 8 × 7}{6} × 8 = 84 × 8 = 672$।", "section": "1. Algebra (बीजगणित)"}, {"id": 14, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 14. द्विपद गुणांकों $\\binom{n}{r}$ के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. $\\binom{n}{0} + \\binom{n}{1} + \\binom{n}{2} + ... + \\binom{n}{n} = 2^n$\n2. $\\binom{n}{0} + \\binom{n}{2} + \\binom{n}{4} + ... = 2^{n-1}$\n3. प्रसार $(1 + x + x^2)^{10}$ में कुल पदों की संख्या $21$ होगी।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["1, 2 और 3", "केवल 1 और 3", "केवल 2 और 3", "केवल 1 और 2"], "answer": "A", "explanation": "सभी तीनों कथन सत्य हैं। $(1+1)^n = 2^n$ से कथन 1 और सम/विषम गुणांकों का योग $2^{n-1}$ से कथन 2 सिद्ध होता है। $(1+x+x^2)^{10}$ में $x$ की घात $0$ से $20$ तक सभी पूर्णांक मान लेती है, अतः कुल पद $= 20 + 1 = 21$।", "section": "1. Algebra (बीजगणित)"}, {"id": 15, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 15. यदि $\\log_3(x) + \\log_9(x) + \\log_{27}(x) = \\frac{11}{2}$ हो, तो $x$ का मान क्या होगा?", "options": ["$243$", "$27$", "$81$", "$9$"], "answer": "B", "explanation": "आधार परिवर्तन से: $\\log_3(x) + \\frac{1}{2}\\log_3(x) + \\frac{1}{3}\\log_3(x) = \\frac{11}{2} ⇒ ≤ft(1 + \\frac{1}{2} + \\frac{1}{3}\\right)\\log_3(x) = \\frac{11}{2} ⇒ \\frac{11}{6}\\log_3(x) = \\frac{11}{2} ⇒ \\log_3(x) = 3 ⇒ x = 3^3 = 27$।", "section": "1. Algebra (बीजगणित)"}, {"id": 16, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 16. द्विआधारी (Binary) संख्या पद्धति में $(11011)_2 + (10110)_2$ का योगफल द्विआधारी रूप में क्या होगा?", "options": ["$(110011)_2$", "$(111001)_2$", "$(110001)_2$", "$(101001)_2$"], "answer": "C", "explanation": "दशमलव में बदलें: $(11011)_2 = 16+8+0+2+1 = 27$ और $(10110)_2 = 16+0+4+2+0 = 22$। योग $= 27 + 22 = 49$। अब $49 = 32 + 16 + 1 = (110001)_2$।", "section": "1. Algebra (बीजगणित)"}, {"id": 17, "questionType": "Chronological", "difficulty": "Hard", "question": "प्रश्न 17. निम्नलिखित संख्यात्मक मानों को आरोही क्रम (बढ़ते क्रम / Ascending Order) में व्यवस्थित कीजिए:\n1. $\\log_2(16)$\n2. $\\binom{5}{2} - 5$\n3. $(110)_2$ का दशमलव मान\n4. $|3 - 4i| - 2$\nकूट:", "options": ["1 - 4 - 2 - 3", "4 - 1 - 2 - 3", "4 - 2 - 1 - 3", "3 - 2 - 1 - 4"], "answer": "B", "explanation": "प्रत्येक का मान निकालें: (1) $\\log_2(16) = 4$; (2) $\\binom{5}{2} - 5 = 10 - 5 = 5$; (3) $(110)_2 = 4 + 2 + 0 = 6$; (4) $|3 - 4i| - 2 = 5 - 2 = 3$। अतः आरोही क्रम है: $3 < 4 < 5 < 6$, अर्थात् **4 - 1 - 2 - 3**।", "section": "1. Algebra (बीजगणित)"}, {"id": 18, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 18. यदि $\\binom{n}{12} = \\binom{n}{8}$ हो, तो $\\binom{22}{n}$ का मान क्या होगा?", "options": ["$210$", "$231$", "$190$", "$252$"], "answer": "B", "explanation": "यदि $\\binom{n}{r} = \\binom{n}{s}$ तथा $r ≠ s$, तो $n = r + s = 12 + 8 = 20$। अतः $\\binom{22}{20} = \\binom{22}{2} = \\frac{22 × 21}{2} = 231$।", "section": "1. Algebra (बीजगणित)"}, {"id": 19, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 19. असमिका (Inequality) $\\frac{x - 3}{x + 2} ≤ 0$ का वास्तविक हल समुच्चय (Solution Set) क्या होगा?", "options": ["$(-∈fty, -2) ∪ [3, ∈fty)$", "$[-2, 3]$", "$(-2, 3]$", "$(-2, 3)$"], "answer": "C", "explanation": "क्रांतिक बिंदु $x = -2$ (हर शून्य नहीं हो सकता, अतः $x ≠ -2$) और $x = 3$ (अंश शून्य हो सकता है, अतः $x = 3$ शामिल)। वेवी-कर्व विधि से $-2 < x ≤ 3$ पर व्यंजक $≤ 0$ है। अतः हल समुच्चय $(-2, 3]$ है।", "section": "1. Algebra (बीजगणित)"}, {"id": 20, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 20. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): किसी भी वास्तविक संख्या $x$ के लिए समीकरण $x^2 + |x| + 1 = 0$ का कोई वास्तविक मूल नहीं है।\nकारण (R): प्रत्येक वास्तविक $x$ के लिए $x^2 ≥ 0$ और $|x| ≥ 0$ होता है, जिससे $x^2 + |x| + 1 ≥ 1 > 0$ सदैव धनात्मक रहता है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "चूँकि सभी वास्तविक $x$ के लिए $x^2 ≥ 0$ और $|x| ≥ 0$, अतः $x^2 + |x| + 1$ का न्यूनतम मान $1$ (जब $x=0$) है। यह कभी शून्य नहीं हो सकता, अतः कोई वास्तविक मूल संभव नहीं। A और R दोनों सत्य हैं और R सही व्याख्या है।", "section": "1. Algebra (बीजगणित)"}, {"id": 21, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 21. श्रेढ़ी $\\sum_{k=1}^{10} (2k^2 + 3k)$ का योगफल क्या होगा?", "options": ["$935$", "$770$", "$990$", "$880$"], "answer": "A", "explanation": "$\\sum_{k=1}^{10} k^2 = \\frac{10 × 11 × 21}{6} = 385$ तथा $\\sum_{k=1}^{10} k = \\frac{10 × 11}{2} = 55$। अतः कुल योग $= 2(385) + 3(55) = 770 + 165 = 935$।", "section": "1. Algebra (बीजगणित)"}, {"id": 22, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 22. यदि $\\log_{10} 2 = 0.3010$ हो, तो $2^{64}$ में कुल कितने अंक (Digits) होंगे?", "options": ["$19$", "$20$", "$22$", "$21$"], "answer": "B", "explanation": "अंकों की संख्या $= [ \\log_{10}(2^{64}) ] + 1 = [ 64 × 0.3010 ] + 1 = [ 19.264 ] + 1 = 19 + 1 = 20$।", "section": "1. Algebra (बीजगणित)"}, {"id": 23, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 23. फलन $f(x) = \\sqrt{9 - x^2}$ के प्रांत (Domain) और परिसर (Range) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका प्रांत $[-3, 3]$ है।\n2. इसका परिसर $[0, 3]$ है।\n3. यह एक सम फलन (Even Function) है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 3", "केवल 2 और 3", "केवल 1 और 2", "1, 2 और 3"], "answer": "D", "explanation": "वर्गमूल के भीतर $9 - x^2 ≥ 0 ⇒ -3 ≤ x ≤ 3$, अतः प्रांत $[-3, 3]$ है। वर्गमूल सदैव $≥ 0$ होता है और अधिकतम मान $x=0$ पर $3$ है, अतः परिसर $[0, 3]$ है। साथ ही $f(-x) = \\sqrt{9 - (-x)^2} = f(x)$, अतः यह सम फलन है। तीनों कथन सत्य हैं।", "section": "1. Algebra (बीजगणित)"}, {"id": 24, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 24. यदि $z$ एक सम्मिश्र संख्या है जो $|z - 4| = |z - 2|$ को संतुष्ट करती है, तो आर्गंड समतल (Argand Plane) में $z$ का बिंदुपथ (Locus) क्या होगा?", "options": ["वृत्त जिसका केंद्र $(3, 0)$ है", "सरल रेखा $y = 3$", "सरल रेखा $x = 3$", "सरल रेखा $x + y = 3$"], "answer": "C", "explanation": "$z = x + iy$ रखने पर: $(x - 4)^2 + y^2 = (x - 2)^2 + y^2 ⇒ x^2 - 8x + 16 = x^2 - 4x + 4 ⇒ 4x = 12 ⇒ x = 3$। ज्यामितीय रूप से यह $(4,0)$ और $(2,0)$ को मिलाने वाले रेखाखंड का लंब समद्विभाजक है।", "section": "1. Algebra (बीजगणित)"}, {"id": 25, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 25. अंकों $0, 1, 2, 3, 4, 5$ का प्रयोग करके (बिना पुनरावृत्ति के) $5$ से विभाज्य कितनी $4$-अंकीय संख्याएँ बनाई जा सकती हैं?", "options": ["$120$", "$144$", "$96$", "$108$"], "answer": "D", "explanation": "दो स्थितियाँ बनती हैं: (1) इकाई का अंक $0$ हो: शेष 3 स्थान बचे 5 अंकों से $= 5 × 4 × 3 = 60$ संख्याएँ। (2) इकाई का अंक $5$ हो: हजार का स्थान $0$ नहीं हो सकता, अतः $4$ विकल्प, फिर सैकड़ा $4$, दहाई $3 ⇒ 4 × 4 × 3 = 48$ संख्याएँ। कुल संख्याएँ $= 60 + 48 = 108$।", "section": "1. Algebra (बीजगणित)"}]}, {"section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)", "questions": [{"id": 26, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 26. यदि $A$ और $B$ समान कोटि $n × n$ के दो वर्ग आव्यूह हैं, तो निम्नलिखित कथनों पर विचार कीजिए:\n1. यदि $A$ एक विषम-सममित (Skew-Symmetric) आव्यूह है और $n$ विषम है, तो $\\det(A) = 0$ होता है।\n2. $(AB)^T = B^T A^T$\n3. $\\det(kA) = k \\det(A)$, जहाँ $k$ एक अदिश राशि है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["1, 2 और 3", "केवल 2 और 3", "केवल 1 और 3", "केवल 1 और 2"], "answer": "D", "explanation": "विषम कोटि के विषम-सममित आव्यूह के लिए $\\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A) = -\\det(A) ⇒ \\det(A) = 0$ (कथन 1 सत्य)। परिवर्त का उत्क्रमण नियम $(AB)^T = B^T A^T$ सत्य है (कथन 2 सत्य)। परन्तु $n × n$ आव्यूह के लिए $\\det(kA) = k^n \\det(A)$ होता है, न कि $k\\det(A)$, अतः कथन 3 असत्य है।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 27, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 27. यदि $A$ कोटि $3 × 3$ का एक व्युत्क्रमणीय (Non-singular) आव्यूह है तथा $|A| = 4$ है, तो $|\\text{adj}(A)|$ और $|2A^{-1}|$ के मान क्रमशः क्या होंगे?", "options": ["$16$ और $\\frac{1}{2}$", "$16$ और $2$", "$64$ और $2$", "$8$ और $2$"], "answer": "B", "explanation": "सूत्र: $n × n$ आव्यूह के लिए $|\\text{adj}(A)| = |A|^{n-1} = 4^{3-1} = 4^2 = 16$। तथा $|2A^{-1}| = 2^3 |A^{-1}| = \\frac{8}{|A|} = \\frac{8}{4} = 2$।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 28, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 28. सारणिक $\\begin{vmatrix} 1 & ω & ω^2 \\ ω & ω^2 & 1 \\ ω^2 & 1 & ω \\end{vmatrix}$ का मान क्या होगा, जहाँ $ω$ इकाई का अवास्तविक घनमूल है?", "options": ["$1$", "$3$", "$0$", "$-1$"], "answer": "C", "explanation": "संक्रिया $C_1 → C_1 + C_2 + C_3$ लगाने पर प्रथम स्तंभ के सभी अवयव $1 + ω + ω^2 = 0$ हो जाते हैं। चूँकि एक पूरा स्तंभ शून्य है, अतः सारणिक का मान **$0$** होगा।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 29, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 29. सूची-I (वर्ग आव्यूह $A$ का प्रकार) को सूची-II (परिभाषित शर्त) से सुमेलित कीजिए:\nसूची-I:\nA. लंबकोणीय आव्यूह (Orthogonal Matrix)\nB. वर्गसम आव्यूह (Idempotent Matrix)\nC. अंतर्वलनी आव्यूह (Involutory Matrix)\nD. शून्यंभावी आव्यूह (Nilpotent Matrix)\nसूची-II:\n1. $A^2 = I$\n2. $A^k = O$ (किसी धनात्मक पूर्णांक $k$ के लिए)\n3. $A A^T = I$\n4. $A^2 = A$\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "3 - 1 - 4 - 2", "4 - 3 - 1 - 2", "3 - 4 - 1 - 2"], "answer": "D", "explanation": "**Orthogonal**: $AA^T = I$ (3); **Idempotent**: $A^2 = A$ (4); **Involutory**: $A^2 = I$ अर्थात् $A^{-1} = A$ (1); **Nilpotent**: $A^k = O$ (2)।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 30, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 30. यदि आव्यूह $A = \\begin{pmatrix} 2 & 3 \\ 1 & 2 \\end{pmatrix}$ हो, तो $A^2 - 4A + I$ का मान क्या होगा (जहाँ $I$ तत्समक आव्यूह है)?", "options": ["$O$ (शून्य आव्यूह)", "$2I$", "$-I$", "$I$"], "answer": "A", "explanation": "कैली-हैमिल्टन प्रमेय (Cayley-Hamilton Theorem) से $2 × 2$ आव्यूह के लिए $A^2 - \\text{Tr}(A)· A + |A|· I = O$। यहाँ $\\text{Tr}(A) = 2 + 2 = 4$ तथा $|A| = 4 - 3 = 1$। अतः $A^2 - 4A + I = O$ (शून्य आव्यूह)।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 31, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 31. $k$ के किस मान के लिए रैखिक समीकरण निकाय $x + 2y + z = 0$, $2x + ky + 2z = 0$, $3x + 6y + kz = 0$ का एक अशून्य हल (Non-trivial solution) विद्यमान होगा?", "options": ["$k = 3$ या $k = 4$", "$k = 1$ या $k = 3$", "$k = 2$ या $k = 4$", "केवल $k = 4$"], "answer": "A", "explanation": "समघातीय निकाय के अशून्य हल के लिए गुणांक सारणिक $Δ = 0$: $\\begin{vmatrix} 1 & 2 & 1 \\ 2 & k & 2 \\ 3 & 6 & k \\end{vmatrix} = 0$। $R_2 → R_2 - 2R_1$ और $R_3 → R_3 - 3R_1$ से: $\\begin{vmatrix} 1 & 2 & 1 \\ 0 & k-4 & 0 \\ 0 & 0 & k-3 \\end{vmatrix} = (k-4)(k-3) = 0 ⇒ k = 3$ या $k = 4$।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 32, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 32. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): यदि आव्यूह $A = \\begin{pmatrix} 1 & 2 \\ 2 & 4 \\end{pmatrix}$ है, तो इसका व्युत्क्रम $A^{-1}$ विद्यमान नहीं है।\nकारण (R): किसी वर्ग आव्यूह का व्युत्क्रम तभी विद्यमान होता है जब वह अव्युत्क्रमणीय (Singular) न हो, अर्थात् $|A| ≠ 0$, जबकि यहाँ $|A| = 0$ है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "$|A| = (1)(4) - (2)(2) = 4 - 4 = 0$। चूँकि $A^{-1} = \\frac{\\text{adj}(A)}{|A|}$, अतः $|A| = 0$ होने पर $A^{-1}$ परिभाषित नहीं होता। A और R दोनों सत्य हैं तथा R सही व्याख्या है।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 33, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 33. सारणिक $\\begin{vmatrix} 1 & a & b+c \\ 1 & b & c+a \\ 1 & c & a+b \\end{vmatrix}$ का मान क्या होगा?", "options": ["$(a-b)(b-c)(c-a)$", "$a + b + c$", "$0$", "$abc$"], "answer": "C", "explanation": "$C_3 → C_3 + C_2$ लगाने पर तीसरे स्तंभ के सभी अवयव $(a+b+c)$ हो जाते हैं। $(a+b+c)$ उभयनिष्ठ लेने पर स्तंभ $C_1$ और $C_3$ सर्वसम ($1, 1, 1$) हो जाते हैं। अतः सारणिक का मान **$0$** होगा।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 34, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 34. यदि $A = \\begin{pmatrix} \\cosθ & -\\sinθ \\ \\sinθ & \\cosθ \\end{pmatrix}$ हो, तो निम्नलिखित कथनों पर विचार कीजिए:\n1. $A$ एक लंबकोणीय आव्यूह है।\n2. $A^n = \\begin{pmatrix} \\cos nθ & -\\sin nθ \\ \\sin nθ & \\cos nθ \\end{pmatrix}$ प्रत्येक धनात्मक पूर्णांक $n$ के लिए।\n3. $A^{-1} = \\begin{pmatrix} \\cosθ & \\sinθ \\ -\\sinθ & \\cosθ \\end{pmatrix}$\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "1, 2 और 3", "केवल 2 और 3", "केवल 1 और 3"], "answer": "B", "explanation": "यह घूर्णन आव्यूह (Rotation Matrix) है। $A A^T = I$ होने से यह लंबकोणीय है (कथन 1 सत्य), तथा $A^{-1} = A^T$ (कथन 3 सत्य)। गणितीय आगमन द्वारा $A^n$ में $θ$ के स्थान पर $nθ$ आता है (कथन 2 सत्य)। अतः तीनों कथन सही हैं।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}, {"id": 35, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 35. यदि आव्यूह $A$ की कोटि $3 × 4$, आव्यूह $B$ की कोटि $4 × 2$ और आव्यूह $C$ की कोटि $2 × 5$ है, तो गुणनफल $(ABC)^T$ की कोटि (Order) क्या होगी?", "options": ["$5 × 3$", "$4 × 5$", "$3 × 5$", "$5 × 2$"], "answer": "A", "explanation": "$AB$ की कोटि $3 × 2$ होगी, और $(AB)C$ की कोटि $3 × 5$ होगी। परिवर्त (Transpose) लेने पर पंक्तियाँ व स्तंभ आपस में बदल जाते हैं, अतः $(ABC)^T$ की कोटि **$5 × 3$** होगी।", "section": "2. Matrices and Determinants (आव्यूह एवं सारणिक)"}]}, {"section": "3. Trigonometry (त्रिकोणमिति)", "questions": [{"id": 36, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 36. व्यंजक $\\sin 10° · \\sin 30° · \\sin 50° · \\sin 70°$ का मान क्या होगा?", "options": ["$\\frac{1}{8}$", "$\\frac{\\sqrt{3}}{16}$", "$\\frac{1}{4}$", "$\\frac{1}{16}$"], "answer": "D", "explanation": "मानक सर्वसमिका: $\\sinθ · \\sin(60°-θ) · \\sin(60°+θ) = \\frac{1}{4}\\sin 3θ$। यहाँ $θ = 10°$ लेने पर: $(\\sin 10° \\sin 50° \\sin 70°) · \\sin 30° = ≤ft(\\frac{1}{4}\\sin 30°\\right) · \\sin 30° = \\frac{1}{4} · \\frac{1}{2} · \\frac{1}{2} = \\frac{1}{16}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 37, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 37. यदि $A + B = 45°$ हो, तो निम्नलिखित कथनों पर विचार कीजिए:\n1. $(1 + \\tan A)(1 + \\tan B) = 2$\n2. $(\\cot A - 1)(\\cot B - 1) = 2$\n3. $\\tan 22.5° = \\sqrt{2} - 1$\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 1 और 3", "1, 2 और 3", "केवल 2 और 3"], "answer": "C", "explanation": "$A+B=45° ⇒ \\tan(A+B)=1 ⇒ \\tan A + \\tan B + \\tan A \\tan B = 1$। दोनों ओर $1$ जोड़ने पर $(1+\\tan A)(1+\\tan B) = 2$ (कथन 1 सत्य)। इसी प्रकार $\\cot$ में बदलने पर $(\\cot A - 1)(\\cot B - 1) = 2$ (कथन 2 सत्य)। $A=B=22.5°$ रखने पर $(1+\\tan 22.5°)^2 = 2 ⇒ \\tan 22.5° = \\sqrt{2}-1$ (कथन 3 सत्य)।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 38, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 38. फलन $f(θ) = 5\\cosθ + 12\\sinθ + 7$ का अधिकतम (Maximum) और न्यूनतम (Minimum) मान क्रमशः क्या होगा?", "options": ["$24$ और $-10$", "$20$ और $-6$", "$19$ और $-5$", "$20$ और $-13$"], "answer": "B", "explanation": "$a\\cosθ + b\\sinθ$ का परिसर $[-\\sqrt{a^2+b^2}, +\\sqrt{a^2+b^2}]$ होता है। यहाँ $\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$। अतः अधिकतम मान $= 13 + 7 = 20$ और न्यूनतम मान $= -13 + 7 = -6$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 39, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 39. यदि $\\tanθ + \\secθ = 3$ (जहाँ $θ$ प्रथम चतुर्थांश में है), तो $\\sinθ$ का मान क्या होगा?", "options": ["$\\frac{3}{5}$", "$\\frac{4}{5}$", "$\\frac{5}{13}$", "$\\frac{12}{13}$"], "answer": "B", "explanation": "चूँकि $\\sec^2θ - \\tan^2θ = 1$, अतः $\\secθ - \\tanθ = \\frac{1}{3}$। दोनों समीकरण जोड़ने पर: $2\\secθ = 3 + \\frac{1}{3} = \\frac{10}{3} ⇒ \\secθ = \\frac{5}{3} ⇒ \\cosθ = \\frac{3}{5}$। अतः $\\sinθ = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 40, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 40. अंतराल $[0, 2π]$ में समीकरण $2\\cos^2 x + 3\\sin x = 0$ के कुल कितने हल विद्यमान हैं?", "options": ["$1$", "$4$", "$3$", "$2$"], "answer": "D", "explanation": "$2(1 - \\sin^2 x) + 3\\sin x = 0 ⇒ 2\\sin^2 x - 3\\sin x - 2 = 0 ⇒ (2\\sin x + 1)(\\sin x - 2) = 0$। चूँकि $\\sin x = 2$ असंभव है, अतः $\\sin x = -\\frac{1}{2}$। अंतराल $[0, 2π]$ में $\\sin x = -\\frac{1}{2}$ के दो हल हैं: $x = \\frac{7π}{6}$ (तृतीय चतुर्थांश) और $x = \\frac{11π}{6}$ (चतुर्थ चतुर्थांश)।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 41, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 41. सूची-I (प्रतिलोम त्रिकोणमितीय व्यंजक) को सूची-II (मुख्य मान) से सुमेलित कीजिए:\nसूची-I:\nA. $\\sin^{-1}≤ft(\\sin\\frac{2π}{3}\\right)$\nB. $\\cos^{-1}≤ft(\\cos\\frac{7π}{6}\\right)$\nC. $\\tan^{-1}≤ft(\\tan\\frac{3π}{4}\\right)$\nD. $\\sin^{-1}≤ft(-\\frac{1}{2}\\right)$\nसूची-II:\n1. $-\\frac{π}{4}$\n2. $-\\frac{π}{6}$\n3. $\\frac{π}{3}$\n4. $\\frac{5π}{6}$\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "3 - 1 - 4 - 2", "4 - 3 - 1 - 2", "3 - 4 - 1 - 2"], "answer": "D", "explanation": "**A**: $\\sin\\frac{2π}{3} = \\sin\\frac{π}{3} ⇒ \\frac{π}{3} ∈ [-\\frac{π}{2}, \\frac{π}{2}]$ (3); **B**: $\\cos\\frac{7π}{6} = \\cos\\frac{5π}{6} ⇒ \\frac{5π}{6} ∈ [0, π]$ (4); **C**: $\\tan\\frac{3π}{4} = -1 ⇒ -\\frac{π}{4} ∈ (-\\frac{π}{2}, \\frac{π}{2})$ (1); **D**: $-\\frac{π}{6}$ (2)।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 42, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 42. $\\tan^{-1}≤ft(\\frac{1}{2}\\right) + \\tan^{-1}≤ft(\\frac{1}{3}\\right)$ का मान क्या होगा?", "options": ["$\\frac{π}{2}$", "$\\frac{π}{3}$", "$\\frac{π}{6}$", "$\\frac{π}{4}$"], "answer": "D", "explanation": "चूँकि $\\frac{1}{2} · \\frac{1}{3} = \\frac{1}{6} < 1$, अतः $\\tan^{-1}≤ft(\\frac{\\frac{1}{2} + \\frac{1}{3}}{1 - \\frac{1}{6}}\\right) = \\tan^{-1}≤ft(\\frac{5/6}{5/6}\\right) = \\tan^{-1}(1) = \\frac{π}{4}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 43, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 43. किसी त्रिभुज $ABC$ में भुजाएँ $a = 5$, $b = 6$ और $c = 7$ हैं, तो $\\cos C$ का मान क्या होगा?", "options": ["$\\frac{1}{7}$", "$\\frac{2}{5}$", "$\\frac{1}{5}$", "$\\frac{3}{5}$"], "answer": "C", "explanation": "कोज्या नियम (Cosine Rule) से: $\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{25 + 36 - 49}{2 × 5 × 6} = \\frac{12}{60} = \\frac{1}{5}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 44, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 44. एक समतल जमीन पर खड़ी मीनार की छाया, सूर्य का उन्नयन कोण $60°$ से बदलकर $30°$ होने पर $40\\text{ मीटर}$ अधिक लंबी हो जाती है। मीनार की ऊँचाई कितनी है?", "options": ["$20\\sqrt{3}\\text{ मी.}$", "$10\\sqrt{3}\\text{ मी.}$", "$20\\text{ मी.}$", "$40\\sqrt{3}\\text{ मी.}$"], "answer": "A", "explanation": "मानक सूत्र: $d = h(\\cotα - \\cotβ) ⇒ 40 = h(\\cot 30° - \\cot 60°) = h≤ft(\\sqrt{3} - \\frac{1}{\\sqrt{3}}\\right) = h · \\frac{2}{\\sqrt{3}} ⇒ h = 20\\sqrt{3}\\text{ मीटर}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 45, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 45. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): किसी भी वास्तविक संख्या $x ∈ [-1, 1]$ के लिए $\\sin^{-1}(x) + \\cos^{-1}(x) = \\frac{π}{2}$ होता है।\nकारण (R): यदि $\\sin^{-1}(x) = θ$, तो $x = \\sinθ = \\cos≤ft(\\frac{π}{2} - θ\\right)$ जहाँ $\\frac{π}{2} - θ ∈ [0, π]$ होता है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "जब $θ ∈ [-\\frac{π}{2}, \\frac{π}{2}]$, तब $\\frac{π}{2} - θ ∈ [0, π]$, जो $\\cos^{-1}$ का मुख्य मान परिसर है। अतः $\\cos^{-1}(x) = \\frac{π}{2} - θ ⇒ \\sin^{-1}(x) + \\cos^{-1}(x) = \\frac{π}{2}$। दोनों सत्य हैं और R सही व्याख्या है।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 46, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 46. व्यंजक $\\cos 20° + \\cos 100° + \\cos 140°$ का मान क्या होगा?", "options": ["$-\\frac{1}{2}$", "$1$", "$0$", "$\\frac{1}{2}$"], "answer": "C", "explanation": "$\\cos 140° + \\cos 100° = 2\\cos 120° \\cos 20° = 2≤ft(-\\frac{1}{2}\\right)\\cos 20° = -\\cos 20°$। अतः $\\cos 20° - \\cos 20° = 0$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 47, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 47. यदि किसी त्रिभुज $ABC$ के कोण $1 : 2 : 3$ के अनुपात में हों, तो उसकी संगत भुजाओं $a : b : c$ का अनुपात क्या होगा?", "options": ["$1 : 2 : 3$", "$1 : \\sqrt{3} : 2$", "$\\sqrt{3} : 2 : 1$", "$1 : \\sqrt{2} : \\sqrt{3}$"], "answer": "B", "explanation": "कोण $A = 30°, B = 60°, C = 90°$। ज्या नियम (Sine Rule) से: $a : b : c = \\sin 30° : \\sin 60° : \\sin 90° = \\frac{1}{2} : \\frac{\\sqrt{3}}{2} : 1 = 1 : \\sqrt{3} : 2$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 48, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 48. त्रिकोणमितीय मानों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. $\\sin 18° = \\frac{\\sqrt{5} - 1}{4}$\n2. $\\cos 36° = \\frac{\\sqrt{5} + 1}{4}$\n3. $\\sin 15° = \\frac{\\sqrt{3} - 1}{2\\sqrt{2}}$\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 1 और 3", "केवल 2 और 3", "1, 2 और 3"], "answer": "D", "explanation": "ये तीनों मान UPSC NDA परीक्षा में सर्वाधिक पूछे जाने वाले मानक मान हैं: $\\sin 18° = \\frac{\\sqrt{5}-1}{4}$, $\\cos 36° = 1 - 2\\sin^2 18° = \\frac{\\sqrt{5}+1}{4}$, तथा $\\sin(45° - 30°) = \\frac{\\sqrt{3}-1}{2\\sqrt{2}}$। तीनों सत्य हैं।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 49, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 49. व्यंजक $\\frac{\\sin 3A + \\sin A}{\\cos 3A + \\cos A}$ किसके बराबर है?", "options": ["$\\tan 2A$", "$\\tan A$", "$\\cot 2A$", "$\\tan 4A$"], "answer": "A", "explanation": "$\\frac{2\\sin 2A \\cos A}{2\\cos 2A \\cos A} = \\frac{\\sin 2A}{\\cos 2A} = \\tan 2A$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 50, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 50. यदि $\\sin x + \\sin^2 x = 1$ हो, तो $\\cos^2 x + \\cos^4 x$ का मान क्या होगा?", "options": ["$2$", "$1$", "$\\frac{1}{2}$", "$0$"], "answer": "B", "explanation": "$\\sin x = 1 - \\sin^2 x = \\cos^2 x$। अतः $\\cos^2 x + \\cos^4 x = \\sin x + (\\cos^2 x)^2 = \\sin x + \\sin^2 x = 1$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 51, "questionType": "Chronological", "difficulty": "Hard", "question": "प्रश्न 51. निम्नलिखित त्रिकोणमितीय मानों को अवरोही क्रम (घटते क्रम / Descending Order) में व्यवस्थित कीजिए:\n1. $\\sin 1$ (जहाँ $1$ रेडियन में है)\n2. $\\cos 1$\n3. $\\sin 30°$\n4. $\\tan 45°$\nकूट:", "options": ["4 - 2 - 1 - 3", "4 - 1 - 2 - 3", "1 - 4 - 2 - 3", "4 - 1 - 3 - 2"], "answer": "B", "explanation": "$1\\text{ रेडियन} \\approx 57.3°$। अतः: (4) $\\tan 45° = 1$; (1) $\\sin 57.3° \\approx 0.841$; (2) $\\cos 57.3° \\approx 0.540$; (3) $\\sin 30° = 0.500$। अवरोही क्रम: $1 > 0.841 > 0.540 > 0.500$, अर्थात् **4 - 1 - 2 - 3**।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 52, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 52. एक $100\\text{ मीटर}$ ऊँचे प्रकाश स्तंभ (Lighthouse) के शीर्ष से विपरीत दिशाओं में स्थित दो जहाजों के अवनमन कोण क्रमशः $30°$ और $45°$ हैं। दोनों जहाजों के बीच की दूरी क्या होगी?", "options": ["$100(\\sqrt{3} + 1)\\text{ मी.}$", "$100(\\sqrt{3} - 1)\\text{ मी.}$", "$200\\text{ मी.}$", "$100\\sqrt{3}\\text{ मी.}$"], "answer": "A", "explanation": "विपरीत दिशाओं में होने के कारण कुल दूरी $= h(\\cot 30° + \\cot 45°) = 100(\\sqrt{3} + 1)\\text{ मीटर}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 53, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 53. यदि किसी त्रिभुज $ABC$ में $a = 10$, $A = 30°$ हो, तो त्रिभुज की परिवृत्त त्रिज्या (Circumradius $R$) क्या होगी?", "options": ["$20$", "$15$", "$10$", "$5$"], "answer": "C", "explanation": "ज्या नियम के अनुसार $\\frac{a}{\\sin A} = 2R ⇒ 2R = \\frac{10}{\\sin 30°} = \\frac{10}{1/2} = 20 ⇒ R = 10$।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 54, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 54. $\\tan 1° · \\tan 2° · \\tan 3° ··· \\tan 89°$ का मान क्या होगा?", "options": ["$0$", "$∈fty$", "$-1$", "$1$"], "answer": "D", "explanation": "पूरक कोण युग्म बनाने पर: $(\\tan 1° \\tan 89°)(\\tan 2° \\tan 88°)···(\\tan 44° \\tan 46°)· \\tan 45° = 1 × 1 × ... × 1 = 1$ (क्योंकि $\\tan(90°-θ) = \\cotθ$)।", "section": "3. Trigonometry (त्रिकोणमिति)"}, {"id": 55, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 55. यदि $\\sin^{-1}(x) - \\cos^{-1}(x) = \\frac{π}{6}$ हो, तो $x$ का मान क्या होगा?", "options": ["$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{1}{\\sqrt{2}}$", "$\\frac{1}{2}$"], "answer": "A", "explanation": "हम जानते हैं $\\sin^{-1}x + \\cos^{-1}x = \\frac{π}{2}$ और दिया है $\\sin^{-1}x - \\cos^{-1}x = \\frac{π}{6}$। जोड़ने पर: $2\\sin^{-1}x = \\frac{2π}{3} ⇒ \\sin^{-1}x = \\frac{π}{3} ⇒ x = \\sin\\frac{π}{3} = \\frac{\\sqrt{3}}{2}$।", "section": "3. Trigonometry (त्रिकोणमिति)"}]}, {"section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)", "questions": [{"id": 56, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 56. दो समानांतर रेखाओं $3x - 4y + 7 = 0$ और $6x - 8y + 9 = 0$ के मध्य की लंबवत दूरी (Perpendicular Distance) क्या होगी?", "options": ["$1$", "$\\frac{2}{5}$", "$\\frac{1}{2}$", "$\\frac{5}{2}$"], "answer": "C", "explanation": "दूसरी रेखा को $2$ से भाग देने पर: $3x - 4y + \\frac{9}{2} = 0$। समानांतर रेखाओं के बीच दूरी $d = \\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}} = \\frac{|7 - 4.5|}{\\sqrt{3^2 + (-4)^2}} = \\frac{2.5}{5} = \\frac{1}{2}$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 57, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 57. रेखाओं $y - \\sqrt{3}x - 5 = 0$ और $\\sqrt{3}y - x + 6 = 0$ के बीच का न्यूनकोण (Acute Angle) कितना होगा?", "options": ["$15°$", "$30°$", "$60°$", "$45°$"], "answer": "B", "explanation": "प्रवणताएँ: $m_1 = \\sqrt{3}$ ($θ_1 = 60°$) और $m_2 = \\frac{1}{\\sqrt{3}}$ ($θ_2 = 30°$)। अतः दोनों रेखाओं के बीच का न्यूनकोण $= 60° - 30° = 30°$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 58, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 58. वृत्त $x^2 + y^2 - 6x + 8y - 11 = 0$ का केंद्र और त्रिज्या क्रमशः क्या होंगे?", "options": ["$(3, -4)$ और $4$", "$(3, -4)$ और $6$", "$(-3, 4)$ और $6$", "$(6, -8)$ और $6$"], "answer": "B", "explanation": "मानक समीकरण $x^2 + y^2 + 2gx + 2fy + c = 0$ से तुलना करने पर $g = -3, f = 4, c = -11$। केंद्र $= (-g, -f) = (3, -4)$। त्रिज्या $r = \\sqrt{g^2 + f^2 - c} = \\sqrt{9 + 16 - (-11)} = \\sqrt{36} = 6$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 59, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 59. सूची-I (शांकव परिच्छेद / Conic Section) को सूची-II (उत्केंद्रता / Eccentricity $e$) से सुमेलित कीजिए:\nसूची-I:\nA. वृत्त (Circle)\nB. परवलय (Parabola)\nC. दीर्घवृत्त $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$\nD. आयताकार अतिपरवलय (Rectangular Hyperbola)\nसूची-II:\n1. $e = 1$\n2. $e = \\sqrt{2}$\n3. $e = 0$\n4. $e = \\frac{3}{5}$\nकूट (A - B - C - D):", "options": ["3 - 1 - 4 - 2", "1 - 3 - 4 - 2", "2 - 1 - 4 - 3", "3 - 4 - 1 - 2"], "answer": "A", "explanation": "**वृत्त**: $e = 0$ (3); **परवलय**: $e = 1$ (1); **दीर्घवृत्त**: $e = \\sqrt{1 - \\frac{16}{25}} = \\frac{3}{5}$ (4); **आयताकार अतिपरवलय** ($a=b$): $e = \\sqrt{1 + 1} = \\sqrt{2}$ (2)।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 60, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 60. परवलय $y^2 = 12x$ के नाभिलंब जीवा (Latus Rectum) की लंबाई और नाभि (Focus) के निर्देशांक क्रमशः क्या होंगे?", "options": ["$12$ और $(0, 3)$", "$3$ और $(12, 0)$", "$12$ और $(3, 0)$", "$6$ और $(3, 0)$"], "answer": "C", "explanation": "$y^2 = 4ax$ से तुलना करने पर $4a = 12 ⇒ a = 3$। नाभिलंब जीवा की लंबाई $= 4a = 12$ तथा नाभि $= (a, 0) = (3, 0)$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 61, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 61. दीर्घवृत्त $\\frac{x^2}{16} + \\frac{y^2}{25} = 1$ के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका दीर्घ अक्ष (Major Axis) $y$-अक्ष के अनुदिश है।\n2. इसकी नाभियों के बीच की दूरी $6$ इकाई है।\n3. इसके नाभिलंब (Latus Rectum) की लंबाई $\\frac{32}{5}$ इकाई है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 2 और 3", "केवल 1 और 3", "केवल 1 और 2", "1, 2 और 3"], "answer": "D", "explanation": "चूँकि $y^2$ का हर ($b^2=25$) $x^2$ के हर ($a^2=16$) से बड़ा है, अतः दीर्घ अक्ष $y$-अक्ष के अनुदिश है (कथन 1 सत्य)। $c = \\sqrt{25 - 16} = 3$, अतः नाभियों के बीच दूरी $= 2c = 6$ (कथन 2 सत्य)। नाभिलंब $= \\frac{2a^2}{b} = \\frac{2 × 16}{5} = \\frac{32}{5}$ (कथन 3 सत्य)।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 62, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 62. बिंदु $(2, -3)$ से रेखा $4x + 3y - 12 = 0$ पर खींचे गए लंब की लंबाई क्या होगी?", "options": ["$\\frac{13}{5}$", "$\\frac{11}{5}$", "$3$", "$\\frac{9}{5}$"], "answer": "A", "explanation": "सूत्र $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}} = \\frac{|4(2) + 3(-3) - 12|}{\\sqrt{4^2 + 3^2}} = \\frac{|8 - 9 - 12|}{5} = \\frac{13}{5}$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 63, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 63. बिंदु $(1, 2, 3)$ और $(-2, 4, 5)$ को मिलाने वाले रेखाखंड को $yz$-समतल किस अनुपात में विभाजित करता है?", "options": ["$2 : 1$ (आंतरिक)", "$3 : 5$ (आंतरिक)", "$1 : 2$ (बाह्य)", "$1 : 2$ (आंतरिक)"], "answer": "D", "explanation": "$yz$-समतल पर $x$-निर्देशांक शून्य होता है। माना अनुपात $k : 1$, तो $\\frac{k(-2) + 1(1)}{k + 1} = 0 ⇒ -2k + 1 = 0 ⇒ k = \\frac{1}{2}$। चूँकि $k > 0$, अतः यह $1 : 2$ में **आंतरिक** विभाजन है।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 64, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 64. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): त्रिविमीय आकाश में यदि कोई रेखा तीनों निर्देशांक अक्षों $X, Y, Z$ के साथ समान न्यूनकोण $α$ बनाती है, तो $\\cosα = \\frac{1}{\\sqrt{3}}$ होगा।\nकारण (R): किसी रेखा की दिक-कोज्याओं (Direction Cosines) $l, m, n$ के वर्गों का योग सदैव $1$ होता है ($l^2 + m^2 + n^2 = 1$)।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "$l = m = n = \\cosα$ और $l^2 + m^2 + n^2 = 1 ⇒ 3\\cos^2α = 1 ⇒ \\cosα = \\frac{1}{\\sqrt{3}}$ (न्यूनकोण के लिए धनात्मक चिह्न)। अतः A और R दोनों सत्य हैं और R सही व्याख्या है।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 65, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 65. दो समतलों $2x - y + 2z = 5$ और $5x - 2.5y + 5z = 20$ के मध्य की दूरी क्या होगी?", "options": ["$3$", "$2$", "$1$", "$\\frac{5}{3}$"], "answer": "C", "explanation": "दूसरे समीकरण को $2.5$ से भाग देने पर: $2x - y + 2z = 8$। दोनों समतल समानांतर हैं। बीच की दूरी $= \\frac{|8 - 5|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{3}{\\sqrt{9}} = 1$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 66, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 66. यदि रेखाएँ $\\frac{x-1}{-3} = \\frac{y-2}{2k} = \\frac{z-3}{2}$ और $\\frac{x-1}{3k} = \\frac{y-5}{1} = \\frac{z-6}{-5}$ परस्पर लंबवत (Perpendicular) हैं, तो $k$ का मान क्या होगा?", "options": ["$\\frac{7}{10}$", "$\\frac{10}{7}$", "$-\\frac{7}{10}$", "$-\\frac{10}{7}$"], "answer": "D", "explanation": "लंबवत होने की शर्त: $a_1a_2 + b_1b_2 + c_1c_2 = 0 ⇒ (-3)(3k) + (2k)(1) + (2)(-5) = 0 ⇒ -9k + 2k - 10 = 0 ⇒ -7k = 10 ⇒ k = -\\frac{10}{7}$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 67, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 67. गोले (Sphere) $x^2 + y^2 + z^2 - 4x + 6y - 8z + 4 = 0$ की त्रिज्या क्या होगी?", "options": ["$25$", "$5$", "$4$", "$6$"], "answer": "B", "explanation": "केंद्र $(-u, -v, -w) = (2, -3, 4)$ और $d = 4$। त्रिज्या $R = \\sqrt{u^2 + v^2 + w^2 - d} = \\sqrt{4 + 9 + 16 - 4} = \\sqrt{25} = 5$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 68, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 68. उस समतल का समीकरण क्या होगा जो निर्देशांक अक्षों $X, Y, Z$ पर क्रमशः $2, 3$ और $4$ अंतःखंड (Intercepts) काटता है?", "options": ["$6x + 4y + 3z = 1$", "$3x + 4y + 6z = 12$", "$6x + 4y + 3z = 12$", "$2x + 3y + 4z = 12$"], "answer": "C", "explanation": "अंतःखंड रूप: $\\frac{x}{2} + \\frac{y}{3} + \\frac{z}{4} = 1$। दोनों ओर $12$ से गुणा करने पर $6x + 4y + 3z = 12$ प्राप्त होता है।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 69, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 69. अतिपरवलय $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसकी उत्केंद्रता $e = \\frac{5}{3}$ है।\n2. इसकी नाभियाँ $(± 5, 0)$ हैं।\n3. इसके नाभिलंब जीवा की लंबाई $\\frac{32}{3}$ है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 2 और 3", "केवल 1 और 2", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "यहाँ $a = 3, b = 4$। उत्केंद्रता $e = \\sqrt{1 + \\frac{16}{9}} = \\frac{5}{3}$ (सत्य)। नाभियाँ $(± ae, 0) = (± 5, 0)$ (सत्य)। नाभिलंब $= \\frac{2b^2}{a} = \\frac{32}{3}$ (सत्य)। अतः तीनों सही हैं।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}, {"id": 70, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 70. उस त्रिभुज का केंद्रक (Centroid) क्या होगा जिसके शीर्ष $(1, -2, 3)$, $(4, 5, -6)$ और $(-2, 3, 9)$ हैं?", "options": ["$(1, 3, 2)$", "$(1, 2, 2)$", "$(3, 6, 6)$", "$(1, 2, -2)$"], "answer": "B", "explanation": "केंद्रक $= ≤ft(\\frac{1+4-2}{3}, \\frac{-2+5+3}{3}, \\frac{3-6+9}{3}\\right) = ≤ft(\\frac{3}{3}, \\frac{6}{3}, \\frac{6}{3}\\right) = (1, 2, 2)$।", "section": "4. Analytical Geometry of 2D & 3D (निर्देशांक ज्यामिति)"}]}, {"section": "5. Differential Calculus (अवकल कलन)", "questions": [{"id": 71, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 71. सीमा $\\lim_{x → 0} \\frac{1 - \\cos 4x}{x^2}$ का मान क्या होगा?", "options": ["$2$", "$16$", "$4$", "$8$"], "answer": "D", "explanation": "$1 - \\cos 4x = 2\\sin^2(2x)$। अतः $\\lim_{x → 0} \\frac{2\\sin^2(2x)}{x^2} = 2 · 4 · \\lim_{x → 0} ≤ft(\\frac{\\sin 2x}{2x}\\right)^2 = 8 × 1 = 8$। (एल-हॉस्पिटल नियम से भी $\\lim_{x → 0} \\frac{4\\sin 4x}{2x} = 8$)।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 72, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 72. सीमा $\\lim_{x → ∈fty} ≤ft(1 + \\frac{3}{x}\\right)^{2x}$ का मान क्या होगा?", "options": ["$e^6$", "$e^3$", "$e^9$", "$e^5$"], "answer": "A", "explanation": "मानक सीमा $\\lim_{x → ∈fty} ≤ft(1 + \\frac{a}{x}\\right)^{bx} = e^{ab}$। यहाँ $a = 3, b = 2$, अतः मान $= e^{3 × 2} = e^6$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 73, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 73. फलन $f(x) = |x - 2|$ के संदर्भ में $x = 2$ पर निम्नलिखित कथनों पर विचार कीजिए:\n1. $f(x)$ बिंदु $x = 2$ पर संतत (Continuous) है।\n2. $f(x)$ बिंदु $x = 2$ पर अवकलनीय (Differentiable) है।\n3. $x = 2$ पर फलन का बायाँ अवकलज (LHD) $-1$ और दायाँ अवकलज (RHD) $+1$ है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["केवल 1 और 2", "केवल 1 और 3", "केवल 2 और 3", "1, 2 और 3"], "answer": "B", "explanation": "मापांक फलन $|x - 2|$ प्रत्येक बिंदु पर संतत है (कथन 1 सत्य)। $x = 2$ पर ग्राफ में तीक्ष्ण कोना (Sharp Corner) बनता है क्योंकि $\\text{LHD} = -1$ और $\\text{RHD} = +1$ (कथन 3 सत्य)। चूँकि $\\text{LHD} ≠ \\text{RHD}$, अतः यह $x = 2$ पर अवकलनीय **नहीं** है (कथन 2 असत्य)।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 74, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 74. यदि $y = x^x$ ($x > 0$) हो, तो $\\frac{dy}{dx}$ का मान क्या होगा?", "options": ["$x^x (1 - \\ln x)$", "$x^x \\ln x$", "$x^x (1 + \\ln x)$", "$x · x^{x-1}$"], "answer": "C", "explanation": "दोनों ओर प्राकृतिक लघुगणक लेने पर: $\\ln y = x \\ln x$। $x$ के सापेक्ष अवकलन करने पर: $\\frac{1}{y}\\frac{dy}{dx} = x·\\frac{1}{x} + \\ln x · 1 = 1 + \\ln x ⇒ \\frac{dy}{dx} = x^x (1 + \\ln x)$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 75, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 75. यदि $x = a\\cos^3θ$ और $y = a\\sin^3θ$ हो, तो $θ = \\frac{π}{4}$ पर $\\frac{dy}{dx}$ का मान क्या होगा?", "options": ["$1$", "$-1$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$"], "answer": "B", "explanation": "$\\frac{dy}{dθ} = 3a\\sin^2θ\\cosθ$ तथा $\\frac{dx}{dθ} = -3a\\cos^2θ\\sinθ$। अतः $\\frac{dy}{dx} = -\\frac{\\sinθ}{\\cosθ} = -\\tanθ$। $θ = \\frac{π}{4}$ पर मान $= -\\tan\\frac{π}{4} = -1$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 76, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 76. फलन $f(x) = 2x^3 - 9x^2 + 12x + 5$ किस अंतराल में निरंतर ह्रासमान (Strictly Decreasing) है?", "options": ["$(2, ∈fty)$", "$(0, 3)$", "$(1, 2)$", "$(-∈fty, 1)$"], "answer": "C", "explanation": "$f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x - 1)(x - 2)$। ह्रासमान होने के लिए $f'(x) < 0 ⇒ (x - 1)(x - 2) < 0 ⇒ x ∈ (1, 2)$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 77, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 77. फलन $f(x) = \\frac{\\ln x}{x}$ ($x > 0$) का उच्चिष्ठ (Maximum) मान किस बिंदु पर प्राप्त होता है?", "options": ["$x = e^2$", "$x = 1$", "$x = e$", "$x = \\frac{1}{e}$"], "answer": "C", "explanation": "$f'(x) = \\frac{x(1/x) - \\ln x(1)}{x^2} = \\frac{1 - \\ln x}{x^2}$। क्रांतिक बिंदु के लिए $f'(x) = 0 ⇒ \\ln x = 1 ⇒ x = e$। $x = e$ पर $f''(e) = -\\frac{1}{e^3} < 0$, अतः $x = e$ पर अधिकतम मान $\\frac{1}{e}$ प्राप्त होता है।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 78, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 78. सूची-I (फलन $y$) को सूची-II (अवकलज $\\frac{dy}{dx}$) से सुमेलित कीजिए:\nसूची-I:\nA. $\\tan^{-1}(x)$\nB. $\\sec^{-1}(x)$ ($x > 1$)\nC. $a^x$\nD. $\\ln(\\sec x + \\tan x)$\nसूची-II:\n1. $a^x \\ln a$\n2. $\\sec x$\n3. $\\frac{1}{1 + x^2}$\n4. $\\frac{1}{x\\sqrt{x^2 - 1}}$\nकूट (A - B - C - D):", "options": ["2 - 4 - 1 - 3", "3 - 1 - 4 - 2", "3 - 4 - 1 - 2", "4 - 3 - 1 - 2"], "answer": "C", "explanation": "**A**: $\\frac{d}{dx}(\\tan^{-1}x) = \\frac{1}{1+x^2}$ (3); **B**: $\\frac{d}{dx}(\\sec^{-1}x) = \\frac{1}{x\\sqrt{x^2-1}}$ (4); **C**: $\\frac{d}{dx}(a^x) = a^x \\ln a$ (1); **D**: $\\frac{\\sec x \\tan x + \\sec^2 x}{\\sec x + \\tan x} = \\sec x$ (2)।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 79, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 79. वक्र $y = x^3 - 3x + 2$ के बिंदु $(2, 4)$ पर अभिलंब (Normal) की प्रवणता (Slope) क्या होगी?", "options": ["$\\frac{1}{9}$", "$9$", "$-9$", "$-\\frac{1}{9}$"], "answer": "D", "explanation": "स्पर्श रेखा की प्रवणता $m_T = \\frac{dy}{dx}\\right|_{x=2} = 3(2)^2 - 3 = 12 - 3 = 9$। अतः अभिलंब की प्रवणता $m_N = -\\frac{1}{m_T} = -\\frac{1}{9}$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 80, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 80. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): यदि कोई फलन $f(x)$ बिंदु $x = a$ पर अवकलनीय है, तो वह $x = a$ पर अनिवार्यतः संतत (Continuous) होता है।\nकारण (R): यदि कोई फलन $x = a$ पर संतत है, तो वह $x = a$ पर अनिवार्यतः अवकलनीय भी होता है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "C", "explanation": "प्रत्येक अवकलनीय फलन सदैव संतत होता है (कथन A सत्य)। परन्तु इसका विलोम सत्य नहीं है — जैसे $f(x) = |x|$ बिंदु $x = 0$ पर संतत है, किन्तु अवकलनीय नहीं है। अतः R असत्य है।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 81, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 81. यदि $y = \\sqrt{\\sin x + \\sqrt{\\sin x + \\sqrt{\\sin x + ... ∈fty}}}$ हो, तो $(2y - 1)\\frac{dy}{dx}$ का मान क्या होगा?", "options": ["$-\\cos x$", "$\\cos x$", "$\\sin x$", "$2\\cos x$"], "answer": "B", "explanation": "$y = \\sqrt{\\sin x + y} ⇒ y^2 = \\sin x + y ⇒ y^2 - y = \\sin x$। अवकलन करने पर: $(2y - 1)\\frac{dy}{dx} = \\cos x$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 82, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 82. यदि $f(x) = \\begin{cases} \\frac{\\sin 5x}{3x}, & x ≠ 0 \\\\ k, & x = 0 \\end{cases}$ बिंदु $x = 0$ पर संतत है, तो $k$ का मान क्या होगा?", "options": ["$\\frac{3}{5}$", "$\\frac{5}{3}$", "$5$", "$1$"], "answer": "B", "explanation": "संतत होने के लिए $k = \\lim_{x → 0} \\frac{\\sin 5x}{3x} = \\frac{5}{3} \\lim_{x → 0} \\frac{\\sin 5x}{5x} = \\frac{5}{3} × 1 = \\frac{5}{3}$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 83, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 83. एक गोलाकार गुब्बारे की त्रिज्या $2\\text{ सेमी/सेकंड}$ की दर से बढ़ रही है। जब त्रिज्या $5\\text{ सेमी}$ हो, तब उसके पृष्ठीय क्षेत्रफल (Surface Area) में वृद्धि की दर क्या होगी?", "options": ["$20π\\text{ सेमी}^2/\\text{से.}$", "$100π\\text{ सेमी}^2/\\text{से.}$", "$40π\\text{ सेमी}^2/\\text{से.}$", "$80π\\text{ सेमी}^2/\\text{से.}$"], "answer": "D", "explanation": "पृष्ठीय क्षेत्रफल $S = 4π r^2 ⇒ \\frac{dS}{dt} = 8π r \\frac{dr}{dt} = 8π (5)(2) = 80π\\text{ सेमी}^2/\\text{सेकंड}$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 84, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 84. यदि $y = e^{2x} \\cos 3x$ हो, तो $\\frac{d^2y}{dx^2} - 4\\frac{dy}{dx} + 13y$ का मान क्या होगा?", "options": ["$0$", "$9y$", "$1$", "$4y$"], "answer": "A", "explanation": "$y = e^{2x}\\cos 3x$ रैखिक अवकल समीकरण के अभिलाक्षणिक मूल $m = 2 ± 3i$ से संबंधित है। अतः $(m - 2)^2 + 9 = 0 ⇒ m^2 - 4m + 13 = 0$, जिससे $\\frac{d^2y}{dx^2} - 4\\frac{dy}{dx} + 13y = 0$।", "section": "5. Differential Calculus (अवकल कलन)"}, {"id": 85, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 85. यदि $x + y = 10$ (जहाँ $x, y > 0$), तो $x^2 y$ का अधिकतम मान किस $x$ पर प्राप्त होगा?", "options": ["$x = \\frac{10}{3}$", "$x = \\frac{20}{3}$", "$x = 6$", "$x = 5$"], "answer": "B", "explanation": "$P(x) = x^2(10 - x) = 10x^2 - x^3$। $P'(x) = 20x - 3x^2 = x(20 - 3x) = 0 ⇒ x = \\frac{20}{3}$ (चूँकि $x > 0$)। यहाँ $P''≤ft(\\frac{20}{3}\\right) = 20 - 40 = -20 < 0$, अतः $x = \\frac{20}{3}$ पर उच्चिष्ठ है।", "section": "5. Differential Calculus (अवकल कलन)"}]}, {"section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)", "questions": [{"id": 86, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 86. निश्चित समाकलन $∈t_{0}^{π/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}   dx$ का मान क्या होगा?", "options": ["$\\frac{π}{4}$", "$\\frac{π}{2}$", "$π$", "$0$"], "answer": "A", "explanation": "किंग प्रॉपर्टी $∈t_0^a f(x) dx = ∈t_0^a f(a-x) dx$ से: $I = ∈t_0^{π/2} \\frac{\\sqrt{\\cos x}}{\\sqrt{\\cos x} + \\sqrt{\\sin x}} dx$। दोनों को जोड़ने पर $2I = ∈t_0^{π/2} 1 dx = \\frac{π}{2} ⇒ I = \\frac{π}{4}$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 87, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 87. समाकलन $∈t_{-π/2}^{π/2} \\sin^7 x · \\cos^4 x   dx$ का मान क्या होगा?", "options": ["$\\frac{π}{4}$", "$\\frac{1}{11}$", "$\\frac{2}{11}$", "$0$"], "answer": "D", "explanation": "यहाँ $f(x) = \\sin^7 x \\cos^4 x$। चूँकि $f(-x) = (-\\sin x)^7 (\\cos x)^4 = -f(x)$, अतः $f(x)$ एक **विषम फलन (Odd Function)** है। इसलिए सममित सीमा $[-a, a]$ पर समाकलन का मान सदैव **$0$** होता है।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 88, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 88. समाकलन $∈t e^x ≤ft(\\sin x + \\cos x\\right) dx$ का मान क्या होगा?", "options": ["$e^x \\cos x + C$", "$e^x (\\sin x - \\cos x) + C$", "$e^x \\sin x + C$", "$-e^x \\cos x + C$"], "answer": "C", "explanation": "मानक सूत्र $∈t e^x [f(x) + f'(x)] dx = e^x f(x) + C$। यहाँ $f(x) = \\sin x$ और $f'(x) = \\cos x$, अतः उत्तर $= e^x \\sin x + C$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 89, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 89. निश्चित समाकलन $∈t_{-2}^{3} |x - 1|   dx$ का मान क्या होगा?", "options": ["$7$", "$\\frac{13}{2}$", "$\\frac{11}{2}$", "$6$"], "answer": "B", "explanation": "$x = 1$ पर सीमा विभाजित करें: $∈t_{-2}^{1} (1 - x) dx + ∈t_{1}^{3} (x - 1) dx = \\frac{1}{2}(3)^2 + \\frac{1}{2}(2)^2 = \\frac{9}{2} + \\frac{4}{2} = \\frac{13}{2}$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 90, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 90. परवलय $y^2 = 4x$ और सरल रेखा $y = x$ द्वारा परिबद्ध (Bounded) क्षेत्र का क्षेत्रफल कितना वर्ग इकाई होगा?", "options": ["$\\frac{8}{3}$", "$\\frac{4}{3}$", "$\\frac{16}{3}$", "$4$"], "answer": "A", "explanation": "प्रतिच्छेदन बिंदु: $x^2 = 4x ⇒ x = 0, 4$। क्षेत्रफल $= ∈t_0^4 (2\\sqrt{x} - x) dx = ≤ft[\\frac{4}{3}x^{3/2} - \\frac{x^2}{2}\\right]_0^4 = \\frac{4}{3}(8) - 8 = \\frac{32}{3} - 8 = \\frac{8}{3}$। (शॉर्टकट: $y^2 = 4ax$ और $y = mx$ के बीच क्षेत्रफल $= \\frac{8a^2}{3m^3} = \\frac{8(1)^2}{3(1)^3} = \\frac{8}{3}$)।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 91, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 91. अवकल समीकरण $≤ft[1 + ≤ft(\\frac{dy}{dx}\\right)^2\\right]^{3/2} = k \\frac{d^2y}{dx^2}$ की कोटि (Order) और घात (Degree) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसकी कोटि (Order) $2$ है।\n2. इसकी घात (Degree) $2$ है।\n3. यह एक रैखिक (Linear) अवकल समीकरण है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", "options": ["1, 2 और 3", "केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3"], "answer": "B", "explanation": "दोनों ओर वर्ग करने पर $≤ft[1 + (y')^2\\right]^3 = k^2 (y'')^2$। उच्चतम अवकलज $y''$ है, अतः कोटि $= 2$ (कथन 1 सत्य), और उसकी घात $= 2$ (कथन 2 सत्य)। चूँकि अवकलजों की घात $1$ से अधिक है, अतः यह अरैखिक (Non-linear) है (कथन 3 असत्य)।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 92, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 92. रैखिक अवकल समीकरण $\\frac{dy}{dx} + y\\tan x = \\sec x$ का समाकलन गुणांक (Integrating Factor - IF) क्या होगा?", "options": ["$\\tan x$", "$e^{\\tan x}$", "$\\cos x$", "$\\sec x$"], "answer": "D", "explanation": "यहाँ $P(x) = \\tan x$। अतः $\\text{IF} = e^{∈t \\tan x   dx} = e^{\\ln|\\sec x|} = \\sec x$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 93, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 93. अवकल समीकरण $\\frac{dy}{dx} = \\frac{y}{x}$ का व्यापक हल (General Solution) क्या होगा?", "options": ["$x^2 + y^2 = C$", "$xy = C$", "$y = Cx$", "$y^2 = Cx$"], "answer": "C", "explanation": "चर पृथक्करण से: $\\frac{dy}{y} = \\frac{dx}{x} ⇒ \\ln|y| = \\ln|x| + \\ln|C| ⇒ y = Cx$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 94, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 94. समाकलन $∈t \\frac{dx}{x(x^4 + 1)}$ का मान क्या होगा?", "options": ["$\\frac{1}{4} \\ln≤ft|\\frac{x^4 + 1}{x^4}\\right| + C$", "$\\frac{1}{4} \\tan^{-1}(x^4) + C$", "$\\ln≤ft|\\frac{x^4}{x^4 + 1}\\right| + C$", "$\\frac{1}{4} \\ln≤ft|\\frac{x^4}{x^4 + 1}\\right| + C$"], "answer": "D", "explanation": "अंश व हर में $x^3$ से गुणा करने पर $∈t \\frac{x^3 dx}{x^4(x^4+1)}$। $t = x^4 ⇒ dt = 4x^3 dx$ रखने पर $\\frac{1}{4}∈t ≤ft(\\frac{1}{t} - \\frac{1}{t+1}\\right)dt = \\frac{1}{4}\\ln≤ft|\\frac{t}{t+1}\\right| + C = \\frac{1}{4}\\ln≤ft|\\frac{x^4}{x^4+1}\\right| + C$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 95, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 95. सूची-I (निश्चित समाकलन) को सूची-II (मान) से सुमेलित कीजिए:\nसूची-I:\nA. $∈t_0^1 x e^x dx$\nB. $∈t_0^{π/2} \\sin^2 x dx$\nC. $∈t_0^1 \\frac{dx}{\\sqrt{1 - x^2}}$\nD. $∈t_1^{e^2} \\frac{dx}{x}$\nसूची-II:\n1. $\\frac{π}{4}$\n2. $2$\n3. $1$\n4. $\\frac{π}{2}$\nकूट (A - B - C - D):", "options": ["3 - 1 - 4 - 2", "1 - 3 - 4 - 2", "3 - 4 - 1 - 2", "2 - 1 - 4 - 3"], "answer": "A", "explanation": "**A**: $[x e^x - e^x]_0^1 = (e - e) - (0 - 1) = 1$ (3); **B**: $∈t_0^{π/2} \\sin^2 x dx = \\frac{1}{2}·\\frac{π}{2} = \\frac{π}{4}$ (1); **C**: $[\\sin^{-1}x]_0^1 = \\frac{π}{2}$ (4); **D**: $[\\ln x]_1^{e^2} = 2 - 0 = 2$ (2)।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 96, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 96. उन सभी वृत्तों के कुल (Family of Circles) का अवकल समीकरण क्या होगा जिनका केंद्र मूलबिंदु $(0, 0)$ पर है?", "options": ["$x + y\\frac{dy}{dx} = 0$", "$x^2 + y^2\\frac{dy}{dx} = 0$", "$y + x\\frac{dy}{dx} = 0$", "$x - y\\frac{dy}{dx} = 0$"], "answer": "A", "explanation": "समीकरण $x^2 + y^2 = r^2$ (एक स्वेच्छ अचर $r$)। $x$ के सापेक्ष अवकलन करने पर: $2x + 2y\\frac{dy}{dx} = 0 ⇒ x + y\\frac{dy}{dx} = 0$।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}, {"id": 97, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 97. वक्र $y = \\sin x$, $x$-अक्ष तथा कोटियों $x = 0$ और $x = 2π$ द्वारा परिबद्ध कुल क्षेत्रफल (Total Area) कितना वर्ग इकाई होगा?", "options": ["$2$", "$2π$", "$4$", "$0$"], "answer": "C", "explanation": "क्षेत्रफल सदैव धनात्मक लिया जाता है। $[0, π]$ में क्षेत्रफल $= ∈t_0^{π} \\sin x dx = 2$, और $[π, 2π]$ में क्षेत्रफल $= ≤ft|∈t_{π}^{2π} \\sin x dx\\right| = |-2| = 2$। अतः कुल परिबद्ध क्षेत्रफल $= 2 + 2 = 4$ वर्ग इकाई।", "section": "6. Integral Calculus & Differential Equations (समाकलन एवं अवकल समीकरण)"}]}, {"section": "7. Vector Algebra (सदिश बीजगणित)", "questions": [{"id": 98, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 98. यदि दो सदिश $\\mathbf{a} = 2\\mathbf{i} + λ\\mathbf{j} + \\mathbf{k}$ और $\\mathbf{b} = \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$ परस्पर लंबवत (Orthogonal) हों, तो $λ$ का मान क्या होगा?", "options": ["$-\\frac{5}{2}$", "$\\frac{3}{2}$", "$\\frac{5}{2}$", "$5$"], "answer": "C", "explanation": "लंबवत सदिशों के लिए $\\mathbf{a} · \\mathbf{b} = 0 ⇒ (2)(1) + (λ)(-2) + (1)(3) = 0 ⇒ 2 - 2λ + 3 = 0 ⇒ 2λ = 5 ⇒ λ = \\frac{5}{2}$।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 99, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 99. सदिश $\\mathbf{a} = \\mathbf{i} + 3\\mathbf{j} + 7\\mathbf{k}$ का सदिश $\\mathbf{b} = 7\\mathbf{i} - \\mathbf{j} + 8\\mathbf{k}$ पर अदिश प्रक्षेप (Scalar Projection) क्या होगा?", "options": ["$\\frac{60}{\\sqrt{114}}$", "$\\frac{56}{\\sqrt{114}}$", "$\\frac{60}{\\sqrt{59}}$", "$\\frac{64}{\\sqrt{114}}$"], "answer": "A", "explanation": "$\\mathbf{a}$ का $\\mathbf{b}$ पर प्रक्षेप $= \\frac{\\mathbf{a} · \\mathbf{b}}{|\\mathbf{b}|} = \\frac{(1)(7) + (3)(-1) + (7)(8)}{\\sqrt{7^2 + (-1)^2 + 8^2}} = \\frac{7 - 3 + 56}{\\sqrt{49 + 1 + 64}} = \\frac{60}{\\sqrt{114}}$।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 100, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 100. यदि $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 4$ और $|\\mathbf{a} × \\mathbf{b}| = 6$ हो, तो $|\\mathbf{a} · \\mathbf{b}|$ का मान क्या होगा?", "options": ["$6\\sqrt{2}$", "$6\\sqrt{3}$", "$12$", "$6$"], "answer": "B", "explanation": "लैग्रेंज सर्वसमिका (Lagrange's Identity): $|\\mathbf{a} × \\mathbf{b}|^2 + |\\mathbf{a} · \\mathbf{b}|^2 = |\\mathbf{a}|^2 |\\mathbf{b}|^2 ⇒ 6^2 + |\\mathbf{a} · \\mathbf{b}|^2 = 3^2 × 4^2 = 144 ⇒ |\\mathbf{a} · \\mathbf{b}|^2 = 144 - 36 = 108 ⇒ |\\mathbf{a} · \\mathbf{b}| = \\sqrt{108} = 6\\sqrt{3}$।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 101, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 101. यदि तीन सदिश $\\mathbf{a} = \\mathbf{i} - \\mathbf{j} + \\mathbf{k}$, $\\mathbf{b} = 2\\mathbf{i} + \\mathbf{j} - \\mathbf{k}$ और $\\mathbf{c} = λ\\mathbf{i} - \\mathbf{j} + λ\\mathbf{k}$ समतलीय (Coplanar) हों, तो $λ$ का मान क्या होगा?", "options": ["$1$", "$0$", "$-1$", "$2$"], "answer": "A", "explanation": "समतलीय होने के लिए अदिश त्रिक गुणनफल $[\\mathbf{a} \\mathbf{b} \\mathbf{c}] = 0$: $\\begin{vmatrix} 1 & -1 & 1 \\\\ 2 & 1 & -1 \\\\ λ & -1 & λ \\end{vmatrix} = 0$। विस्तार करने पर: $1(λ - 1) - (-1)(2λ + λ) + 1(-2 - λ) = 0 ⇒ λ - 1 + 3λ - 2 - λ = 0 ⇒ 3λ = 3 ⇒ λ = 1$।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 102, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 102. यदि $\\mathbf{a}$ और $\\mathbf{b}$ दो इकाई सदिश (Unit Vectors) हैं जिनके बीच का कोण $θ$ है, तो निम्नलिखित कथनों पर विचार कीजिए:\n1. $|\\mathbf{a} + \\mathbf{b}| = 2\\cos≤ft(\\frac{θ}{2}\\right)$\n2. $|\\mathbf{a} - \\mathbf{b}| = 2\\sin≤ft(\\frac{θ}{2}\\right)$\n3. यदि $\\mathbf{a} + \\mathbf{b}$ भी एक इकाई सदिश है, तो $θ = 120°$ होगा।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], "answer": "D", "explanation": "$|\\mathbf{a} + \\mathbf{b}|^2 = 1 + 1 + 2\\cosθ = 4\\cos^2(θ/2) ⇒ |\\mathbf{a}+\\mathbf{b}| = 2\\cos(θ/2)$ (सत्य)। इसी प्रकार $|\\mathbf{a}-\\mathbf{b}| = 2\\sin(θ/2)$ (सत्य)। यदि $|\\mathbf{a}+\\mathbf{b}| = 1$, तो $\\cos(θ/2) = 1/2 ⇒ θ/2 = 60° ⇒ θ = 120°$ (सत्य)।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 103, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 103. उस समांतर चतुर्भुज का क्षेत्रफल कितना वर्ग इकाई होगा जिसकी दो आसन्न भुजाएँ सदिश $\\mathbf{a} = \\mathbf{i} - \\mathbf{j} + 3\\mathbf{k}$ और $\\mathbf{b} = 2\\mathbf{i} - 7\\mathbf{j} + \\mathbf{k}$ द्वारा निरूपित हैं?", "options": ["$15\\sqrt{2}$", "$10\\sqrt{2}$", "$15\\sqrt{3}$", "$30$"], "answer": "A", "explanation": "$\\mathbf{a} × \\mathbf{b} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & -1 & 3 \\\\ 2 & -7 & 1 \\end{vmatrix} = 20\\mathbf{i} + 5\\mathbf{j} - 5\\mathbf{k}$। क्षेत्रफल $= |\\mathbf{a} × \\mathbf{b}| = \\sqrt{400 + 25 + 25} = \\sqrt{450} = 15\\sqrt{2}$ वर्ग इकाई।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 104, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 104. एक कण पर बल $\\mathbf{F} = 3\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k}$ लगाने से वह बिंदु $(1, -1, 2)$ से बिंदु $(2, -1, 3)$ तक विस्थापित होता है। बल द्वारा किया गया कुल कार्य (Work Done) कितना इकाई होगा?", "options": ["$1$", "$-7$", "$7$", "$-1$"], "answer": "D", "explanation": "विस्थापन सदिश $\\mathbf{d} = (2-1)\\mathbf{i} + (-1-(-1))\\mathbf{j} + (3-2)\\mathbf{k} = \\mathbf{i} + 0\\mathbf{j} + \\mathbf{k}$। कार्य $W = \\mathbf{F} · \\mathbf{d} = (3)(1) + (2)(0) + (-4)(1) = 3 - 4 = -1$ इकाई।", "section": "7. Vector Algebra (सदिश बीजगणित)"}, {"id": 105, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 105. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): किसी भी तीन सदिशों $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}$ के लिए यदि $\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = \\mathbf{0}$ हो, तो $\\mathbf{a} × \\mathbf{b} = \\mathbf{b} × \\mathbf{c} = \\mathbf{c} × \\mathbf{a}$ होता है।\nकारण (R): सदिश गुणनफल क्रम-विनिमेय (Commutative) होता है, अर्थात् $\\mathbf{a} × \\mathbf{b} = \\mathbf{b} × \\mathbf{a}$।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "C", "explanation": "$\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = \\mathbf{0}$ में $\\mathbf{a}$ से सदिश गुणा करने पर $\\mathbf{a} × \\mathbf{b} + \\mathbf{a} × \\mathbf{c} = \\mathbf{0} ⇒ \\mathbf{a} × \\mathbf{b} = -(\\mathbf{a} × \\mathbf{c}) = \\mathbf{c} × \\mathbf{a}$ (कथन A सत्य)। परन्तु सदिश गुणनफल **प्रति-क्रमविनिमेय** ($\\mathbf{a} × \\mathbf{b} = -\\mathbf{b} × \\mathbf{a}$) होता है, अतः R असत्य है।", "section": "7. Vector Algebra (सदिश बीजगणित)"}]}, {"section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)", "questions": [{"id": 106, "questionType": "Code-Based", "difficulty": "Hard", "question": "प्रश्न 106. सांख्यिकी में प्रसरण (Variance) और मानक विचलन (Standard Deviation) के गुणधर्मों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यदि प्रत्येक प्रेक्षण में एक अचर $k$ जोड़ दिया जाए, तो मानक विचलन अपरिवर्तित रहता है।\n2. यदि प्रत्येक प्रेक्षण को एक अचर $c$ से गुणा कर दिया जाए, तो नया प्रसरण पुराने प्रसरण का $c^2$ गुना हो जाता है।\n3. प्रथम $n$ प्राकृत संख्याओं का प्रसरण $\\frac{n^2 - 1}{12}$ होता है।\nउपर्युक्त में से कौन-से कथन सही हैं?", "options": ["केवल 1 और 3", "1, 2 और 3", "केवल 2 और 3", "केवल 1 और 2"], "answer": "B", "explanation": "प्रसरण व मानक विचलन **मूलबिंदु परिवर्तन (जोड़/घटाव) से स्वतंत्र** होते हैं (कथन 1 सत्य), लेकिन **पैमाना परिवर्तन (गुणा/भाग) पर निर्भर** करते हैं: $\\text{Var}(cX) = c^2\\text{Var}(X)$ (कथन 2 सत्य)। प्रथम $n$ प्राकृत संख्याओं का प्रसरण $\\frac{n^2-1}{12}$ मानक परिणाम है (कथन 3 सत्य)।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 107, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 107. यदि दो समाश्रयण गुणांक (Regression Coefficients) $b_{yx} = -0.8$ और $b_{xy} = -0.2$ हों, तो सहसंबंध गुणांक (Correlation Coefficient $r$) का मान क्या होगा?", "options": ["$-0.16$", "$0.16$", "$0.4$", "$-0.4$"], "answer": "D", "explanation": "सहसंबंध गुणांक $r = ±\\sqrt{b_{yx} · b_{xy}}$ होता है तथा इसका चिह्न वही होता है जो दोनों समाश्रयण गुणांकों का होता है। यहाँ दोनों ऋणात्मक हैं, अतः $r = -\\sqrt{(-0.8)(-0.2)} = -\\sqrt{0.16} = -0.4$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 108, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 108. यदि किसी बंटन की दो समाश्रयण रेखाएँ (Lines of Regression) $8x - 10y + 66 = 0$ और $40x - 18y = 214$ हैं, तो $\\overline{x}$ और $\\overline{y}$ (माध्य मान) क्रमशः क्या होंगे?", "options": ["$13$ और $17$", "$14$ और $18$", "$12$ और $16$", "$17$ और $13$"], "answer": "A", "explanation": "दोनों समाश्रयण रेखाएँ सदैव माध्य बिंदु $(\\overline{x}, \\overline{y})$ पर प्रतिच्छेद करती हैं। पहले समीकरण को $5$ से गुणा करने पर $40x - 50y = -330$। दूसरे समीकरण ($40x - 18y = 214$) से घटाने पर $32y = 544 ⇒ \\overline{y} = 17$। इसे पहले समीकरण में रखने पर $8\\overline{x} = 170 - 66 = 104 ⇒ \\overline{x} = 13$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 109, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 109. यदि 10 प्रेक्षणों का माध्य $20$ और मानक विचलन $4$ है, तथा बाद में पता चला कि एक प्रेक्षण $25$ को गलती से $15$ पढ़ लिया गया था, तो सही माध्य (Correct Mean) क्या होगा?", "options": ["$21.5$", "$21$", "$22$", "$20.5$"], "answer": "B", "explanation": "गलत योग $= 10 × 20 = 200$। सही योग $= 200 - 15 + 25 = 210$। अतः सही माध्य $= \\frac{210}{10} = 21$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 110, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 110. यदि किसी श्रेणी का माध्य $25$ और मानक विचलन $5$ हो, तो विचरण गुणांक (Coefficient of Variation - CV) कितना प्रतिशत होगा?", "options": ["$20\\%$", "$15\\%$", "$5\\%$", "$25\\%$"], "answer": "A", "explanation": "विचरण गुणांक $\\text{CV} = \\frac{σ}{\\overline{x}} × 100 = \\frac{5}{25} × 100 = 20\\%$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 111, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 111. यदि दो स्वतंत्र घटनाओं $A$ और $B$ के लिए $P(A) = \\frac{1}{3}$ और $P(B) = \\frac{1}{4}$ हो, तो $P(A ∪ B)$ का मान क्या होगा?", "options": ["$\\frac{5}{12}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{7}{12}$"], "answer": "B", "explanation": "स्वतंत्र घटनाओं के लिए $P(A ∩ B) = P(A) · P(B) = \\frac{1}{3} × \\frac{1}{4} = \\frac{1}{12}$। अतः $P(A ∪ B) = \\frac{1}{3} + \\frac{1}{4} - \\frac{1}{12} = \\frac{4 + 3 - 1}{12} = \\frac{6}{12} = \\frac{1}{2}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 112, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 112. दो निष्पक्ष पासे एक साथ फेंके जाते हैं। ऊपर आए अंकों का योगफल $9$ होने की प्रायिकता क्या होगी, यदि यह ज्ञात है कि पहले पासे पर अंक $5$ आया है?", "options": ["$\\frac{1}{9}$", "$\\frac{1}{3}$", "$\\frac{1}{12}$", "$\\frac{1}{6}$"], "answer": "D", "explanation": "सप्रतिबंध प्रायिकता (Conditional Probability): दिया है पहला पासा $= 5$, अतः प्रतिदर्श समष्टि के अनुकूल परिणाम $= \\{(5,1), (5,2), (5,3), (5,4), (5,5), (5,6)\\}$ (कुल 6)। इनमें योग $9$ केवल $(5,4)$ पर है। अतः प्रायिकता $= \\frac{1}{6}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 113, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 113. एक गणित की समस्या को A, B और C द्वारा स्वतंत्र रूप से हल करने की प्रायिकताएँ क्रमशः $\\frac{1}{2}, \\frac{1}{3}$ और $\\frac{1}{4}$ हैं। समस्या के हल हो जाने की प्रायिकता क्या होगी?", "options": ["$\\frac{1}{4}$", "$\\frac{2}{3}$", "$\\frac{3}{4}$", "$\\frac{5}{6}$"], "answer": "C", "explanation": "समस्या हल न होने की प्रायिकता $= P(\\overline{A}) P(\\overline{B}) P(\\overline{C}) = \\frac{1}{2} × \\frac{2}{3} × \\frac{3}{4} = \\frac{1}{4}$। अतः कम से कम एक द्वारा समस्या हल होने की प्रायिकता $= 1 - \\frac{1}{4} = \\frac{3}{4}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 114, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 114. एक द्विपद बंटन (Binomial Distribution) का माध्य $4$ और प्रसरण $2$ है। तो प्राचल $n$ (प्रयासों की संख्या) और सफलता की प्रायिकता $p$ क्रमशः क्या होंगे?", "options": ["$n = 16, p = \\frac{1}{4}$", "$n = 8, p = \\frac{1}{2}$", "$n = 12, p = \\frac{1}{3}$", "$n = 6, p = \\frac{2}{3}$"], "answer": "B", "explanation": "माध्य $np = 4$ और प्रसरण $npq = 2$। भाग देने पर $q = \\frac{2}{4} = \\frac{1}{2}$, अतः $p = 1 - q = \\frac{1}{2}$। अब $n≤ft(\\frac{1}{2}\\right) = 4 ⇒ n = 8$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 115, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 115. एक लीप वर्ष (Leap Year) को यादृच्छिक रूप से चुना जाता है। इसमें 53 रविवार होने की प्रायिकता क्या होगी?", "options": ["$\\frac{3}{7}$", "$\\frac{5}{7}$", "$\\frac{1}{7}$", "$\\frac{2}{7}$"], "answer": "D", "explanation": "लीप वर्ष में 366 दिन $= 52$ पूर्ण सप्ताह + $2$ अतिरिक्त दिन होते हैं। ये 2 क्रमागत दिन 7 युग्मों में से कोई एक हो सकते हैं, जिनमें से 2 युग्म (शनि-रवि और रवि-सोम) में रविवार आता है। अतः प्रायिकता $= \\frac{2}{7}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 116, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 116. थैले I में 3 लाल व 4 काली गेंदें हैं और थैले II में 5 लाल व 6 काली गेंदें हैं। किसी एक थैले को यादृच्छिक रूप से चुनकर उसमें से एक गेंद निकाली जाती है, जो लाल रंग की निकलती है। इसके थैले II से निकाले जाने की प्रायिकता (Bayes' Theorem से) क्या होगी?", "options": ["$\\frac{30}{68}$", "$\\frac{33}{68}$", "$\\frac{35}{77}$", "$\\frac{35}{68}$"], "answer": "D", "explanation": "बेज़ प्रमेय से: $P(E_1) = P(E_2) = \\frac{1}{2}$, $P(R|E_1) = \\frac{3}{7}$, $P(R|E_2) = \\frac{5}{11}$। $P(E_2|R) = \\frac{\\frac{5}{11}}{\\frac{3}{7} + \\frac{5}{11}} = \\frac{\\frac{5}{11}}{\\frac{33 + 35}{77}} = \\frac{5}{11} × \\frac{77}{68} = \\frac{35}{68}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 117, "questionType": "Matching", "difficulty": "Hard", "question": "प्रश्न 117. सूची-I (प्रायिकता / सांख्यिकी पद) को सूची-II (मानक सूत्र / सीमा) से सुमेलित कीजिए:\nसूची-I:\nA. सहसंबंध गुणांक ($r$) का परिसर\nB. द्विपद बंटन का मानक विचलन\nC. सप्रतिबंध प्रायिकता $P(A|B)$\nD. अनुभवजन्य संबंध (Empirical Relation)\nसूची-II:\n1. $\\frac{P(A ∩ B)}{P(B)}$ ($P(B) > 0$)\n2. $\\text{Mode} = 3 \\text{Median} - 2 \\text{Mean}$\n3. $[-1, 1]$\n4. $\\sqrt{npq}$\nकूट (A - B - C - D):", "options": ["3 - 4 - 1 - 2", "2 - 4 - 1 - 3", "3 - 1 - 4 - 2", "4 - 3 - 1 - 2"], "answer": "A", "explanation": "**A**: $-1 ≤ r ≤ 1$ (3); **B**: $σ = \\sqrt{npq}$ (4); **C**: $P(A|B) = \\frac{P(A ∩ B)}{P(B)}$ (1); **D**: बहुलक $= 3 ×$ माध्यिका $- 2 ×$ माध्य (2)।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 118, "questionType": "Assertion-Reason", "difficulty": "Hard", "question": "प्रश्न 118. निम्नलिखित कथन (A) और कारण (R) पर विचार कीजिए:\nकथन (A): दो परस्पर अपवर्जी (Mutually Exclusive) घटनाएँ $A$ और $B$, जिनकी प्रायिकताएँ शून्येतर ($P(A) > 0, P(B) > 0$) हैं, कभी भी स्वतंत्र (Independent) नहीं हो सकतीं।\nकारण (R): परस्पर अपवर्जी होने पर $P(A ∩ B) = 0$ होता है, जबकि स्वतंत्र होने के लिए $P(A ∩ B) = P(A)· P(B) > 0$ होना आवश्यक है।\nकूट:", "options": ["A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या करता है।", "A और R दोनों सत्य हैं, परन्तु R, A की सही व्याख्या नहीं करता है।", "A सत्य है, परन्तु R असत्य है।", "A असत्य है, परन्तु R सत्य है।"], "answer": "A", "explanation": "चूँकि $P(A) > 0$ और $P(B) > 0$, अतः $P(A)P(B) > 0$। यदि घटनाएँ परस्पर अपवर्जी हैं तो $P(A ∩ B) = 0 ≠ P(A)P(B)$। इसलिए वे कभी स्वतंत्र नहीं हो सकतीं। दोनों सत्य हैं और R सही व्याख्या है।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 119, "questionType": "Hard MCQ", "difficulty": "Hard", "question": "प्रश्न 119. 52 पत्तों की अच्छी तरह फेंटी गई ताश की गड्डी में से बिना प्रतिस्थापन (Without Replacement) 2 पत्ते खींचे जाते हैं। दोनों पत्तों के इक्का (Ace) होने की प्रायिकता क्या होगी?", "options": ["$\\frac{1}{13}$", "$\\frac{1}{221}$", "$\\frac{4}{663}$", "$\\frac{1}{169}$"], "answer": "B", "explanation": "कुल इक्के $= 4$। बिना प्रतिस्थापन 2 इक्के निकालने की प्रायिकता $= \\frac{4}{52} × \\frac{3}{51} = \\frac{1}{13} × \\frac{1}{17} = \\frac{1}{221}$।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}, {"id": 120, "questionType": "Chronological", "difficulty": "Hard", "question": "प्रश्न 120. निम्नलिखित घटनाओं की प्रायिकताओं को आरोही क्रम (Ascending Order) में व्यवस्थित कीजिए:\n1. एक पासा फेंकने पर सम संख्या आना\n2. एक सिक्का दो बार उछालने पर दोनों बार चित (Head) आना\n3. 52 पत्तों की गड्डी से एक पत्ता खींचने पर वह लाल रंग का बादशाह (Red King) होना\n4. एक पासा फेंकने पर 2 से बड़ी संख्या आना\nकूट:", "options": ["3 - 1 - 2 - 4", "3 - 2 - 4 - 1", "3 - 2 - 1 - 4", "2 - 3 - 1 - 4"], "answer": "C", "explanation": "प्रत्येक की प्रायिकता निकालें: (3) लाल बादशाह $= \\frac{2}{52} = \\frac{1}{26} \\approx 0.038$; (2) दोनों चित $= \\frac{1}{4} = 0.25$; (1) सम संख्या $= \\frac{3}{6} = 0.50$; (4) 2 से बड़ी संख्या $= \\frac{4}{6} = 0.667$। अतः आरोही क्रम: **3 - 2 - 1 - 4**।", "section": "8. Statistics and Probability (सांख्यिकी एवं प्रायिकता)"}]}]};
+      const data=testConfig.sections.flatMap((s)=>s.questions.map((q)=>({...q,section:q.section||s.section})));
+      const sections=[...new Set(data.map((q)=>q.section))];
+      const letters=['A','B','C','D'];
+      const state={started:false,current:0,answers:{},timerId:null,remaining:testConfig.durationMinutes*60,activeFilter:'all'};
+      const filterLabels={all:'All',attempted:'Attempted',correct:'Correct',wrong:'Wrong'};
+      const startBtn=document.getElementById('start-test'), timerEl=document.getElementById('timer'), testArea=document.getElementById('test-area'), resultArea=document.getElementById('result-area'), questionMeta=document.getElementById('question-meta'), sectionTag=document.getElementById('section-tag'), questionText=document.getElementById('question-text'), optionsWrap=document.getElementById('options'), palette=document.getElementById('palette'), matchingBlock=document.getElementById('matching-block');
+      const escapeHtml=(v='')=>String(v).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const formatTime=(seconds)=>{const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor((seconds%3600)/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');return `${h}:${m}:${s}`;};
+      function readBrace(source,start){
+        if(source[start]!=='{') return {content:'',end:start};
+        let depth=0,content='';
+        for(let i=start;i<source.length;i+=1){
+          const char=source[i];
+          if(char==='{' && source[i-1] !== '\\'){if(depth>0) content+=char;depth+=1;continue;}
+          if(char==='}' && source[i-1] !== '\\'){depth-=1;if(depth===0) return {content,end:i+1};content+=char;continue;}
+          if(depth>0) content+=char;
+        }
+        return {content,end:source.length};
+      }
+      function renderArrayEnvironment(content){
+        const rows=content.replace(/^\{[^}]*\}/,'').split(/\\\\/).map((row)=>row.trim()).filter(Boolean);
+        return `<span class="math-array">${rows.map((row)=>{
+          const hasLine=/^\\hline\s*/.test(row);
+          const cells=row.replace(/^\\hline\s*/,'').split(/\s*&\s*/).map((cell)=>`<span class="math-array-cell">${renderLatexMath(cell.trim())}</span>`).join('');
+          return `<span class="math-array-row ${hasLine?'math-hline':''}">${cells}</span>`;
+        }).join('')}</span>`;
+      }
+      function renderLatexMath(source=''){
+        let html='';
+        for(let i=0;i<source.length;i+=1){
+          if(source.startsWith('\\begin{array}',i)){
+            const end=source.indexOf('\\end{array}',i);
+            if(end>=0){html+=renderArrayEnvironment(source.slice(i+'\\begin{array}'.length,end));i=end+'\\end{array}'.length-1;continue;}
+          }
+          if(source.startsWith('\\frac',i)){
+            const num=readBrace(source,i+5), den=readBrace(source,num.end);
+            if(num.end>i+5 && den.end>num.end){html+=`<span class="math-inline math-fraction"><span class="math-num">${renderLatexMath(num.content)}</span><span class="math-den">${renderLatexMath(den.content)}</span></span>`;i=den.end-1;continue;}
+          }
+          if(source.startsWith('\\sqrt',i)){
+            const rad=readBrace(source,i+5);
+            if(rad.end>i+5){html+=`<span class="math-root"><span class="math-radical">√</span><span class="math-radicand">${renderLatexMath(rad.content)}</span></span>`;i=rad.end-1;continue;}
+          }
+          if(source.startsWith('\\overline',i)){
+            const over=readBrace(source,i+9);
+            if(over.end>i+9){html+=`<span class="math-overline">${renderLatexMath(over.content)}</span>`;i=over.end-1;continue;}
+          }
+          const commands={"\\times":"×","\\div":"÷","\\cdot":"·","\\quad":"&nbsp;&nbsp;","\\propto":"∝","\\pi":"π","\\circ":"°","\\cric":"°","\\implies":"⇒","\\hline":""};
+          const command=Object.keys(commands).find((key)=>source.startsWith(key,i));
+          if(command){html+=commands[command];i+=command.length-1;continue;}
+          if(source[i]==='^' || source[i]==='_'){
+            const isSup=source[i]==='^', next=source[i+1]==='{'?readBrace(source,i+1):{content:source[i+1]||'',end:i+2};
+            html+=`<${isSup?'sup':'sub'}>${renderLatexMath(next.content)}</${isSup?'sup':'sub'}>`;i=next.end-1;continue;
+          }
+          if(source[i]==='\\'){
+            const match=source.slice(i).match(/^\\([a-zA-Z]+)/);
+            if(match){html+=escapeHtml(source.slice(i, i+match[0].length));i+=match[0].length-1;continue;}
+          }
+          if(source[i]==='<'){
+            const tagMatch=source.slice(i).match(/^<\/?(?:b|i|u|strong|em|br|hr|p|div|span|ul|ol|li|sup|sub)(?:\s+[^>]*)?>/i);
+            if(tagMatch){html+=tagMatch[0];i+=tagMatch[0].length-1;continue;}
+          }
+          html+=escapeHtml(source[i]);
+        }
+        return html;
+      }
+      if (!window.ToolshalaQuestionContentRenderer) {
+(() => {
+  const escapeHtml = (value = '') => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const readArgument = (source, start) => {
+    let index = start;
+    while (/\s/.test(source[index] || '')) index += 1;
+    if (source[index] !== '{') return null;
+    let depth = 0;
+    let content = '';
+    for (let cursor = index; cursor < source.length; cursor += 1) {
+      const character = source[cursor];
+      if (character === '{') {
+        if (depth) content += character;
+        depth += 1;
+      } else if (character === '}') {
+        depth -= 1;
+        if (!depth) return { content, end: cursor + 1 };
+        content += character;
+      } else {
+        content += character;
+      }
+    }
+    return null;
+  };
+
+  const symbols = {
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
+    theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
+    phi: 'φ', omega: 'ω',
+    Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
+    Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω',
+    times: '×', cdot: '·', div: '÷',
+    pm: '±', mp: '∓', leq: '≤', le: '≤', geq: '≥', ge: '≥',
+    neq: '≠', ne: '≠', approx: '≈',
+    propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
+    Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔',
+    to: '→', circ: '°', degree: '°',
+    angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
+    cup: '∪', cap: '∩', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
+    in: '∈', notin: '∉', emptyset: '∅', varnothing: '∅',
+    forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
+    equiv: '≡', cong: '≅', sim: '∼', therefore: '∴', because: '∵',
+    ldots: '…', dots: '…', cdots: '⋯',
+    log: 'log', ln: 'ln', lg: 'lg', exp: 'exp',
+    sin: 'sin', cos: 'cos', tan: 'tan', cot: 'cot', sec: 'sec', csc: 'csc', cosec: 'cosec',
+    arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
+    sinh: 'sinh', cosh: 'cosh', tanh: 'tanh',
+    lim: 'lim', max: 'max', min: 'min', sup: 'sup', inf: 'inf',
+    det: 'det', gcd: 'gcd', lcm: 'LCM', deg: 'deg', mod: 'mod',
+    quad: ' ', qquad: '  ', space: ' ', comma: ',',
+    ';': ' ', ',': ' ', ':': ' ', '!': ''
+  };
+
+  const renderMatrixEnv = (envName, body) => {
+    const rows = body
+      .trim()
+      .split(/\\\\/)
+      .map((r) => r.trim())
+      .filter((r) => r.length > 0);
+    const rowsHtml = rows
+      .map((row) => {
+        const cells = row.split('&').map((cell) => renderMath(cell.trim()));
+        return `<tr>${cells.map((c) => `<td style="padding:0.28rem 0.7rem;text-align:center;border:1px solid #cbd5e1;font-weight:600;">${c}</td>`).join('')}</tr>`;
+      })
+      .join('');
+    const tableHtml = `<table class="math-matrix" style="display:inline-table;vertical-align:middle;border-collapse:collapse;margin:0.25rem 0.35rem;background:#f8fafc;"><tbody>${rowsHtml}</tbody></table>`;
+    if (envName === 'pmatrix') return `(${tableHtml})`;
+    if (envName === 'bmatrix') return `[${tableHtml}]`;
+    if (envName === 'vmatrix') return `|${tableHtml}|`;
+    return tableHtml;
+  };
+
+  const recoverControlEscapes = (value = '') => String(value)
+    .replace(/\t(?=(?:imes|ext|heta|au|riangle|herefore|anh?|o\b))/g, '\\t')
+    .replace(/\f(?=(?:rac|orall))/g, '\\f')
+    .replace(/\u0008(?=(?:eta|inom|ar\b|egin|ullet|oldsymbol))/g, '\\b')
+    .replace(/\r(?!\n)(?=(?:ightarrow|ight|angle|ho\b))/g, '\\r');
+
+  const renderMath = (value = '') => {
+    const source = recoverControlEscapes(value)
+      .replace(/\\left\b/g, '')
+      .replace(/\\right\b/g, '')
+      .replace(/\\textstyle\b/g, '')
+      .replace(/\\displaystyle\b/g, '');
+    let html = '';
+    for (let index = 0; index < source.length;) {
+      if (source.startsWith('\\begin', index)) {
+        const envArg = readArgument(source, index + 6);
+        if (envArg) {
+          const envName = envArg.content.trim();
+          const endTag = `\\end{${envName}}`;
+          const endIdx = source.indexOf(endTag, envArg.end);
+          if (endIdx !== -1) {
+            const body = source.slice(envArg.end, endIdx);
+            if (/^(?:p|b|v|B|V|small)?matrix$|^array$|^cases$|^aligned$/.test(envName)) {
+              html += renderMatrixEnv(envName, body);
+            } else {
+              html += renderMath(body);
+            }
+            index = endIdx + endTag.length;
+            continue;
+          }
+        }
+      }
+      if (source.startsWith('\\frac', index)) {
+        const numerator = readArgument(source, index + 5);
+        const denominator = numerator && readArgument(source, numerator.end);
+        if (numerator && denominator) {
+          html += `<span class="math-fraction" style="display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle;line-height:1.15;margin:0 0.14rem;text-align:center;"><span class="math-num" style="display:block;width:100%;text-align:center;border-bottom:1.5px solid currentColor;padding:0 0.2rem 0.08rem;box-sizing:border-box;">${renderMath(numerator.content)}</span><span class="math-den" style="display:block;width:100%;text-align:center;padding:0.08rem 0.2rem 0;box-sizing:border-box;">${renderMath(denominator.content)}</span></span>`;
+          index = denominator.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\binom', index)) {
+        const nArg = readArgument(source, index + 6);
+        const kArg = nArg && readArgument(source, nArg.end);
+        if (nArg && kArg) {
+          html += `C(${renderMath(nArg.content)}, ${renderMath(kArg.content)})`;
+          index = kArg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\sqrt', index)) {
+        let pos = index + 5;
+        while (pos < source.length && /\s/.test(source[pos])) pos += 1;
+        let rootDegree = '';
+        if (source[pos] === '[') {
+          const closeBracket = source.indexOf(']', pos + 1);
+          if (closeBracket !== -1) {
+            rootDegree = source.slice(pos + 1, closeBracket).trim();
+            pos = closeBracket + 1;
+          }
+        }
+        const radicand = readArgument(source, pos);
+        if (radicand) {
+          const degreeHtml = rootDegree ? `<sup style="font-size:0.65em;line-height:0;vertical-align:0.42em;margin-right:-0.12em;">${renderMath(rootDegree)}</sup>` : '';
+          html += `<span class="math-root" style="display:inline;white-space:nowrap;">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
+          index = radicand.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\pmod', index)) {
+        const modArg = readArgument(source, index + 5);
+        if (modArg) {
+          html += ` (mod ${renderMath(modArg.content)})`;
+          index = modArg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\text', index) && !/^\\text(?:bf|it|rm)\b/.test(source.slice(index))) {
+        const text = readArgument(source, index + 5);
+        if (text) {
+          html += escapeHtml(text.content);
+          index = text.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mathbf|textbf)\b/.test(source.slice(index))) {
+        const cmdLen = 7;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<strong>${renderMath(arg.content)}</strong>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mathrm|textrm)\b/.test(source.slice(index))) {
+        const arg = readArgument(source, index + 7);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\operatorname\*?/.test(source.slice(index))) {
+        const cmdMatch = /^\\operatorname\*?/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)/.exec(source.slice(index));
+        const arg = readArgument(source, index + cmdMatch[0].length);
+        if (arg) {
+          html += renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:left|right)(?![A-Za-z])/.test(source.slice(index))) {
+        const lrMatch = /^\\(?:left|right)\s*(\.|\\[{}|]|\[|\]|\(|\)|\|)?/.exec(source.slice(index));
+        if (lrMatch) {
+          const delim = lrMatch[1] || '';
+          if (delim && delim !== '.') {
+            html += escapeHtml(delim.startsWith('\\') ? delim.slice(1) : delim);
+          }
+          index += lrMatch[0].length;
+          continue;
+        }
+      }
+      if (/^\\(?:textit|emph)\b/.test(source.slice(index))) {
+        const cmdLen = source.startsWith('\\textit', index) ? 7 : 5;
+        const arg = readArgument(source, index + cmdLen);
+        if (arg) {
+          html += `<em>${renderMath(arg.content)}</em>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\overline', index)) {
+        const arg = readArgument(source, index + 9);
+        if (arg) {
+          html += `<span style="text-decoration:overline">${renderMath(arg.content)}</span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source[index] === '^') {
+        const degMatch = /^\^(?:\{\s*\\(?:circ|degree)\s*\}|\\(?:circ|degree)\b)/.exec(source.slice(index));
+        if (degMatch) {
+          html += '°';
+          index += degMatch[0].length;
+          continue;
+        }
+      }
+      const suffix = source[index] === '^' || source[index] === '_' ? source[index] : '';
+      if (suffix) {
+        const argument = readArgument(source, index + 1);
+        const simple = argument || (/^(?:\\[A-Za-z]+|[A-Za-z0-9+-])/.exec(source.slice(index + 1)) || [])[0];
+        if (simple) {
+          const content = typeof simple === 'string' ? simple : simple.content;
+          const end = typeof simple === 'string' ? index + 1 + simple.length : simple.end;
+          html += `<${suffix === '^' ? 'sup' : 'sub'}>${renderMath(content)}</${suffix === '^' ? 'sup' : 'sub'}>`;
+          index = end;
+          continue;
+        }
+      }
+      if (source[index] === '\\') {
+        const command = /^\\([A-Za-z]+|.)/.exec(source.slice(index));
+        if (command) {
+          const symbol = symbols[command[1]];
+          html += escapeHtml(symbol ?? (command[1].length === 1 ? command[1] : ''));
+          index += command[0].length;
+          continue;
+        }
+      }
+      if (source[index] === '{') {
+        const group = readArgument(source, index);
+        if (group) {
+          html += renderMath(group.content);
+          index = group.end;
+          continue;
+        }
+      }
+      html += escapeHtml(source[index]);
+      index += 1;
+    }
+    return html;
+  };
+
+  const renderMathInText = (value = '') => {
+    const mathPlaceholders = [];
+    let source = recoverControlEscapes(value)
+      .replace(/(\$\$[\s\S]*?\$\$|\$[^$]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g, (m) => {
+        const token = `@@MATH_${mathPlaceholders.length}@@`;
+        mathPlaceholders.push(m);
+        return token;
+      })
+      .replace(/&lt;br\s*\/?&gt;/gi, '\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/&lt;\/?(?:b|i|u|strong|em|br|p|div|span|ul|ol|li|sup|sub)(?:\s+[^&]*?)?&gt;/gi, '')
+      .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
+      .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
+      .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt(?:\s*\[[^\]]*\])?|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|operatorname\*?|mbox|hbox|mathit|mathsf|mathcal|mathbb|begin)\s*\{|\\[A-Za-z]+)/g;
+    const renderedMath = [];
+    const pushMath = (html) => {
+      const token = `@@RMATH_${renderedMath.length}@@`;
+      renderedMath.push(html);
+      return token;
+    };
+    let result = '';
+    let last = 0;
+    let match;
+    while ((match = pattern.exec(source))) {
+      result += escapeHtml(source.slice(last, match.index));
+      if (match[1].endsWith('{')) {
+        const argument = readArgument(source, match.index + match[1].length - 1);
+        if (!argument) {
+          result += escapeHtml(match[1]);
+          last = pattern.lastIndex;
+          continue;
+        }
+        const command = match[1].slice(1, match[1].indexOf('{')).trim();
+        if (command === 'frac' || command === 'binom') {
+          const denominator = readArgument(source, argument.end);
+          if (denominator) {
+            result += pushMath(renderMath(`\\${command}{${argument.content}}{${denominator.content}}`));
+            last = denominator.end;
+            pattern.lastIndex = denominator.end;
+            continue;
+          }
+        }
+        result += pushMath(renderMath(`\\${command}{${argument.content}}`));
+        last = argument.end;
+        pattern.lastIndex = argument.end;
+        continue;
+      }
+      result += pushMath(renderMath(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[1]));
+      last = pattern.lastIndex;
+    }
+    result += escapeHtml(source.slice(last));
+    return result
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+      .replace(/(^|\n)\s*([-*])\s+/g, '$1<span class="content-list-item">• </span>')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(>'"&#;])\*(?!\s)([^*\n]+?)(?<!\s)\*(?=[\s.,;:!?)'"<&#;]|$)/g, '$1<em>$2</em>')
+      .replace(/@@RMATH_(\d+)@@/g, (_, idx) => renderedMath[Number(idx)])
+      .replace(/\r?\n/g, '<br>');
+  };
+
+  window.ToolshalaQuestionContentRenderer = {
+    render: renderMathInText,
+    renderMath
+  };
+})();
+      }
+      function formatText(value=''){return window.ToolshalaQuestionContentRenderer.render(value);}
+      const formatMatchingLines=(value='')=>String(value).split(/\r?\n/).filter((line)=>line.trim()).map((line)=>`<div class="matching-item">${formatText(line.trim())}</div>`).join('');
+      const renderLabelBlock=(title,content='')=>`<div class="question-block"><span class="question-block-title">${title}</span><div>${formatText(content)}</div></div>`;
+      const parseAssertionReason=(q='')=>{const cleanQ=String(q).replace(/\*\*/g,'').replace(/^\s*\*\s*/gm,'');const m=cleanQ.match(/(.*?)(कथन|अभिकथन)\s*\(A\)\s*[:：](.*?)(कारण|तर्क)\s*\(R\)\s*[:：](.*)$/is);if(!m) return null;return {intro:m[1].trim(),statementLabel:`${m[2].trim()} (A):`,statement:m[3].trim(),reasonLabel:`${m[4].trim()} (R):`,reason:m[5].trim()};};
+      const parseStatementConclusion=(q='')=>{const cleanQ=String(q).replace(/\*\*/g,'').replace(/^\s*\*\s*/gm,'');const m=cleanQ.match(/(.*?)(कथन\s*[:：])(.*?)(निष्कर्ष\s*[:：])(.*)$/is);if(!m) return null;return {intro:m[1].trim(),statements:m[3].trim(),conclusions:m[5].trim()};};
+      const splitMatchingCode=(content='')=>{const matchPattern=/([\s\S]*?)(?:^|\n)\s*((?:(?:कदम\s*)?कूट(?:म्)?|Options?))\s*[-–—:：]?\s*([\s\S]*)$/im;const m=String(content).match(matchPattern);if(!m) return {main:String(content).trim(),code:'',codeLabel:'कूट'};return {main:m[1].trim(),code:m[3].trim(),codeLabel:m[2].trim()};};
+      const isMatchingHeading=(line,side)=>new RegExp(String.raw`^\s*(?:सूची|list|pool)\s*[-–—]?\s*(?:${side})(?:\s*\([^\n]*\))?\s*[:：]?\s*$`,'i').test(line);
+      const parseMatching=(q='')=>{const lines=String(q).replace(/<br\s*\/?>/gi, '\n').split(/\r?\n/);let first=-1,second=-1;for(let i=0;i<lines.length;i+=1){if(first<0&&isMatchingHeading(lines[i],'1|I+')){first=i;continue;}if(first>=0&&isMatchingHeading(lines[i],'2|II')){second=i;break;}}if(first<0||second<0) return null;const intro=lines.slice(0,first).join('\n').trim();const title1=lines[first].replace(/[:：]\s*$/,'').trim();const title2=lines[second].replace(/[:：]\s*$/,'').trim();const l1=lines.slice(first+1,second).join('\n').trim();const right=splitMatchingCode(lines.slice(second+1).join('\n'));return {intro,title1,l1,title2,l2:right.main,code:right.code,codeLabel:right.codeLabel};};
+      function renderStructuredQuestion(q){const questionRaw=String(q.question||'');const normalizedQuestionType=String(q.questionType||'').toLowerCase();const assertionData=normalizedQuestionType.includes('assertion-reason')?parseAssertionReason(questionRaw):null;if(assertionData){questionText.innerHTML=`<div class="question-structured">${assertionData.intro?`<div>${formatText(assertionData.intro)}</div>`:''}${renderLabelBlock(assertionData.statementLabel||'कथन (A):',assertionData.statement)}${renderLabelBlock(assertionData.reasonLabel||'कारण (R):',assertionData.reason)}</div>`;matchingBlock.innerHTML='';return;}const statementData=normalizedQuestionType.includes('statement-conclusion')?parseStatementConclusion(questionRaw):null;if(statementData){questionText.innerHTML=`<div class="question-structured">${statementData.intro?`<div>${formatText(statementData.intro)}</div>`:''}${renderLabelBlock('कथन:',statementData.statements)}${renderLabelBlock('निष्कर्ष:',statementData.conclusions)}</div>`;matchingBlock.innerHTML='';return;}const matching=normalizedQuestionType.includes('matching')?parseMatching(questionRaw):null;if(matching){questionText.innerHTML=matching.intro?formatText(matching.intro):'';matchingBlock.innerHTML=`<div class="matching-grid"><div class="matching-list"><strong>${formatText(matching.title1)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l1)}</div></div><div class="matching-list"><strong>${formatText(matching.title2)}:</strong><div class="matching-list-content mt-2">${formatMatchingLines(matching.l2)}</div></div></div>`;return;}questionText.innerHTML=formatText(questionRaw);matchingBlock.innerHTML='';}
+      // Shared controls for the standalone numbered mock tests. Question data,
+      // scoring and result rendering stay in each paper.
+      const createMockTestControls = function ({ state, formatTime, submit, attempted, total, renderPalette }) {
+        const byId = id => document.getElementById(id);
+        const pause = byId('pause-mock');
+        const mark = byId('mark-mock-question');
+        const timer = byId('timer');
+        const dialog = byId('mock-submit-dialog');
+        const palette = byId('palette');
+        const options = byId('options');
+        const quizButtons = ['prev-btn', 'next-btn', 'submit-btn'].map(byId);
+        const marked = new Set();
+        let remainingMs = 0;
+        let deadline = null;
+        let finished = false;
+        let started = false;
+
+        function syncQuestion() {
+          const flagged = marked.has(state.current);
+          mark.setAttribute('aria-pressed', String(flagged));
+          mark.textContent = flagged ? 'Unmark Review' : 'Mark for Review';
+        }
+
+        function syncPalette() {
+          for (const button of palette.querySelectorAll('button[data-idx]')) {
+            const flagged = marked.has(Number(button.dataset.idx));
+            if (!flagged) continue;
+            button.setAttribute('aria-label', `Question ${button.textContent}, marked for review`);
+            const dot = document.createElement('span');
+            dot.className = 'text-indigo-700 font-bold';
+            dot.setAttribute('aria-hidden', 'true');
+            dot.textContent = ' •';
+            button.append(dot);
+          }
+          byId('mock-review-count').textContent = `• Marked for review: ${marked.size}`;
+        }
+
+        function display(paused = false) {
+          state.remaining = Math.ceil(remainingMs / 1000);
+          const label = `Time Left: ${formatTime(state.remaining)}`;
+          if (paused) timer.textContent = label + ' (Paused)';
+          else if (timer.textContent !== label) timer.textContent = label;
+        }
+
+        function tick() {
+          remainingMs = Math.max(0, deadline - performance.now());
+          display();
+          if (!remainingMs) submit();
+        }
+
+        function runClock() {
+          deadline = performance.now() + remainingMs;
+          state.timerId = setInterval(tick, 250);
+        }
+
+        function stopClock() {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          deadline = null;
+        }
+
+        function setPaused(paused) {
+          options.inert = palette.inert = paused;
+          mark.disabled = paused;
+          for (const button of quizButtons) button.disabled = paused;
+          pause.textContent = paused ? 'Resume' : 'Pause';
+          byId('mock-pause-status').textContent = paused ? 'Test paused. Select Resume to continue.' : '';
+        }
+
+        pause.addEventListener('click', () => {
+          if (!started || finished) return;
+          if (deadline === null) {
+            runClock();
+            display();
+            setPaused(false);
+            return;
+          }
+          tick(); // Account for elapsed time even between timer callbacks.
+          if (finished) return;
+          stopClock();
+          display(true);
+          setPaused(true);
+        });
+
+        mark.addEventListener('click', () => {
+          if (!started || finished || deadline === null) return;
+          if (marked.has(state.current)) marked.delete(state.current);
+          else marked.add(state.current);
+          syncQuestion();
+          renderPalette();
+        });
+
+        byId('mock-submit-cancel').addEventListener('click', () => dialog.close());
+        byId('mock-submit-confirm').addEventListener('click', () => {
+          if (!dialog.open || finished) return;
+          tick(); // If time expired while the dialog was open, submit only once.
+          if (!finished) submit();
+        });
+
+        return {
+          syncQuestion,
+          syncPalette,
+          start() {
+            if (started) return;
+            started = true;
+            remainingMs = state.remaining * 1000;
+            runClock();
+            tick();
+          },
+          requestSubmit() {
+            if (!started || finished || deadline === null || dialog.open) return;
+            tick();
+            if (finished) return;
+            const count = attempted();
+            byId('mock-submit-summary').textContent =
+              `Answered: ${count} of ${total()}. Unanswered: ${total() - count}. Marked for review: ${marked.size}.`;
+            dialog.showModal();
+          },
+          finish() {
+            if (finished) return false;
+            finished = true;
+            if (dialog.open) dialog.close();
+            stopClock();
+            return true;
+          }
+        };
+      };
+      const mockControls = createMockTestControls({
+        state, formatTime, submit: submitTest, total: () => data.length,
+        attempted: () => data.filter(q => state.answers[q.id]).length,
+        renderPalette
+      });
+      function renderPalette(){palette.innerHTML=data.map((q,idx)=>`<button type="button" data-idx="${idx}" class="rounded-md border px-2 py-1 text-xs ${state.answers[q.id]?'bg-indigo-100 border-indigo-400':'border-slate-200'}">${q.id}</button>`).join('');palette.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{state.current=Number(b.dataset.idx)||0;renderQuestion();}));mockControls.syncPalette();}
+      function renderQuestion(){mockControls.syncQuestion();const q=data[state.current];if(!q) return false;questionMeta.textContent=`प्रश्न / Question ${q.id} of ${data.length}`;sectionTag.textContent=`${q.section} • ${q.difficulty} • ${q.questionType}`;renderStructuredQuestion(q);const isMatchingQuestion=String(q.questionType||'').toLowerCase().includes('matching');optionsWrap.innerHTML=`${isMatchingQuestion?'<div class="matching-options-label">कूट:</div>':''}`+(q.options||[]).map((opt,idx)=>{const k=letters[idx];return `<label class="option-item cursor-pointer ${state.answers[q.id]===k?'selected':''}"><input class="mr-2 mt-1 align-top" type="radio" name="option" value="${k}" ${state.answers[q.id]===k?'checked':''}/> ${/^\s*(?:\[[A-D]\]|\([A-D]\))/.test(opt)?'':`<span class="option-code">${k}.</span> `}<span>${formatText(opt)}</span></label>`;}).join('');optionsWrap.querySelectorAll('input').forEach((i)=>i.addEventListener('change',(e)=>{state.answers[q.id]=e.target.value;renderPalette();renderQuestion();}));return true;}
+      function startTestFlow(){if(state.started) return;state.started=true;state.current=0;state.answers={};state.remaining=testConfig.durationMinutes*60;startBtn.disabled=true;timerEl.textContent=`Time Left: ${formatTime(state.remaining)}`;resultArea.classList.add('hidden');testArea.classList.remove('hidden');testArea.scrollIntoView({behavior:'smooth',block:'start'});renderQuestion();renderPalette();mockControls.start();}
+      function answerText(question,answer){if(!answer) return 'Skipped / Not answered';const optionText=question.options?.[letters.indexOf(answer)]||'';return optionText?`${answer}. ${optionText}`:answer;}
+      function normalizeReviewItem(q){const selectedAnswer=state.answers[q.id]||null,attempted=Boolean(selectedAnswer),isCorrect=attempted&&selectedAnswer===q.answer,status=isCorrect?'correct':(attempted?'wrong':'unattempted');return {...q,selectedAnswer,attempted,isCorrect,status,correctAnswer:q.answer,explanation:q.explanation||'Explanation available नहीं है।'};}
+      function getReviewItems(){return data.map(normalizeReviewItem);}
+      function getFilteredReviewItems(items,filter){if(filter==='correct') return items.filter((i)=>i.isCorrect);if(filter==='wrong') return items.filter((i)=>i.attempted&&!i.isCorrect);if(filter==='attempted') return items.filter((i)=>i.attempted);return items;}
+      function reviewCardHtml(item){const statusClass=item.isCorrect?'status-correct':(item.attempted?'status-wrong':'status-attempted'),statusLabel=item.isCorrect?'Correct':(item.attempted?'Wrong':'Skipped'),userPillClass=item.isCorrect?'correct':(item.attempted?'user-wrong':'skipped');return `<article class="review-card"><div class="flex flex-wrap items-center justify-between gap-2"><p class="font-bold">Q${item.id}</p><span class="status-badge ${statusClass}">${statusLabel}</span></div><p class="mt-2">${formatText(item.question)}</p><div class="mt-3 grid gap-2">${item.options.map((opt,idx)=>`<p class="answer-pill ${letters[idx]===item.correctAnswer?'correct':(letters[idx]===item.selectedAnswer&&!item.isCorrect?'user-wrong':'')}"><strong>${letters[idx]}.</strong> ${formatText(opt)}</p>`).join('')}</div><p class="mt-3 text-sm"><strong>Your Answer:</strong> <span class="answer-pill ${userPillClass}">${formatText(answerText(item,item.selectedAnswer))}</span></p><p class="mt-2 text-sm"><strong>Correct Answer:</strong> <span class="answer-pill correct">${formatText(answerText(item,item.correctAnswer))}</span></p><p class="mt-3 text-sm"><strong>Explanation:</strong> ${formatText(item.explanation)}</p></article>`;}
+      function renderReview(filter='all',shouldScroll=false){const items=getReviewItems(),filtered=getFilteredReviewItems(items,filter);state.activeFilter=filter;document.getElementById('review-meta').textContent=`${filterLabels[filter]||'All'} Review • ${filtered.length} question(s)`;document.getElementById('review-list').innerHTML=filtered.length?filtered.map(reviewCardHtml).join(''):`<div class="empty-review">No questions found in <strong>${filterLabels[filter]||'All'}</strong> filter.</div>`;document.querySelectorAll('[data-filter-card]').forEach((card)=>card.classList.toggle('active',card.dataset.filterCard===filter));if(shouldScroll) document.getElementById('review-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}
+      function bindSummaryFilters(){document.querySelectorAll('[data-filter-card]').forEach((card)=>{if(card.dataset.bound==='1') return;card.dataset.bound='1';card.addEventListener('click',()=>renderReview(card.dataset.filterCard||'all',true));});}
+      function renderAnswerKey(){document.getElementById('answer-key').innerHTML=getReviewItems().map(reviewCardHtml).join('');}
+      const formatMarks=(value)=>{const rounded=Math.round((Number(value)||0)*100)/100;return Number.isInteger(rounded)?String(rounded):rounded.toFixed(2);};
+      const calculateScore=(questions)=>{const marksPerCorrect=Number(testConfig.marksPerQuestion)||1,negativePerWrong=Number(testConfig.negativeMarksPerWrong)||0;const attempted=questions.filter((q)=>state.answers[q.id]).length,correct=questions.filter((q)=>state.answers[q.id]===q.answer).length,wrong=attempted-correct,score=(correct*marksPerCorrect)-(wrong*negativePerWrong),maxMarks=questions.length*marksPerCorrect;return {attempted,correct,wrong,score,maxMarks};};
+      function submitTest(){if(!mockControls.finish()) return;testArea.classList.add('hidden');resultArea.classList.remove('hidden');const totals=calculateScore(data),totalMarks=Number(testConfig.totalMarks)||totals.maxMarks;document.getElementById('result-summary').innerHTML=[['Total',data.length,'all'],['Attempted',totals.attempted,'attempted'],['Correct',totals.correct,'correct'],['Wrong',totals.wrong,'wrong']].map(([k,v,f])=>`<button type="button" data-filter-card="${f}" class="summary-card is-clickable ${f==='all'?'active':''}"><strong>${k}:</strong> ${v}</button>`).join('')+`<p class="summary-card"><strong>Marks:</strong> ${formatMarks(totals.score)}/${formatMarks(totalMarks)}</p>`;document.getElementById('section-summary').innerHTML=sections.map((section)=>{const list=data.filter((q)=>q.section===section),sectionScore=calculateScore(list);return `<p class="feature-card !m-0 !p-4"><strong>${section}</strong><br>${formatMarks(sectionScore.score)}/${formatMarks(sectionScore.maxMarks)} marks • ${sectionScore.correct}/${list.length} correct</p>`;}).join('');bindSummaryFilters();renderReview('all',false);renderAnswerKey();resultArea.scrollIntoView({behavior:'smooth',block:'start'});}
+      document.addEventListener('DOMContentLoaded',()=>{const prevBtn=document.getElementById('prev-btn'),nextBtn=document.getElementById('next-btn'),submitBtn=document.getElementById('submit-btn');prevBtn.addEventListener('click',()=>{if(state.current>0){state.current-=1;renderQuestion();}});nextBtn.addEventListener('click',()=>{if(state.current<data.length-1){state.current+=1;renderQuestion();}});submitBtn.addEventListener('click',mockControls.requestSubmit);testArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));resultArea.querySelectorAll('.reveal').forEach((el)=>el.classList.add('visible'));startBtn.addEventListener('click',startTestFlow);});
+    </script>
+  </body>
+  </html>
