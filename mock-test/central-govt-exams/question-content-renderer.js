@@ -14,6 +14,11 @@
     let content = '';
     for (let cursor = index; cursor < source.length; cursor += 1) {
       const character = source[cursor];
+      if (character === '\\' && /[{}\\]/.test(source[cursor + 1] || '')) {
+        if (depth) content += character + source[cursor + 1];
+        cursor += 1;
+        continue;
+      }
       if (character === '{') {
         if (depth) content += character;
         depth += 1;
@@ -31,6 +36,7 @@
   const symbols = {
     alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
     theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
+    eta: 'η', chi: 'χ', varepsilon: 'ε', nu: 'ν', rho: 'ρ', tau: 'τ',
     phi: 'φ', omega: 'ω',
     Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
     Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω',
@@ -39,7 +45,9 @@
     neq: '≠', ne: '≠', approx: '≈',
     propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
     Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔',
-    to: '→', circ: '°', degree: '°',
+    to: '→', leftrightarrow: '↔', uparrow: '↑', downarrow: '↓', circ: '°', degree: '°',
+    mid: '|', gg: '≫', ll: '≪', star: '⋆', oplus: '⊕', otimes: '⊗',
+    lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉', oint: '∮', arg: 'arg',
     angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
     cup: '∪', cap: '∩', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
     in: '∈', notin: '∉', emptyset: '∅', varnothing: '∅',
@@ -51,28 +59,34 @@
     arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
     sinh: 'sinh', cosh: 'cosh', tanh: 'tanh',
     lim: 'lim', max: 'max', min: 'min', sup: 'sup', inf: 'inf',
-    det: 'det', gcd: 'gcd', lcm: 'LCM', deg: 'deg', mod: 'mod',
+    det: 'det', gcd: 'gcd', lcm: 'LCM', deg: 'deg', mod: 'mod', bmod: ' mod ', pmod: ' mod ',
     quad: ' ', qquad: '  ', space: ' ', comma: ',',
     ';': ' ', ',': ' ', ':': ' ', '!': ''
   };
 
+  // Keep math markup inside the question/option's phrasing context. An HTML
+  // table nested in a question paragraph can be reparented by the browser.
   const renderMatrixEnv = (envName, body) => {
-    const rows = body
-      .trim()
-      .split(/\\\\/)
-      .map((r) => r.trim())
-      .filter((r) => r.length > 0);
-    const rowsHtml = rows
-      .map((row) => {
-        const cells = row.split('&').map((cell) => renderMath(cell.trim()));
-        return `<tr>${cells.map((c) => `<td style="padding:0.28rem 0.7rem;text-align:center;border:1px solid #cbd5e1;font-weight:600;">${c}</td>`).join('')}</tr>`;
-      })
-      .join('');
-    const tableHtml = `<table class="math-matrix" style="display:inline-table;vertical-align:middle;border-collapse:collapse;margin:0.25rem 0.35rem;background:#f8fafc;"><tbody>${rowsHtml}</tbody></table>`;
-    if (envName === 'pmatrix') return `(${tableHtml})`;
-    if (envName === 'bmatrix') return `[${tableHtml}]`;
-    if (envName === 'vmatrix') return `|${tableHtml}|`;
-    return tableHtml;
+    const rows = body.trim().split(/\\\\/).map(row => row.trim()).filter(Boolean)
+      .map(row => row.split(/(?<!\\)&/).map(cell => cell.trim()));
+    const columns = Math.max(1, ...rows.map(row => row.length));
+    const cells = rows.flatMap(row => Array.from({ length: columns }, (_, i) =>
+      `<span class="math-matrix-cell" style="padding:.12em .35em;text-align:${envName === 'cases' ? 'left' : 'center'};white-space:nowrap;line-height:inherit!important;font-size:inherit!important;">${renderMath(row[i] || '')}</span>`)).join('');
+    const grid = `<span class="math-matrix" style="display:inline-grid;grid-template-columns:repeat(${columns},auto);align-items:center;vertical-align:middle;line-height:1.45!important;">${cells}</span>`;
+    const sides = {
+      pmatrix: ['border-left:1.5px solid;border-radius:50% 0 0 50%;', 'border-right:1.5px solid;border-radius:0 50% 50% 0;'],
+      bmatrix: ['border:1.5px solid;border-right:0;', 'border:1.5px solid;border-left:0;'],
+      vmatrix: ['border-left:1.5px solid;', 'border-right:1.5px solid;'],
+      Vmatrix: ['border-left:3px double;', 'border-right:3px double;']
+    };
+    if (envName === 'cases' || envName === 'Bmatrix') {
+      const brace = `<span aria-hidden="true" style="display:inline-flex;align-items:center;align-self:stretch;font-size:${Math.max(1.6, rows.length * 1.1)}em!important;line-height:1!important;">{</span>`;
+      const close = envName === 'Bmatrix' ? brace.replace('{</span>', '}</span>') : '';
+      return `<span class="math-matrix-wrap" style="display:inline-flex;align-items:center;vertical-align:middle;margin:0 .15em;">${brace}${grid}${close}</span>`;
+    }
+    if (!sides[envName]) return grid;
+    const side = style => `<span aria-hidden="true" style="align-self:stretch;width:.25em;${style}"></span>`;
+    return `<span class="math-matrix-wrap" style="display:inline-flex;align-items:center;vertical-align:middle;margin:0 .15em;">${side(sides[envName][0])}${grid}${side(sides[envName][1])}</span>`;
   };
 
   const recoverControlEscapes = (value = '') => String(value)
@@ -86,8 +100,7 @@
 
   const renderMath = (value = '') => {
     const source = recoverControlEscapes(value)
-      .replace(/\\left\b/g, '')
-      .replace(/\\right\b/g, '')
+      .replace(/\\cdotk\b/g, '\\cdot k')
       .replace(/\\textstyle\b/g, '')
       .replace(/\\displaystyle\b/g, '');
     let html = '';
@@ -114,7 +127,7 @@
         const numerator = readArgument(source, index + 5);
         const denominator = numerator && readArgument(source, numerator.end);
         if (numerator && denominator) {
-          html += `<span class="math-fraction" style="display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle;line-height:1.15;margin:0 0.14rem;text-align:center;"><span class="math-num" style="display:block;width:100%;text-align:center;border-bottom:1.5px solid currentColor;padding:0 0.2rem 0.08rem;box-sizing:border-box;">${renderMath(numerator.content)}</span><span class="math-den" style="display:block;width:100%;text-align:center;padding:0.08rem 0.2rem 0;box-sizing:border-box;">${renderMath(denominator.content)}</span></span>`;
+          html += `<span class="math-fraction" style="display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle;line-height:1.15!important;margin:0 0.14rem;text-align:center;"><span class="math-num" style="display:block;width:100%;text-align:center;border-bottom:1.5px solid currentColor;padding:0 0.2rem 0.08rem;box-sizing:border-box;">${renderMath(numerator.content)}</span><span class="math-den" style="display:block;width:100%;text-align:center;padding:0.08rem 0.2rem 0;box-sizing:border-box;">${renderMath(denominator.content)}</span></span>`;
           index = denominator.end;
           continue;
         }
@@ -123,7 +136,7 @@
         const nArg = readArgument(source, index + 6);
         const kArg = nArg && readArgument(source, nArg.end);
         if (nArg && kArg) {
-          html += `C(${renderMath(nArg.content)}, ${renderMath(kArg.content)})`;
+          html += `<span class="math-binomial" style="display:inline-flex;align-items:center;vertical-align:middle;">(<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.15!important;margin:0 .15em;"><span>${renderMath(nArg.content)}</span><span>${renderMath(kArg.content)}</span></span>)</span>`;
           index = kArg.end;
           continue;
         }
@@ -142,7 +155,7 @@
         const radicand = readArgument(source, pos);
         if (radicand) {
           const degreeHtml = rootDegree ? `<sup style="font-size:0.65em;line-height:0;vertical-align:0.42em;margin-right:-0.12em;">${renderMath(rootDegree)}</sup>` : '';
-          html += `<span class="math-root" style="display:inline;white-space:nowrap;">${degreeHtml}<span class="math-radical">√</span><span>${renderMath(radicand.content)}</span></span>`;
+          html += `<span class="math-root" style="display:inline-flex;align-items:flex-start;vertical-align:middle;white-space:nowrap;">${degreeHtml}<span class="math-radical">√</span><span class="math-radicand" style="display:inline-block;border-top:1px solid currentColor;padding:0 .09em;line-height:1.25!important;font-size:inherit!important;">${renderMath(radicand.content)}</span></span>`;
           index = radicand.end;
           continue;
         }
@@ -189,8 +202,25 @@
           continue;
         }
       }
-      if (/^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)\b/.test(source.slice(index))) {
-        const cmdMatch = /^\\(?:mbox|hbox|mathit|mathsf|mathcal|mathbb)/.exec(source.slice(index));
+      if (source.startsWith('\\xrightarrow', index)) {
+        const arg = readArgument(source, index + '\\xrightarrow'.length);
+        if (arg) {
+          html += `<span class="math-annotated-arrow" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;line-height:1.1!important;margin:0 .2em;"><span style="font-size:.75em!important;line-height:1.05!important;white-space:nowrap;">${renderMath(arg.content)}</span><span style="line-height:1!important;">⟶</span></span>`;
+          index = arg.end;
+          continue;
+        }
+      }
+      if (source.startsWith('\\mathbb', index)) {
+        const arg = readArgument(source, index + '\\mathbb'.length);
+        if (arg) {
+          const doubleStruck = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', H: 'ℍ', P: 'ℙ' };
+          html += escapeHtml(doubleStruck[arg.content.trim()]) || renderMath(arg.content);
+          index = arg.end;
+          continue;
+        }
+      }
+      if (/^\\(?:mbox|hbox|mathit|mathsf|mathcal)\b/.test(source.slice(index))) {
+        const cmdMatch = /^\\(?:mbox|hbox|mathit|mathsf|mathcal)/.exec(source.slice(index));
         const arg = readArgument(source, index + cmdMatch[0].length);
         if (arg) {
           html += renderMath(arg.content);
@@ -231,7 +261,7 @@
         const cmdMatch = /^\\(?:overrightarrow|vec)/.exec(source.slice(index));
         const arg = readArgument(source, index + cmdMatch[0].length);
         if (arg) {
-          html += `<span class="math-vec" style="position:relative;display:inline-block;padding-top:0.22em;"><span aria-hidden="true" style="position:absolute;left:50%;top:-0.28em;transform:translateX(-50%);font-size:0.68em;line-height:1;pointer-events:none;">→</span>${renderMath(arg.content)}</span>`;
+          html += `<span class="math-vec" style="position:relative;display:inline-block;padding-top:0.57em;line-height:1.1!important;"><span aria-hidden="true" style="position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:0.68em!important;line-height:1!important;pointer-events:none;">→</span>${renderMath(arg.content)}</span>`;
           index = arg.end;
           continue;
         }
@@ -240,7 +270,7 @@
         const cmdMatch = /^\\(?:widehat|hat)/.exec(source.slice(index));
         const arg = readArgument(source, index + cmdMatch[0].length);
         if (arg) {
-          html += `<span class="math-hat" style="position:relative;display:inline-block;padding-top:0.18em;"><span aria-hidden="true" style="position:absolute;left:50%;top:-0.26em;transform:translateX(-50%);font-size:0.72em;line-height:1;pointer-events:none;">^</span>${renderMath(arg.content)}</span>`;
+          html += `<span class="math-hat" style="position:relative;display:inline-block;padding-top:0.51em;line-height:1.1!important;"><span aria-hidden="true" style="position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:0.72em!important;line-height:1!important;pointer-events:none;">^</span>${renderMath(arg.content)}</span>`;
           index = arg.end;
           continue;
         }
@@ -269,7 +299,7 @@
         const command = /^\\([A-Za-z]+|.)/.exec(source.slice(index));
         if (command) {
           const symbol = symbols[command[1]];
-          html += escapeHtml(symbol ?? (command[1].length === 1 ? command[1] : ''));
+          html += escapeHtml(symbol ?? (command[1].length === 1 ? command[1] : command[0]));
           index += command[0].length;
           continue;
         }
@@ -302,7 +332,7 @@
       .replace(/&lt;\/?[a-z][a-z0-9]*(?:\s+[^&]*?)?&gt;/gi, '')
       .replace(/<\/?[a-z][a-z0-9]*(?:\s+[^>]*)?\/?>/gi, '')
       .replace(/@@MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)]);
-    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt(?:\s*\[[^\]]*\])?|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|operatorname\*?|mbox|hbox|mathit|mathsf|mathcal|mathbb|begin)\s*\{|\\[A-Za-z]+)/g;
+    const pattern = /(\$\$[\s\S]*?\$\$|\$([^$]+)\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\(?:frac|binom|sqrt(?:\s*\[[^\]]*\])?|text|mathbf|textbf|mathrm|textrm|textit|emph|overline|operatorname\*?|mbox|hbox|mathit|mathsf|mathcal|mathbb|xrightarrow|vec|overrightarrow|hat|widehat|bar|pmod|begin)\s*\{|\\[A-Za-z]+)/g;
     const renderedMath = [];
     const pushMath = (html) => {
       const token = `@@RMATH_${renderedMath.length}@@`;
@@ -322,6 +352,16 @@
           continue;
         }
         const command = match[1].slice(1, match[1].indexOf('{')).trim();
+        if (command === 'begin') {
+          const endTag = `\\end{${argument.content.trim()}}`;
+          const end = source.indexOf(endTag, argument.end);
+          if (end !== -1) {
+            last = end + endTag.length;
+            result += pushMath(renderMath(source.slice(match.index, last)));
+            pattern.lastIndex = last;
+            continue;
+          }
+        }
         if (command === 'frac' || command === 'binom') {
           const denominator = readArgument(source, argument.end);
           if (denominator) {
@@ -336,7 +376,11 @@
         pattern.lastIndex = argument.end;
         continue;
       }
-      result += pushMath(renderMath(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[1]));
+      const token = match[1];
+      const formula = token.startsWith('$$') ? token.slice(2, -2)
+        : token.startsWith('$') ? token.slice(1, -1)
+        : token.startsWith('\\(') || token.startsWith('\\[') ? token.slice(2, -2) : token;
+      result += pushMath(renderMath(formula));
       last = pattern.lastIndex;
     }
     result += escapeHtml(source.slice(last));
