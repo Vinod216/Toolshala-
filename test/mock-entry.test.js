@@ -274,3 +274,67 @@ test('all 30 Air Force mocks omit the redundant three-card listing', () => {
     }
   }
 });
+
+test('Central maths formatter preserves notation, group boundaries and safe inline markup', () => {
+  const context = vm.createContext({ window: { location: { pathname: '/' } }, document: {} });
+  vm.runInContext(read('mock-test/central-govt-exams/question-content-renderer.js'), context);
+  const { render } = context.window.ToolshalaQuestionContentRenderer;
+  assert.equal(render(String.raw`$P(A \mid B), \eta, \chi, \varepsilon, \nu, \rho, \tau, \mathbb{R}$`), 'P(A | B), η, χ, ε, ν, ρ, τ, ℝ');
+  assert.equal(render(String.raw`$a \leftrightarrow b, x \gg y, a \oplus b, \lfloor x\rfloor, \oint$`), 'a ↔ b, x ≫ y, a ⊕ b, ⌊ x⌋, ∮');
+  assert.match(render(String.raw`$\sqrt{9-x^2}$`), /class="math-radicand"[^>]*border-top[^>]*>9-x<sup>2<\/sup><\/span>/);
+  assert.match(render(String.raw`$\frac{1}{\sqrt{x}}$`), /math-den[^>]*>.*math-radicand/);
+  assert.match(render(String.raw`$\binom{5}{2}$`), /math-binomial/);
+  assert.match(render(String.raw`$\xrightarrow{\text{heat}}$`), /math-annotated-arrow.*heat.*⟶/);
+  const matrix = render(String.raw`$\begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}$`);
+  assert.equal([...matrix.matchAll(/math-matrix-cell/g)].length, 4);
+  assert.match(matrix, /repeat\(2,auto\)/);
+  assert.doesNotMatch(matrix, /<table/);
+  assert.match(render(String.raw`$f(x)=\begin{cases}x^2,&x>0\\0,&x\leq0\end{cases}$`), /math-matrix-wrap.*\{<\/span>.*math-matrix/);
+  assert.equal(render(String.raw`\(x^2\) and \[y_1\]`), 'x<sup>2</sup> and y<sub>1</sub>');
+  assert.equal(render(String.raw`$\left\{x : x<0\right\}$`), '{x : x&lt;0}');
+  assert.equal(render(String.raw`$\unknown$`), String.raw`\unknown`);
+  assert.equal(render(String.raw`$a<b$`), 'a&lt;b');
+  assert.equal(render('ab_a_bc_ab_a'), 'ab_a_bc_ab_a');
+  assert.equal(render('$\u0008eta$'), 'β');
+});
+
+test('all central mock banks use the same renderer and leave no unresolved math tokens', () => {
+  const folder = 'mock-test/central-govt-exams';
+  const context = vm.createContext({ window: { location: { pathname: '/' } }, document: {} });
+  vm.runInContext(read(`${folder}/question-content-renderer.js`), context);
+  const { render } = context.window.ToolshalaQuestionContentRenderer;
+  const files = fs.readdirSync(new URL(folder + '/', root)).filter(file => /-mock-test-\d+\.html$/.test(file));
+  assert.equal(files.length, 140);
+  let total = 0, fields = 0;
+  for (const file of files) {
+    const html = read(`${folder}/${file}`);
+    assert.match(html, /<script src="\.\/question-content-renderer\.js"><\/script>/, file);
+    assert.match(html, /function formatText\(value=''\)\{return window\.ToolshalaQuestionContentRenderer\.render\(value\);\}/, file);
+    const config = JSON.parse(html.match(/const\s+testConfig\s*=\s*(\{[^\r\n]*\});/)[1]);
+    const questions = config.sections.flatMap(section => section.questions);
+    assert.equal(questions.length, config.totalQuestions, file);
+    total += questions.length;
+    for (const q of questions) for (const raw of [q.question, ...q.options, q.explanation]) {
+      const result = render(raw);
+      assert.doesNotMatch(result, /@@(?:R?MATH|RBLANK)_\d+@@|\\[A-Za-z]+|\$|[\x00-\x08\x0b\x0c\x0e-\x1f]/, `${file}, question ${q.id}`);
+      fields++;
+    }
+  }
+  assert.equal(total, 12100);
+  assert.equal(fields, total * 6);
+});
+
+test('Army and NDA mock info boxes match the actual paper configuration', () => {
+  for (const slug of ['army', 'nda']) for (let n = 1; n <= 10; n++) {
+    const file = `mock-test/central-govt-exams/${slug}-mock-test-${n}.html`;
+    const html = read(file);
+    const config = JSON.parse(html.match(/const\s+testConfig\s*=\s*(\{[^\r\n]*\});/)[1]);
+    for (const [label, value] of [['Total Questions', config.totalQuestions], ['Total Marks', config.totalMarks], ['Duration', config.durationMinutes + ' मिनट']]) {
+      assert.ok(html.includes(`<strong>${label}:</strong> ${value}</p>`), `${file}: ${label}`);
+    }
+    if (slug === 'nda') {
+      assert.match(html, /120 Questions • 150 Minutes • Hard/);
+      assert.match(config.negativeMarking, /1\/3rd.*-0\.83/);
+    }
+  }
+});
