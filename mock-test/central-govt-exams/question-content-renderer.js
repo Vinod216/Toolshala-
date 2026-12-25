@@ -32,6 +32,7 @@
     alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
     theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
     phi: 'φ', omega: 'ω',
+    eta: 'η', tau: 'τ', rho: 'ρ', varepsilon: 'ε', chi: 'χ', nu: 'ν',
     Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
     Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω',
     times: '×', cdot: '·', div: '÷',
@@ -40,6 +41,9 @@
     propto: '∝', infty: '∞', rightarrow: '→', leftarrow: '←',
     Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔',
     to: '→', circ: '°', degree: '°',
+    leftrightarrow: '↔', uparrow: '↑', gg: '≫', star: '⋆',
+    lfloor: '⌊', rfloor: '⌋', mid: '∣', oplus: '⊕', oint: '∮',
+    arg: 'arg', bmod: 'mod',
     angle: '∠', triangle: '△', perp: '⊥', parallel: '∥',
     cup: '∪', cap: '∩', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
     in: '∈', notin: '∉', emptyset: '∅', varnothing: '∅',
@@ -147,11 +151,25 @@
           continue;
         }
       }
+      if (source.startsWith('\\xrightarrow', index)) {
+        const label = readArgument(source, index + 12);
+        if (label) {
+          html += `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;"><span style="font-size:0.75em;">${renderMath(label.content)}</span><span>⟶</span></span>`;
+          index = label.end;
+          continue;
+        }
+      }
       if (source.startsWith('\\pmod', index)) {
         const modArg = readArgument(source, index + 5);
         if (modArg) {
           html += ` (mod ${renderMath(modArg.content)})`;
           index = modArg.end;
+          continue;
+        }
+        const modulus = /^\s+(\d+)/.exec(source.slice(index + 5));
+        if (modulus) {
+          html += ` (mod ${modulus[1]})`;
+          index += 5 + modulus[0].length;
           continue;
         }
       }
