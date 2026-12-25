@@ -152,7 +152,7 @@
       : category.slug === 'rajasthan-govt-exams'
         ? 'Rajasthan Govt Exams ke liye exam-wise preparation hub. RAS Prelims, SI Paper 1 (General Hindi), CET 12th, CET Graduation, VDO, Patwari, Jail Prahari aur other tracks par structured practice start karo.'
         : category.slug === 'central-govt-exams'
-          ? 'Central Govt Exams ke liye exam-wise preparation hub. SSC CGL Tier 1, SSC GD Constable, Delhi Police Constable, SSC CHSL Tier 1, MTS Session 1, RRB NTPC CBT 1 aur other exam tracks explore karo.'
+          ? 'Central Govt Exams ke liye 14 exam tracks aur 140 timed mock tests. SSC, RRB NTPC and Technician, Delhi Police, CRPF, Army Agniveer, NDA aur Air Force Agniveer Vayu ki preparation karo.'
           : category.slug === 'civil-services-exams'
             ? 'Civil Services Exams ke liye exam-wise preparation hub. UPSC, BPSC, UPPCS, EO & RO, NCERT aur other tracks par structured mock practice start karo.'
             : category.slug === 'nursing-exams'
@@ -206,6 +206,56 @@
             : exam.description;
         return `<section class="mb-8" id="exam-${exam.slug}"><div class="section-head reveal"><h3>${idx + 1}. ${exam.title}</h3><p>${exam.practiceIntro}</p></div><div class="grid gap-5 lg:grid-cols-2"><article class="feature-card reveal h-full"><p class="template-badge">${exam.difficulty || 'All levels'}</p><h3 class="mt-3">${exam.title}</h3><p>${examDescription}</p><p class="template-meta">${exam.questionsCount || 50} questions • ${exam.duration || '60 min'}</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Explore ${exam.title} mock tests">Explore ${exam.title}</a></div></article><article class="feature-card reveal h-full"><p class="template-badge">Practice Sets</p><h3 class="mt-3">${exam.title} Practice Sets</h3><p>Dedicated practice sets for ${exam.title} to improve accuracy, speed, and exam confidence with regular attempts.</p><p class="template-meta">Topic-wise + full-length • Exam-focused preparation</p><div class="template-actions mt-4"><a href="${examLink}" class="btn-primary" aria-label="Practice ${exam.title} now">Practice Now</a></div></article></div></section>`;
       }).join('');
+
+      const search = document.getElementById('category-exam-search');
+      if (search) {
+        const panel = document.getElementById('category-exam-search-panel');
+        const clear = document.getElementById('category-exam-search-clear');
+        const status = document.getElementById('category-exam-search-status');
+        const aliases = {
+          bstc: 'pre deled बीएसटीसी', ptet: 'पीटीईटी', reet: 'रीट', ctet: 'सीटेट',
+          '3rd-grade': 'third grade तृतीय श्रेणी', '2nd-grade': 'second grade द्वितीय श्रेणी',
+          '1st-grade': 'first grade प्रथम श्रेणी', 'ugc-net': 'यूजीसी नेट',
+          ras: 'आरएएस', 'sub-inspector': 'si एसआई उप निरीक्षक', constable: 'कांस्टेबल',
+          'cet-12th': 'cet senior secondary सीईटी 12वीं', 'cet-graduation': 'cet graduate सीईटी स्नातक',
+          vdo: 'ग्राम विकास अधिकारी', patwar: 'patwari पटवार पटवारी', 'jail-prahari': 'जेल प्रहरी',
+          'lab-assistant': 'प्रयोगशाला सहायक', 'woman-supervisor': 'महिला पर्यवेक्षक', librarian: 'पुस्तकालयाध्यक्ष',
+          stenographer: 'स्टेनोग्राफर', ldc: 'clerk grade ii लिपिक कनिष्ठ सहायक',
+          'ssc-cgl': 'combined graduate level एसएससी सीजीएल', 'ssc-gd': 'general duty एसएससी जीडी',
+          'delhi-police': 'दिल्ली पुलिस', 'ssc-chsl': 'combined higher secondary level एसएससी सीएचएसएल',
+          mts: 'multi tasking staff एमटीएस', ntpc: 'railway non technical एनटीपीसी',
+          'technician-grade-3': 'railway technician ग्रेड 3', 'technician-grade-1': 'railway technician signal ग्रेड 1',
+          'crpf-constable': 'सीआरपीएफ', army: 'agniveer gd सेना अग्निवीर', nda: 'एनडीए',
+          'airforce-x': 'air force airforce x agniveer vayu वायुसेना एक्स',
+          'airforce-y': 'air force airforce y agniveer vayu वायुसेना वाई',
+          'airforce-x-y': 'air force airforce x y xy both agniveer vayu वायुसेना एक्स वाई'
+        };
+        const normalize = value => value.toLowerCase().replace(/([^\p{L}\p{M}\p{N}]+)/gu, ' ').trim().replace(/\s+/g, ' ');
+        const entries = category.exams.map(key => {
+          const section = document.getElementById('exam-' + key);
+          if (!section) return null;
+          const name = section.querySelector('.section-head h3')?.textContent || '';
+          const haystack = normalize([key, data.exams[key]?.title || '', name, aliases[key] || ''].join(' '));
+          return { section, haystack };
+        }).filter(Boolean);
+        const filter = () => {
+          const term = normalize(search.value).replace(/\b(mock|tests?|online|free)\b/g, '').trim().replace(/\s+/g, ' ');
+          const words = term.split(' ').filter(Boolean);
+          let shown = 0;
+          for (const { section, haystack } of entries) {
+            const tokens = haystack.split(' ');
+            const visible = !term || words.every(word => tokens.some(token => token.startsWith(word)))
+              || (term.length >= 2 && haystack.replace(/ /g, '').includes(term.replace(/ /g, '')));
+            section.hidden = !visible;
+            if (visible) shown++;
+          }
+          if (status) status.textContent = shown ? `Showing ${shown} of ${entries.length} exams.` : 'No matching exam. Try a shorter name or clear your search.';
+        };
+        search.addEventListener('input', filter);
+        if (clear) clear.addEventListener('click', () => { search.value = ''; filter(); search.focus(); });
+        if (panel) panel.hidden = false;
+        filter();
+      }
     }
 
     const related = document.getElementById('related-categories');

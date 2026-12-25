@@ -148,7 +148,7 @@ window.mockTestData = (() => {
   const categories = [
     { slug: 'teaching-exams', title: 'Teaching Exams', description: 'Practice teaching-focused exams with pedagogy and subject coverage.', exams: ['bstc','ptet','reet','ctet','3rd-grade','2nd-grade','1st-grade','kvs','dsssb','pti','assistant-professor','ugc-net'] },
     { slug: 'rajasthan-govt-exams', title: 'Rajasthan Govt Exams', description: 'State-level mock tests for key Rajasthan recruitment exams.', exams: ['ras','sub-inspector','constable','cet-12th','cet-graduation','vdo','patwar','jail-prahari','lab-assistant','woman-supervisor','librarian','stenographer','ldc'] },
-    { slug: 'central-govt-exams', title: 'Central Govt Exams', description: 'Prepare for central recruitments with structured mock tests.', exams: ['ssc-cgl','ssc-gd','delhi-police','ssc-chsl','mts','ntpc','technician-grade-3','technician-grade-1','crpf-constable','army','nda','airforce-x','airforce-y','airforce-x-y'] },
+    { slug: 'central-govt-exams', title: 'Central Govt Exams', description: 'Practice 14 SSC, RRB, Delhi Police, CRPF, Army, NDA and Air Force exam tracks with 10 timed mocks each.', exams: ['ssc-cgl','ssc-gd','delhi-police','ssc-chsl','mts','ntpc','technician-grade-3','technician-grade-1','crpf-constable','army','nda','airforce-x','airforce-y','airforce-x-y'] },
     { slug: 'civil-services-exams', title: 'Civil Services Exams', description: 'Civil services prelims-oriented practice and revision mocks.', exams: ['eo-ro','uppcs','ro-aro','bpsc','upsc','ncert'] },
     { slug: 'nursing-exams', title: 'Nursing Exams', description: 'Targeted nursing recruitment and entrance mock tests.', exams: ['norcet-11','norcet-12','rrb','rajasthan-staff-nurse','aiims-cre','ssc-nursing-officer'] },
     { slug: 'other-state-govt-exams', title: 'Other State Govt Exams', description: 'Mock tests for state-level exams beyond Rajasthan.', exams: ['up-sub-inspector','up-constable','up-home-guard','high-court-ro-aro','high-court-group-c-d','forest-guard','up-vdo'] },
@@ -309,15 +309,23 @@ window.mockTestData = (() => {
     'ssc-chsl': ['SSC CHSL Tier 1', 'English Language, General Intelligence, Quantitative Aptitude and General Awareness.', 100, 200, 60],
     mts: ['SSC MTS Session 1', 'Numerical and Mathematical Ability, Reasoning Ability and Problem Solving.', 40, 120, 45],
     ntpc: ['RRB NTPC CBT 1', 'General Awareness (40 questions), Mathematics (30) and General Intelligence & Reasoning (30).', 100, 100, 90],
-    'technician-grade-3': ['RRB Technician Grade 3 CBT', 'General Science, Mathematics, General Intelligence & Reasoning, and General Awareness.', 100, 100, 90, 'planned'],
-    'technician-grade-1': ['RRB Technician Grade 1', 'Railway Technician Grade 1 recruitment preparation.'],
-    'crpf-constable': ['CRPF Constable', 'Central Reserve Police Force Constable recruitment preparation.'],
-    army: ['Indian Army Recruitment', 'Indian Army recruitment exam preparation.'],
-    nda: ['NDA Entrance Exam', 'National Defence Academy entrance exam preparation.'],
-    'airforce-x': ['Indian Air Force Group X', 'Indian Air Force technical group recruitment preparation.'],
-    'airforce-y': ['Indian Air Force Group Y', 'Indian Air Force non-technical group recruitment preparation.'],
-    'airforce-x-y': ['Indian Air Force Group X & Y', 'Combined Indian Air Force technical and non-technical group recruitment preparation.']
+    'technician-grade-3': ['RRB Technician Grade 3 CBT', 'General Science, Mathematics, General Intelligence & Reasoning, and General Awareness.', 100, 100, 90],
+    'technician-grade-1': ['RRB Technician Grade 1 Signal CBT', 'Basic Science & Engineering, Mathematics, Basics of Computers & Applications, General Intelligence & Reasoning, and General Awareness.', 100, 100, 90],
+    'crpf-constable': ['CRPF Constable (Technical & Tradesmen)', 'General Intelligence & Reasoning, General Knowledge & General Awareness, Elementary Mathematics and Hindi language.', 100, 100, 120],
+    army: ['Indian Army Agniveer GD', 'General Knowledge, General Science, Mathematics and Logical Reasoning.', 50, 100, 60],
+    nda: ['UPSC NDA Paper 1 (Mathematics)', 'Algebra, Matrices, Trigonometry, 2D/3D Geometry, Calculus, Vectors, Statistics and Probability.', 120, 300, 150],
+    'airforce-x': ['Indian Air Force Agniveer Vayu (Group X)', '10+2 English, Physics and Mathematics (Science Subjects).', 70, 70, 60],
+    'airforce-y': ['Indian Air Force Agniveer Vayu (Group Y)', 'English and RAGA (Reasoning, Arithmetic & General Awareness; Other Than Science Subjects).', 50, 50, 45],
+    'airforce-x-y': ['Indian Air Force Agniveer Vayu (Group X & Y)', 'English, Physics, Mathematics and RAGA (Reasoning, Arithmetic & General Awareness).', 100, 100, 85]
   };
+  // Share the same verified central-exam names and format with the search index
+  // and the mock-test homepage instead of the old generic placeholder data.
+  for (const slug of categories.find(category => category.slug === 'central-govt-exams').exams) {
+    const [title, description, questionsCount, marks, minutes] = categoryProfiles[slug];
+    Object.assign(exams[slug], { title, description, questionsCount, duration: `${minutes} min`,
+      practiceIntro: `Practice ${title} with ${questionsCount} questions, ${marks} marks and a ${minutes}-minute timer.` });
+    marksByExam[slug] = marks;
+  }
   const topicPracticeExams = new Set(['bstc', 'ptet', 'reet']);
 
   function renderCategoryExamSection(exam, index, href, { reveal = true } = {}) {
