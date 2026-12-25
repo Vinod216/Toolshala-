@@ -154,8 +154,8 @@ test('branch-based GitHub Pages renders ten future links on a generated exam hub
   vm.runInContext(read('mock-test-data-renderer.js'), context);
   assert.equal([...cards.matchAll(/data-paper-number=/g)].length, 10);
   assert.equal([...cards.matchAll(/class="mock-paper-description"/g)].length, 10);
-  assert.equal([...cards.matchAll(/Practice format: 50 questions • 60 min/g)].length, 10);
-  assert.match(cards, /SSC CGL Mock Test 10/);
+  assert.equal([...cards.matchAll(/Practice format: 100 questions • 60 min • 200 marks/g)].length, 10);
+  assert.match(cards, /SSC CGL Tier 1 Mock Test 10/);
 
   assert.match(cards, /href="\/Toolshala-\/mock-test\/central-govt-exams\/ssc-cgl-mock-test-10\.html"/);
 });
@@ -181,8 +181,16 @@ test('three category pages use exam-specific paper scopes and verified formats',
       ['ssc-gd', 'SSC GD Constable', '80 questions • 160 marks • 60 min'],
       ['mts', 'SSC MTS Session 1', '40 questions • 120 marks • 45 min'],
       ['ntpc', 'RRB NTPC CBT 1', '100 questions • 100 marks • 90 min'],
-      ['technician-grade-3', 'RRB Technician Grade 3 CBT', 'Planned format: 100 questions • 100 marks • 90 min'],
-      ['nda', 'NDA Entrance Exam', 'Mock tests not yet published']
+      ['delhi-police', 'SSC Delhi Police Constable (Executive)', '100 questions • 100 marks • 90 min'],
+      ['ssc-chsl', 'SSC CHSL Tier 1', '100 questions • 200 marks • 60 min'],
+      ['technician-grade-3', 'RRB Technician Grade 3 CBT', '100 questions • 100 marks • 90 min'],
+      ['technician-grade-1', 'RRB Technician Grade 1 Signal CBT', '100 questions • 100 marks • 90 min'],
+      ['crpf-constable', 'CRPF Constable (Technical &amp; Tradesmen)', '100 questions • 100 marks • 120 min'],
+      ['army', 'Indian Army Agniveer GD', '50 questions • 100 marks • 60 min'],
+      ['nda', 'UPSC NDA Paper 1 (Mathematics)', '120 questions • 300 marks • 150 min'],
+      ['airforce-x', 'Indian Air Force Agniveer Vayu (Group X)', '70 questions • 70 marks • 60 min'],
+      ['airforce-y', 'Indian Air Force Agniveer Vayu (Group Y)', '50 questions • 50 marks • 45 min'],
+      ['airforce-x-y', 'Indian Air Force Agniveer Vayu (Group X &amp; Y)', '100 questions • 100 marks • 85 min']
     ]
   };
   for (const [slug, rows] of Object.entries(examples)) {
@@ -208,6 +216,61 @@ test('three category pages use exam-specific paper scopes and verified formats',
       const card = renderCategoryExamSection(exams[key], category.exams.indexOf(key), exams[key].ctaLink);
       assert.ok(card.includes(title), key);
       assert.ok(card.includes(format), key);
+      if (slug === 'central-govt-exams') {
+        assert.doesNotMatch(card, /not yet published|Planned format/);
+        for (const paper of context.window.mockTestData.numberedPapers(exams[key])) assert.ok(fs.existsSync(new URL(paper.path.slice(1), root)), paper.path);
+      }
+    }
+  }
+});
+
+
+test('category exam search filters complete sections and restores every exam', () => {
+  const queries = {
+    'teaching-exams': ['REET level 1', ['reet', '3rd-grade'], 'सीटेट', ['ctet']],
+    'rajasthan-govt-exams': ['CET Graduation', ['cet-graduation'], 'पटवारी', ['patwar']],
+    'central-govt-exams': ['technician grade 1', ['technician-grade-1'], 'Air Force X Y', ['airforce-x-y']]
+  };
+  for (const [slug, [first, expected1, second, expected2]] of Object.entries(queries)) {
+    const on = {};
+    const input = { value: '', addEventListener: (event, fn) => on[event] = fn, focus() {} };
+    const clear = { addEventListener: (event, fn) => on[event] = fn };
+    const panel = { hidden: true };
+    const status = {};
+    const sections = {};
+    const doc = { body: { getAttribute: key => key === 'data-mock-category' ? slug : null }, getElementById(id) {
+      return ({ 'category-exam-sections': sections, 'category-exam-search': input,
+        'category-exam-search-panel': panel, 'category-exam-search-clear': clear,
+        'category-exam-search-status': status })[id] || entries[id];
+    } };
+    const context = vm.createContext({ window: { location: { search: '' } }, document: doc, URLSearchParams, URL });
+    vm.runInContext(read('data/mock-test-categories.js'), context);
+    const { categories, exams, renderCategoryExamSection } = context.window.mockTestData;
+    const keys = Array.from(categories.find(cat => cat.slug === slug).exams);
+    const entries = Object.fromEntries(keys.map((key, index) => ['exam-' + key, { hidden: false, querySelector: () => ({ textContent: renderCategoryExamSection(exams[key], index, exams[key].ctaLink).match(/<h3>(.*?)<\/h3>/)[1].replaceAll('&amp;', '&') }) }]));
+    vm.runInContext(read('mock-test-data-renderer.js'), context);
+    const visible = () => keys.filter(key => !entries['exam-' + key].hidden);
+    const filter = value => { input.value = value; on.input(); return visible(); };
+    assert.equal(panel.hidden, false);
+    assert.deepEqual(visible(), keys);
+    assert.deepEqual(filter(first), expected1);
+    assert.deepEqual(filter(second), expected2);
+    assert.deepEqual(filter('not a real exam zzz'), []);
+    assert.match(status.textContent, /No matching exam/);
+    on.click();
+    assert.equal(input.value, '');
+    assert.deepEqual(visible(), keys);
+  }
+});
+
+test('all 30 Air Force mocks omit the redundant three-card listing', () => {
+  for (const slug of ['x', 'y', 'x-y']) {
+    for (let i = 1; i <= 10; i++) {
+      const file = `mock-test/central-govt-exams/airforce-${slug}-mock-test-${i}.html`;
+      const html = read(file);
+      assert.doesNotMatch(html, /id="mock-test-listing"|>Exam Hub<|>Official Syllabus<|>Next Set</, file);
+      assert.match(html, /id="test-area"/, file);
+      assert.match(html, /id="pause-mock"/, file);
     }
   }
 });

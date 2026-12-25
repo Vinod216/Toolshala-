@@ -79,6 +79,14 @@
           <h2>Rajasthan Govt Exams Overview</h2>
           <p id="category-overview">Rajasthan Govt Exams includes 13 official RPSC and RSSB recruitment tracks with dedicated practice hubs and 10 mock tests each.</p>
         </div>
+        <div id="category-exam-search-panel" class="mb-8 max-w-2xl" role="search" aria-label="Search exams" hidden>
+          <label for="category-exam-search" class="mb-2 block text-sm font-semibold text-slate-700">Search exams</label>
+          <div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+            <input id="category-exam-search" type="search" placeholder="Try RAS, CET, Patwari or Jail Prahari" class="min-w-0 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" aria-controls="category-exam-sections" />
+            <button id="category-exam-search-clear" type="button" class="btn-secondary shrink-0">Clear</button>
+          </div>
+          <p id="category-exam-search-status" class="mt-2 text-sm text-slate-600" role="status" aria-live="polite"></p>
+        </div>
         <div id="category-exam-sections"></div>
       </section>
 
