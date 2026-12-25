@@ -259,7 +259,7 @@
     }
 
     const related = document.getElementById('related-categories');
-    if (related) {
+    if (related && !related.hasAttribute('data-static-related-cards')) {
       related.innerHTML = data.categories.filter((c) => c.slug !== category.slug).slice(0, 4).map((c) => `<a href="./${c.slug}.html" class="btn-secondary">${c.title}</a>`).join('');
     }
   }
